@@ -79,7 +79,7 @@ namespace MediaPortal.DeployTool
         {
           File.Delete(_target);
         }
-        catch {}
+        catch { }
         DialogResult = DialogResult.Abort;
       }
       else
@@ -99,10 +99,10 @@ namespace MediaPortal.DeployTool
       {
         File.Delete(_target);
       }
-      catch {}
+      catch { }
       DialogResult = DialogResult.Cancel;
     }
 
-    private void HTTPDownload_Load(object sender, EventArgs e) {}
+    private void HTTPDownload_Load(object sender, EventArgs e) { }
   }
 }
