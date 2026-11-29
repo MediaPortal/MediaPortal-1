@@ -72,8 +72,22 @@ namespace MediaPortal.DeployTool
 
     private void client_DownloadFileCompleted(object sender, AsyncCompletedEventArgs e)
     {
-      if (e.Error is WebException)
+      if (e.Error is WebException webEx)
       {
+        var response = webEx.Response as HttpWebResponse;
+        if (response != null && (int)response.StatusCode == 308)
+        {
+          string location = response.Headers["Location"];
+          if (!string.IsNullOrEmpty(location))
+          {
+            var redirectUrl = new Uri(response.ResponseUri,location);
+            response.Close();
+            var client = (WebClient)sender;
+
+            client.DownloadFileAsync(redirectUrl, _target);
+            return;
+          }
+        }
         Utils.ErrorDlg(Localizer.GetBestTranslation("HTTPDownload_errDownloadFailed"));
         try
         {
