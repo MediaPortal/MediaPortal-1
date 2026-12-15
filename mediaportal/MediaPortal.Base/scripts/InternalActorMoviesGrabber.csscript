@@ -27,7 +27,7 @@ using Newtonsoft.Json.Linq;
 
 internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
 {
-  const string strGrabberVersion = "20261211.V4";
+  const string strGrabberVersion = "20261212.I";
   const int HTTP_TIMEOUT_MS = 20000;   // pro HTTP-Anfrage, danach wird hart abgebrochen
   const int MAX_FILMOGRAPHY_PAGES = 40; // Notbremse gegen endloses Blaettern
 
