@@ -28,7 +28,7 @@ using System.Web;
 internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
 {
   const string strGrabber = "TI_MDB";
-  const string strGrabberVersion = "20260721.V";
+  const string strGrabberVersion = "20261212.W";
 
   public Grabber()
   {
@@ -335,7 +335,7 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
     if (GRABBER_ID_LOOKUP)
     {
       // Get IMDB ID from search string
-      Regex rximdbid = new Regex(@"(?:\s|\+|^)(?<imdbid>tt\d{7,8})\b");
+      Regex rximdbid = new Regex(@"(?:\s|\+|^)(?<imdbid>tt\d{7,10})\b");
       Match matchimdbid = rximdbid.Match(searchStr);
       if (matchimdbid.Success)
       {
@@ -368,6 +368,15 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
         }
       }
       catch { }
+
+      // ID nicht gefunden (z.B. von MediaPortal gekuerzte tt-Nummer): ID aus dem
+      // Suchstring entfernen, sonst liefert die Titelsuche 0 Treffer.
+      string sClean = Regex.Replace(searchStr, @"(?:\s|\+|^)(?:tt\d{7,10}|-[\s\+]TMDB\d+)\b", string.Empty).Trim();
+      if (!string.IsNullOrEmpty(sClean) && !string.Equals(sClean, searchStr, StringComparison.Ordinal))
+      {
+        Log.Debug("{0} ID nicht gefunden ({1}{2}), Titelsuche mit: {3}", strGrabber, imdbMovieID, tmdbMovieID, sClean);
+        searchStr = sClean;
+      }
     }
 
     int year = 0;
@@ -1946,6 +1955,95 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
 
   private static Hashtable IMDBPageCache;
 
+  // Gemeinsames Rate-Limit-Fenster: api.tiffara.com antwortet nach rund 20 Anfragen
+  // im kurzen Fenster mit 429 (Messung 12.12.2026: 21x 200, dann 429; nach 1 s wieder 200).
+  // Deshalb (a) sanfte Grunddrosselung, (b) nach einem 429 warten ALLE folgenden
+  // Anfragen, nicht nur die betroffene, und (c) die Wartezeit beginnt bei 1 s.
+  private static readonly object RateLimitLock = new object();
+  private static readonly Queue<DateTime> _recentRequests = new Queue<DateTime>();
+  private static DateTime _nextRequestAllowedUtc = DateTime.MinValue;
+  private static DateTime _lastRequestUtc = DateTime.MinValue;
+  private static int _requestCount = 0;
+  private static int _rateLimitHits = 0;
+  private const int MIN_REQUEST_INTERVAL_MS = 75;     // nur Burst-Bremse, normaler Abruf bleibt schnell
+  private const int SLOW_REQUEST_INTERVAL_MS = 200;   // nach einem 429: ~5 Anfragen/s
+  private const int MAX_REQUESTS_PER_SECOND = 12;
+  private static int _minIntervalMs = MIN_REQUEST_INTERVAL_MS;
+
+  private static void WaitForRateWindow(string strUrl)
+  {
+    int waitMs = 0;
+    int minInterval;
+    lock (RateLimitLock)
+    {
+      minInterval = _minIntervalMs;
+      DateTime now = DateTime.UtcNow;
+      waitMs = (int)(_nextRequestAllowedUtc - now).TotalMilliseconds;
+
+      int sinceLast = (int)(now - _lastRequestUtc).TotalMilliseconds;
+      if (sinceLast < minInterval && minInterval - sinceLast > waitMs)
+      {
+        waitMs = minInterval - sinceLast;
+      }
+
+      while (_recentRequests.Count > 0 && (now - _recentRequests.Peek()).TotalMilliseconds > 1000)
+      {
+        _recentRequests.Dequeue();
+      }
+      if (_recentRequests.Count >= MAX_REQUESTS_PER_SECOND)
+      {
+        int windowWait = 1000 - (int)(now - _recentRequests.Peek()).TotalMilliseconds + 20;
+        if (windowWait > waitMs)
+        {
+          waitMs = windowWait;
+        }
+      }
+    }
+    if (waitMs <= 0)
+    {
+      MarkRequestSent();
+      return;
+    }
+    if (waitMs > 60000)
+    {
+      waitMs = 60000;
+    }
+    Log.Debug("{0} GetPage: Rate-Limit-Cooldown aktiv, warte {1}ms vor {2}", strGrabber, waitMs, HideAPIKey(strUrl));
+    System.Threading.Thread.Sleep(waitMs);
+    MarkRequestSent();
+  }
+
+  private static void MarkRequestSent()
+  {
+    lock (RateLimitLock)
+    {
+      _lastRequestUtc = DateTime.UtcNow;
+      _recentRequests.Enqueue(_lastRequestUtc);
+      while (_recentRequests.Count > MAX_REQUESTS_PER_SECOND * 2)
+      {
+        _recentRequests.Dequeue();
+      }
+    }
+  }
+
+  private static void SetRateCooldown(int sleepMs)
+  {
+    lock (RateLimitLock)
+    {
+      DateTime until = DateTime.UtcNow.AddMilliseconds(sleepMs);
+      if (until > _nextRequestAllowedUtc)
+      {
+        _nextRequestAllowedUtc = until;
+      }
+      _rateLimitHits++;
+      if (_minIntervalMs < SLOW_REQUEST_INTERVAL_MS)
+      {
+        _minIntervalMs = SLOW_REQUEST_INTERVAL_MS;
+        Log.Debug("{0} GetPage: Tempo auf {1}ms pro Anfrage gedrosselt", strGrabber, _minIntervalMs);
+      }
+    }
+  }
+
   private static void ClearPageCache()
   {
     IMDBPageCache = new Hashtable();
@@ -1969,6 +2067,9 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
         return (string)IMDBPageCache[strUrl];
       }
     }
+
+    System.Threading.Interlocked.Increment(ref _requestCount);
+    WaitForRateWindow(strUrl);
 
     HttpWebRequest req = null;
     try
@@ -2015,19 +2116,26 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
     catch (WebException webEx)
     {
       var response = webEx.Response as HttpWebResponse;
-      if (response != null && (int)response.StatusCode == 429 && retryCount < 3)
+      if (response != null && (int)response.StatusCode == 429 && retryCount < 5)
       {
-        int sleepMs = (retryCount + 1) * 5000;
+        // Messung 12.12.2026: nach einem 429 ist die API nach ~1 s wieder bedienbar.
+        // Deshalb 1s/2s/4s/8s/16s statt der alten 5s/10s/15s-Leiter.
+        int sleepMs = 1000 << retryCount;
+        if (sleepMs > 16000)
+        {
+          sleepMs = 16000;
+        }
         string retryAfter = response.Headers["Retry-After"];
         int seconds = 0;
         if (!string.IsNullOrEmpty(retryAfter) && int.TryParse(retryAfter, out seconds))
         {
-          if (seconds > 0)
+          if (seconds > 0 && seconds * 1000 > sleepMs)
           {
             sleepMs = seconds * 1000;
           }
         }
         Log.Debug("{0} GetPage: 429 Too Many Requests. Attempt: {1}. Wait {2}ms...", strGrabber, retryCount + 1, sleepMs);
+        SetRateCooldown(sleepMs);
         System.Threading.Thread.Sleep(sleepMs);
  
         return GetPage(strUrl, strEncode, cache, retryCount + 1);
@@ -2085,9 +2193,18 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
   {
     JObject mainResult = null;
     string currentPage = strUrl;
+    var seenTokens = new HashSet<string>(StringComparer.Ordinal);
+    int pageCount = 0;
 
     while (true)
     {
+      pageCount++;
+      if (pageCount > 50)
+      {
+        Log.Debug("{0} GetPages: Seitenlimit (50) erreicht, breche ab: {1}", strGrabber, HideAPIKey(strUrl));
+        break;
+      }
+
       string json = GetPage(currentPage, strEncode, cache);
       if (string.IsNullOrWhiteSpace(json))
       {
@@ -2117,8 +2234,15 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
         break;
       }
 
+      string tokenValue = token.ToString();
+      if (!seenTokens.Add(tokenValue))
+      {
+        Log.Debug("{0} GetPages: pageToken wiederholt sich, breche ab nach {1} Seite(n): {2}", strGrabber, pageCount, HideAPIKey(strUrl));
+        break;
+      }
+
       string separator = strUrl.Contains("?") ? "&" : "?";
-      currentPage = string.Format("{0}{1}pageToken={2}", strUrl, separator, token.ToString());
+      currentPage = string.Format("{0}{1}pageToken={2}", strUrl, separator, tokenValue);
     }
 
     if (mainResult != null)
