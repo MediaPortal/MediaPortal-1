@@ -27,7 +27,7 @@ using Newtonsoft.Json.Linq;
 
 internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
 {
-  const string strGrabberVersion = "20261212.I";
+  const string strGrabberVersion = "20261215.I";
   const int HTTP_TIMEOUT_MS = 20000;   // pro HTTP-Anfrage, danach wird hart abgebrochen
   const int MAX_FILMOGRAPHY_PAGES = 40; // Notbremse gegen endloses Blaettern
 
@@ -2601,10 +2601,9 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       req.Headers.Add("Accept-Language", "en-US,en;q=0.5");
       req.Accept = "application/json";
   
-      // Proxy: kein Auto-Proxy. Die WPAD-Erkennung kann minutenlang haengen und
-      // HttpWebRequest.Timeout deckt sie nicht ab - genau das sieht wie ein
-      // "MP friert ein" ohne Logzeile aus.
-      req.Proxy = null;
+      // Proxy: System-Proxy verwenden (Originalverhalten). Haengende
+      // Proxy-Erkennung wird durch FetchBody (eigener Thread + Abort) begrenzt.
+      req.Proxy.Credentials = CredentialCache.DefaultCredentials;
   
       // Cookie
       req.CookieContainer = new CookieContainer();
