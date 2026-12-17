@@ -28,7 +28,7 @@ using System.Web;
 internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
 {
   const string strGrabber = "TI_MDB";
-  const string strGrabberVersion = "20261212.I";
+  const string strGrabberVersion = "20261217.I";
 
   public Grabber()
   {
@@ -369,12 +369,12 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
       }
       catch { }
 
-      // ID nicht gefunden (z.B. von MediaPortal gekuerzte tt-Nummer): ID aus dem
-      // Suchstring entfernen, sonst liefert die Titelsuche 0 Treffer.
+      // ID not found (e.g. tt number shortened by MediaPortal): strip the ID from
+      // the search string, otherwise the title search returns 0 results.
       string sClean = Regex.Replace(searchStr, @"(?:\s|\+|^)(?:tt\d{7,10}|-[\s\+]TMDB\d+)\b", string.Empty).Trim();
       if (!string.IsNullOrEmpty(sClean) && !string.Equals(sClean, searchStr, StringComparison.Ordinal))
       {
-        Log.Debug("{0} ID nicht gefunden ({1}{2}), Titelsuche mit: {3}", strGrabber, imdbMovieID, tmdbMovieID, sClean);
+        Log.Debug("{0} ID not found ({1}{2}), title search with: {3}", strGrabber, imdbMovieID, tmdbMovieID, sClean);
         searchStr = sClean;
       }
     }
@@ -1955,18 +1955,18 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
 
   private static Hashtable IMDBPageCache;
 
-  // Gemeinsames Rate-Limit-Fenster: api.tiffara.com antwortet nach rund 20 Anfragen
-  // im kurzen Fenster mit 429 (Messung 12.12.2026: 21x 200, dann 429; nach 1 s wieder 200).
-  // Deshalb (a) sanfte Grunddrosselung, (b) nach einem 429 warten ALLE folgenden
-  // Anfragen, nicht nur die betroffene, und (c) die Wartezeit beginnt bei 1 s.
+  // Shared rate-limit window: api.tiffara.com returns 429 after about 20 requests
+  // in a short window (measured 12.12.2026: 21x 200, then 429; 200 again after 1 s).
+  // Therefore (a) gentle base throttling, (b) after a 429 ALL following requests
+  // wait, not only the affected one, and (c) the wait starts at 1 s.
   private static readonly object RateLimitLock = new object();
   private static readonly Queue<DateTime> _recentRequests = new Queue<DateTime>();
   private static DateTime _nextRequestAllowedUtc = DateTime.MinValue;
   private static DateTime _lastRequestUtc = DateTime.MinValue;
   private static int _requestCount = 0;
   private static int _rateLimitHits = 0;
-  private const int MIN_REQUEST_INTERVAL_MS = 75;     // nur Burst-Bremse, normaler Abruf bleibt schnell
-  private const int SLOW_REQUEST_INTERVAL_MS = 200;   // nach einem 429: ~5 Anfragen/s
+  private const int MIN_REQUEST_INTERVAL_MS = 75;     // burst brake only, normal fetching stays fast
+  private const int SLOW_REQUEST_INTERVAL_MS = 200;   // after a 429: ~5 requests/s
   private const int MAX_REQUESTS_PER_SECOND = 12;
   private static int _minIntervalMs = MIN_REQUEST_INTERVAL_MS;
 
@@ -2008,7 +2008,7 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
     {
       waitMs = 60000;
     }
-    Log.Debug("{0} GetPage: Rate-Limit-Cooldown aktiv, warte {1}ms vor {2}", strGrabber, waitMs, HideAPIKey(strUrl));
+    Log.Debug("{0} GetPage: Rate-limit cooldown active, waiting {1}ms before {2}", strGrabber, waitMs, HideAPIKey(strUrl));
     System.Threading.Thread.Sleep(waitMs);
     MarkRequestSent();
   }
@@ -2039,7 +2039,7 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
       if (_minIntervalMs < SLOW_REQUEST_INTERVAL_MS)
       {
         _minIntervalMs = SLOW_REQUEST_INTERVAL_MS;
-        Log.Debug("{0} GetPage: Tempo auf {1}ms pro Anfrage gedrosselt", strGrabber, _minIntervalMs);
+        Log.Debug("{0} GetPage: pacing throttled to {1}ms per request", strGrabber, _minIntervalMs);
       }
     }
   }
@@ -2118,8 +2118,8 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
       var response = webEx.Response as HttpWebResponse;
       if (response != null && (int)response.StatusCode == 429 && retryCount < 5)
       {
-        // Messung 12.12.2026: nach einem 429 ist die API nach ~1 s wieder bedienbar.
-        // Deshalb 1s/2s/4s/8s/16s statt der alten 5s/10s/15s-Leiter.
+        // Measured 12.12.2026: after a 429 the API is usable again after ~1 s.
+        // Therefore 1s/2s/4s/8s/16s instead of the old 5s/10s/15s ladder.
         int sleepMs = 1000 << retryCount;
         if (sleepMs > 16000)
         {
@@ -2201,7 +2201,7 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
       pageCount++;
       if (pageCount > 50)
       {
-        Log.Debug("{0} GetPages: Seitenlimit (50) erreicht, breche ab: {1}", strGrabber, HideAPIKey(strUrl));
+        Log.Debug("{0} GetPages: page limit (50) reached, aborting: {1}", strGrabber, HideAPIKey(strUrl));
         break;
       }
 
@@ -2237,7 +2237,7 @@ internal class Grabber : MarshalByRefObject, IIMDBScriptGrabber
       string tokenValue = token.ToString();
       if (!seenTokens.Add(tokenValue))
       {
-        Log.Debug("{0} GetPages: pageToken wiederholt sich, breche ab nach {1} Seite(n): {2}", strGrabber, pageCount, HideAPIKey(strUrl));
+        Log.Debug("{0} GetPages: pageToken repeats, aborting after {1} page(s): {2}", strGrabber, pageCount, HideAPIKey(strUrl));
         break;
       }
 
