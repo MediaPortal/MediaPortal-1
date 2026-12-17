@@ -27,16 +27,33 @@ using Newtonsoft.Json.Linq;
 
 internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
 {
-  const string strGrabberVersion = "20260721.V";
+  const string strGrabberVersion = "20261217.I";
+  const int HTTP_TIMEOUT_MS = 20000;   // per HTTP request, then the request is hard-aborted
+  const int MAX_FILMOGRAPHY_PAGES = 40; // emergency stop against endless paging
+
+
+  /// <summary>
+  /// Runs on first access to the class and thus records in the log which
+  /// script file MediaPortal actually loaded.
+  /// </summary>
+  static InternalActorsGrabber()
+  {
+    try
+    {
+      Log.Debug("InternalActorsGrabber - Script loaded. Version: {0}.", strGrabberVersion);
+    }
+    catch { }
+  }
 
   private TMDBMovie tmdbMovie;
+
   private TMDBMovie imdbMovie;
 
   public const string TITLE_MASK = "{0}{1}{2}"; // {0} - Title {1} - Separator {2} - Original Title {3} - Year
   public const string TITLE_SEPARATOR = " / ";
 
   public const bool FULL_ACTOR_INFO = false; // true - TMDB + IMDB, false - TMDB or IMDB
-  public const bool GET_ACTOR_AWARDS = true;
+  public const bool GET_ACTOR_AWARDS = false; // test build: awards off (each request can time out after up to 20 s)
 
   #region ActorMoviesDetails
 
@@ -479,9 +496,14 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       #endregion
 
       string absoluteUri;
+      DateTime fetchStart = DateTime.Now;
+      Log.Debug("InternalActorsGrabber - GetActorDetails - fetch started: {0}", HideAPIKey(url.URL));
       string html = GetPage(url.URL, "utf-8", out absoluteUri);
+      Log.Debug("InternalActorsGrabber - GetActorDetails - fetch finished after {0} ms, {1} chars",
+                (int)(DateTime.Now - fetchStart).TotalMilliseconds, html == null ? 0 : html.Length);
       if (string.IsNullOrEmpty(html))
       {
+        Log.Error("InternalActorsGrabber - GetActorDetails - empty fetch for {0}, skipping actor", HideAPIKey(url.URL));
         return false;
       }
 
@@ -511,8 +533,20 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       actor.DateOfBirth = string.Empty;
       if (!string.IsNullOrEmpty(JsonActor.DateOfBirth))
       {
-        DateTime date = DateTime.Parse(JsonActor.DateOfBirth);
-        actor.DateOfBirth = String.Format("{0:D}", date);
+        DateTime date;
+        if (TryParseActorDate(JsonActor.DateOfBirth, out date))
+        {
+          actor.DateOfBirth = String.Format("{0:D}", date);
+        }
+        else if (Regex.IsMatch(JsonActor.DateOfBirth, @"^\d{4}"))
+        {
+          // Only the year is known (IMDB returns 0 for month/day)
+          actor.DateOfBirth = Regex.Match(JsonActor.DateOfBirth, @"^(\d{4})").Groups[1].Value;
+        }
+        else
+        {
+          Log.Debug("InternalActorsGrabber - GetActorDetails - Birth date not parsable: {0}", JsonActor.DateOfBirth);
+        }
       }
 
       // Birth Place
@@ -526,8 +560,19 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       actor.DateOfDeath = string.Empty;
       if (!string.IsNullOrEmpty(JsonActor.DateOfDeath))
       {
-        DateTime date = DateTime.Parse(JsonActor.DateOfDeath);
-        actor.DateOfDeath = String.Format("{0:D}", date);
+        DateTime date;
+        if (TryParseActorDate(JsonActor.DateOfDeath, out date))
+        {
+          actor.DateOfDeath = String.Format("{0:D}", date);
+        }
+        else if (Regex.IsMatch(JsonActor.DateOfDeath, @"^\d{4}"))
+        {
+          actor.DateOfDeath = Regex.Match(JsonActor.DateOfDeath, @"^(\d{4})").Groups[1].Value;
+        }
+        else
+        {
+          Log.Debug("InternalActorsGrabber - GetActorDetails - Death date not parsable: {0}", JsonActor.DateOfDeath);
+        }
       }
 
       if (!string.IsNullOrEmpty(actor.DateOfDeath))
@@ -1002,12 +1047,20 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       }
       if (Actor.birthDate != null)
       {
-        oReturn.DateOfBirth = string.Format("{0}-{1:D2}-{2:D2}", Actor.birthDate.year, Actor.birthDate.month, Actor.birthDate.day);
+        string birth = FormatActorDate(Actor.birthDate);
+        if (!string.IsNullOrEmpty(birth))
+        {
+          oReturn.DateOfBirth = birth;
+        }
         oReturn.PlaceOfBirth = !string.IsNullOrEmpty(Actor.birthLocation) ? Actor.birthLocation : string.Empty;
       }
-      if (Actor.birthDate != null)
+      if (Actor.deathDate != null)
       {
-        oReturn.DateOfDeath = string.Format("{0}-{1:D2}-{2:D2}", Actor.deathDate.year, Actor.deathDate.month, Actor.deathDate.day);
+        string death = FormatActorDate(Actor.deathDate);
+        if (!string.IsNullOrEmpty(death))
+        {
+          oReturn.DateOfDeath = death;
+        }
         oReturn.PlaceOfDeath = !string.IsNullOrEmpty(Actor.deathLocation) ? Actor.deathLocation : string.Empty;
         if (!string.IsNullOrEmpty(Actor.deathLocation) && !string.IsNullOrEmpty(Actor.deathReason))
         {
@@ -1808,15 +1861,21 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
 
           if (!string.IsNullOrEmpty(Actor.birthday))
           {
-            DateTime date = DateTime.Parse(Actor.birthday);
-            actor.DateOfBirth = String.Format("{0:D}", date);
+            DateTime date;
+            if (TryParseActorDate(Actor.birthday, out date))
+            {
+              actor.DateOfBirth = String.Format("{0:D}", date);
+            }
           }
           actor.PlaceOfBirth = Actor.place_of_birth;
 
           if (!string.IsNullOrEmpty(Actor.deathday))
           {
-            DateTime date = DateTime.Parse(Actor.deathday);
-            actor.DateOfDeath = String.Format("{0:D}", date);
+            DateTime date;
+            if (TryParseActorDate(Actor.deathday, out date))
+            {
+              actor.DateOfDeath = String.Format("{0:D}", date);
+            }
           }
 
           actor.MiniBiography = GetMiniDescription(Actor.biography);
@@ -2201,6 +2260,59 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
     { "DE", "Steinbock|Wassermann|Fische|Widder|Stier|Zwillinge|Krebs|Löwe|Jungfrau|Waage|Skorpion|Schütze" }
   };
 
+  /// <summary>
+  /// Builds a safely parseable string from an IMDB date structure.
+  /// Returns "" if no year is present, and only "yyyy" if month/day are missing
+  /// (IMDB returns 0 for incomplete dates).
+  /// </summary>
+  private static string FormatActorDate(IMDBDate date)
+  {
+    if (date == null || date.year <= 0)
+    {
+      return string.Empty;
+    }
+
+    if (date.month >= 1 && date.month <= 12 && date.day >= 1 && date.day <= 31)
+    {
+      string full = string.Format("{0}-{1:D2}-{2:D2}", date.year, date.month, date.day);
+      DateTime parsed;
+      if (TryParseActorDate(full, out parsed))
+      {
+        return full;
+      }
+    }
+
+    return date.year.ToString(CultureInfo.InvariantCulture);
+  }
+
+  /// <summary>
+  /// Tolerant parsing of dates from grabber responses. Never throws, so a single
+  /// malformed record does not abort the whole actor fetch.
+  /// </summary>
+  private static bool TryParseActorDate(string value, out DateTime date)
+  {
+    date = DateTime.MinValue;
+    if (string.IsNullOrEmpty(value))
+    {
+      return false;
+    }
+
+    string s = value.Trim();
+    string[] formats =
+    {
+      "yyyy-MM-dd", "yyyy-M-d", "yyyy-MM", "yyyy/MM/dd", "yyyy.MM.dd",
+      "dd.MM.yyyy", "d.M.yyyy",
+      "yyyyMMdd", "d MMMM yyyy", "MMMM d, yyyy", "d MMM yyyy", "MMM d, yyyy"
+    };
+
+    if (DateTime.TryParseExact(s, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+    {
+      return true;
+    }
+
+    return DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
+  }
+
   private static string GetZodiac(string sDate)
   {
     if (string.IsNullOrEmpty(sDate))
@@ -2279,10 +2391,18 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
 
     try 
     {
-      DateTime date = DateTime.Parse(deathday);
+      DateTime date;
+      if (!TryParseActorDate(deathday, out date))
+      {
+        return string.Empty;
+      }
       if (!string.IsNullOrEmpty(birthday))
       {
-        DateTime bday = DateTime.Parse(birthday);
+        DateTime bday;
+        if (!TryParseActorDate(birthday, out bday))
+        {
+          return string.Empty;
+        }
         int age = date.Year - bday.Year;
         if (bday > date.AddYears(-age)) 
         {
@@ -2366,6 +2486,82 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
     return url.Replace(API_KEY, "<APIKEY>");
   }
 
+  /// <summary>
+  /// Executes the HTTP request in its own thread and hard-aborts it after
+  /// timeoutMs. Needed because HttpWebRequest.Timeout does not cover hanging
+  /// DNS/proxy resolution or a stuck socket: the script would then stall
+  /// without an error line (MP appears frozen).
+  /// </summary>
+  private static string FetchBody(HttpWebRequest req, string strEncode, int timeoutMs,
+                                  out string absoluteUri, out int statusCode,
+                                  out bool timedOut, out string errorText, out string retryAfter)
+  {
+    string body = string.Empty;
+    string uri = string.Empty;
+    string err = string.Empty;
+    string retry = string.Empty;
+    int code = 0;
+    bool ok = false;
+
+    System.Threading.Thread worker = new System.Threading.Thread(delegate()
+    {
+      try
+      {
+        using (HttpWebResponse response = (HttpWebResponse)req.GetResponse())
+        {
+          code = (int)response.StatusCode;
+          if (response.ResponseUri != null)
+          {
+            uri = response.ResponseUri.AbsoluteUri;
+          }
+          retry = response.Headers["Retry-After"];
+
+          Encoding encode = Encoding.GetEncoding(strEncode);
+          using (Stream receiveStream = response.GetResponseStream())
+          {
+            if (receiveStream != null)
+            {
+              using (StreamReader sr = new StreamReader(receiveStream, encode))
+              {
+                body = sr.ReadToEnd().Trim();
+              }
+            }
+          }
+        }
+        ok = true;
+      }
+      catch (Exception ex)
+      {
+        err = ex.Message;
+        WebException webEx = ex as WebException;
+        if (webEx != null && webEx.Response is HttpWebResponse)
+        {
+          HttpWebResponse wr = (HttpWebResponse)webEx.Response;
+          code = (int)wr.StatusCode;
+          retry = wr.Headers["Retry-After"];
+        }
+      }
+    });
+
+    worker.IsBackground = true;
+    worker.Name = "MP-ActorGrabber-HTTP";
+    worker.Start();
+
+    bool finished = worker.Join(timeoutMs);
+    if (!finished)
+    {
+      try { req.Abort(); } catch { }
+      err = string.Format("no response within {0} ms, request aborted", timeoutMs);
+    }
+
+    absoluteUri = uri;
+    statusCode = code;
+    timedOut = !finished;
+    errorText = ok ? string.Empty : err;
+    retryAfter = retry;
+    return ok ? body : string.Empty;
+  }
+
   private static Hashtable IMDBPageCache;
 
   private static void ClearPageCache()
@@ -2405,49 +2601,35 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
       req.Headers.Add("Accept-Language", "en-US,en;q=0.5");
       req.Accept = "application/json";
   
-      // Proxy 
+      // Proxy: use system proxy (original behavior). Hanging proxy
+      // detection is bounded by FetchBody (own thread + abort).
       req.Proxy.Credentials = CredentialCache.DefaultCredentials;
   
       // Cookie
       req.CookieContainer = new CookieContainer();
   
       // Timeout
-      req.Timeout = 20000;
-      req.ReadWriteTimeout = 20000;
+      req.Timeout = HTTP_TIMEOUT_MS;
+      req.ReadWriteTimeout = HTTP_TIMEOUT_MS;
+      req.KeepAlive = false;
   
-      // Response
-      using (HttpWebResponse response = (HttpWebResponse)req.GetResponse())
+      // Response - with a hard deadline (see FetchBody)
+      int statusCode = 0;
+      bool timedOut = false;
+      string fetchError = string.Empty;
+      string retryAfterHeader = string.Empty;
+
+      strBody = FetchBody(req, strEncode, HTTP_TIMEOUT_MS + 10000, out absoluteUri, out statusCode, out timedOut, out fetchError, out retryAfterHeader);
+
+      if (timedOut)
       {
-        if (response.StatusCode != HttpStatusCode.OK)
-        {
-          Log.Debug("InternalActorsScriptGrabber - GetPage: Response code {0}/{1}", (int)response.StatusCode, response.StatusCode);
-        }
-  
-        // URI
-        absoluteUri = response.ResponseUri.AbsoluteUri;
-  
-        // Encoding: depends on selected page
-        Encoding encode = Encoding.GetEncoding(strEncode);
-  
-        // Get Page
-        using (Stream receiveStream = response.GetResponseStream())
-        {
-          using (StreamReader sr = new StreamReader(receiveStream, encode))
-          {
-            strBody = sr.ReadToEnd().Trim();
-          }
-        }
+        Log.Error("InternalActorsScriptGrabber - GetPage: timeout after {0} ms, request aborted: {1}", HTTP_TIMEOUT_MS + 10000, HideAPIKey(strUrl));
       }
-    }
-    catch (WebException webEx)
-    {
-      var response = webEx.Response as HttpWebResponse;
-      if (response != null && (int)response.StatusCode == 429 && retryCount < 3)
+      else if (statusCode == 429 && retryCount < 3)
       {
           int sleepMs = (retryCount + 1) * 5000;
-          string retryAfter = response.Headers["Retry-After"];
           int seconds = 0;
-          if (!string.IsNullOrEmpty(retryAfter) && int.TryParse(retryAfter, out seconds))
+          if (!string.IsNullOrEmpty(retryAfterHeader) && int.TryParse(retryAfterHeader, out seconds))
           {
             if (seconds > 0)
             {
@@ -2459,7 +2641,14 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
           
           return GetPage(strUrl, strEncode, out absoluteUri, cache, retryCount + 1);
       }
-      Log.Error("InternalActorsScriptGrabber - GetPage: WebException: {0} err:{1}", HideAPIKey(strUrl), webEx.Message);
+      else if (!string.IsNullOrEmpty(fetchError))
+      {
+        Log.Error("InternalActorsScriptGrabber - GetPage: WebException: {0} err:{1}", HideAPIKey(strUrl), fetchError);
+      }
+      else if (statusCode != 0 && statusCode != 200)
+      {
+        Log.Debug("InternalActorsScriptGrabber - GetPage: Response code {0}", statusCode);
+      }
     }
     catch (Exception ex)
     {
@@ -2508,20 +2697,68 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
     return strBody;
   }
 
+  /// <summary>
+  /// Key of a filmography/cast entry for duplicate detection.
+  /// The tiffara cursor is a keyset {votes,id}; for entries with 0 votes it
+  /// stalls and the API returns the same page again. Without this check
+  /// duplicates (and an endless loop) would result.
+  /// </summary>
+  private static string PageItemKey(JToken item)
+  {
+    if (item == null)
+    {
+      return null;
+    }
+    JToken t = item["title"];
+    if (t != null && t["id"] != null)
+    {
+      return "t:" + t["id"].ToString();
+    }
+    JToken n = item["name"];
+    if (n != null && n["id"] != null)
+    {
+      return "n:" + n["id"].ToString();
+    }
+    if (item["id"] != null)
+    {
+      return "i:" + item["id"].ToString();
+    }
+    return null;
+  }
+
   public string GetPages(string strUrl, string strEncode, out string absoluteUri, bool cache = true)
   {
     JObject mainResult = null;
     string currentPage = strUrl;
+    absoluteUri = strUrl;
 
-    while (true)
+    HashSet<string> seenTokens = new HashSet<string>();
+    HashSet<string> seenUrls = new HashSet<string>();
+    int pageCount = 0;
+    int removedDuplicates = 0;
+    string stopReason = null;
+
+    while (pageCount < MAX_FILMOGRAPHY_PAGES)
     {
+      pageCount++;
       string json = GetPage(currentPage, strEncode, out absoluteUri, cache);
       if (string.IsNullOrWhiteSpace(json))
       {
         break;
       }
 
-      JObject pageData = JObject.Parse(json);
+      JObject pageData;
+      try
+      {
+        pageData = JObject.Parse(json);
+      }
+      catch (Exception ex)
+      {
+        Log.Error("InternalActorsScriptGrabber - GetPages: JSON unreadable, aborting after {0} page(s): {1} ({2})",
+          pageCount, ex.Message, HideAPIKey(currentPage));
+        break;
+      }
+
       if (mainResult == null)
       {
         mainResult = pageData;
@@ -2532,20 +2769,71 @@ internal class InternalActorsGrabber : IIMDBInternalActorsScriptGrabber
         if (arrayProperty != null)
         {
           var mainArray = mainResult[arrayProperty.Name] as JArray;
-          if (mainArray != null)
+          var pageArray = arrayProperty.Value as JArray;
+          if (mainArray != null && pageArray != null)
           {
-            mainArray.Merge(arrayProperty.Value);
+            HashSet<string> known = new HashSet<string>();
+            foreach (JToken item in mainArray)
+            {
+              string key = PageItemKey(item);
+              if (key != null)
+              {
+                known.Add(key);
+              }
+            }
+            foreach (JToken item in pageArray.ToList())
+            {
+              string key = PageItemKey(item);
+              if (key != null && !known.Add(key))
+              {
+                removedDuplicates++;
+                continue;
+              }
+              mainArray.Add(item);
+            }
           }
         }
       }
+
       var token = pageData["nextPageToken"];
-      if (token == null || string.IsNullOrEmpty(token.ToString()))
+      string nextToken = (token == null || token.Type == JTokenType.Null) ? string.Empty : token.ToString().Trim();
+      if (nextToken.Length == 0)
       {
         break;
       }
 
+      // The same cursor again means the API makes no progress. This is exactly
+      // where the V3 loop ran forever because the response came from the cache (no delay).
+      if (!seenTokens.Add(nextToken))
+      {
+        stopReason = "tiffara returns the same pageToken again";
+        break;
+      }
+
       string separator = strUrl.Contains("?") ? "&" : "?";
-      currentPage = string.Format("{0}{1}pageToken={2}", strUrl, separator, token.ToString());
+      string nextUrl = string.Format("{0}{1}pageToken={2}", strUrl, separator, Uri.EscapeDataString(nextToken));
+      if (!seenUrls.Add(nextUrl))
+      {
+        stopReason = "page URL repeats";
+        break;
+      }
+
+      currentPage = nextUrl;
+    }
+
+    if (stopReason == null && pageCount >= MAX_FILMOGRAPHY_PAGES)
+    {
+      stopReason = string.Format("page limit {0} reached", MAX_FILMOGRAPHY_PAGES);
+    }
+
+    if (stopReason != null)
+    {
+      Log.Info("InternalActorsScriptGrabber - GetPages: paging stopped after {0} page(s) ({1}), duplicates removed: {2}: {3}",
+        pageCount, stopReason, removedDuplicates, HideAPIKey(strUrl));
+    }
+    else if (removedDuplicates > 0)
+    {
+      Log.Debug("InternalActorsScriptGrabber - GetPages: {0} duplicates removed: {1}", removedDuplicates, HideAPIKey(strUrl));
     }
 
     if (mainResult != null)
