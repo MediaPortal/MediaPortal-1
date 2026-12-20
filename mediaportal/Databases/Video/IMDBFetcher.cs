@@ -2002,7 +2002,7 @@ namespace MediaPortal.Video.Database
 
     private static bool MatchImdb(ref string strToMatch)
     {
-      Match match = Regex.Match(strToMatch, @"tt[\d]{7,8}?", RegexOptions.IgnoreCase);
+      Match match = Regex.Match(strToMatch, @"tt\d{7,10}(?!\d)", RegexOptions.IgnoreCase);
       
       if (match.Success)
       {
