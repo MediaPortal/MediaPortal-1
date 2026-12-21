@@ -111,13 +111,13 @@ namespace MediaPortal.Music.Database
         }
 
         var match = new AllMusicArtistMatch
-          {
-            Artist = name,
-            ArtistUrl = MusicBrainzClient.ArtistUrl(id),
-            Genre = DescribeArtist(artist),
-            ImageUrl = string.Empty,
-            YearsActive = MusicBrainzClient.LifeSpan(artist)
-          };
+        {
+          Artist = name,
+          ArtistUrl = MusicBrainzClient.ArtistUrl(id),
+          Genre = DescribeArtist(artist),
+          ImageUrl = string.Empty,
+          YearsActive = MusicBrainzClient.LifeSpan(artist)
+        };
 
         allMatches.Add(match);
       }

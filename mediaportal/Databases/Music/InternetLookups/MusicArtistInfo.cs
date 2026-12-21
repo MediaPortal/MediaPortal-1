@@ -197,18 +197,18 @@ namespace MediaPortal.Music.Database
       }
 
       var artistInfo = new ArtistInfo
-        {
-          Artist = name.Length > 0 ? name : string.Empty,
-          Image = string.Empty,
-          Born = string.Join(", ", born.ToArray()),
-          YearsActive = type == "Person" ? string.Empty : MusicBrainzClient.LifeSpan(artist),
-          Genres = MusicBrainzClient.GenreText(artist),
-          Tones = string.Empty,
-          Styles = string.Join(", ", styles.ToArray()),
-          Instruments = string.Empty,
-          AMGBio = biography,
-          Misc = "MusicBrainz: https://musicbrainz.org/artist/" + artistId
-        };
+      {
+        Artist = name.Length > 0 ? name : string.Empty,
+        Image = string.Empty,
+        Born = string.Join(", ", born.ToArray()),
+        YearsActive = type == "Person" ? string.Empty : MusicBrainzClient.LifeSpan(artist),
+        Genres = MusicBrainzClient.GenreText(artist),
+        Tones = string.Empty,
+        Styles = string.Join(", ", styles.ToArray()),
+        Instruments = string.Empty,
+        AMGBio = biography,
+        Misc = "MusicBrainz: https://musicbrainz.org/artist/" + artistId
+      };
 
       AddDiscography(artistId, artistInfo);
 
@@ -322,7 +322,7 @@ namespace MediaPortal.Music.Database
         releases.Add(entry);
       }
 
-      releases.Sort(delegate(ReleaseEntry left, ReleaseEntry right)
+      releases.Sort(delegate (ReleaseEntry left, ReleaseEntry right)
                       {
                         return string.Compare(left.SortKey, right.SortKey, StringComparison.Ordinal);
                       });
@@ -359,7 +359,7 @@ namespace MediaPortal.Music.Database
         return 0;
       }
 
-      return text.Split(new[] {Environment.NewLine}, StringSplitOptions.RemoveEmptyEntries).Length;
+      return text.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries).Length;
     }
 
     /// <summary>One line of the discography lists plus the data needed to sort and group it.</summary>

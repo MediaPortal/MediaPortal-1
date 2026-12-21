@@ -144,12 +144,12 @@ namespace MediaPortal.Music.Database
       get
       {
         string strFormattedTracks = string.Empty;
-        string[] strTracks = _strTracks.Split(new char[] {'|'});
+        string[] strTracks = _strTracks.Split(new char[] { '|' });
         foreach (string track in strTracks)
         {
-          string[] strTrackParts = track.Split(new char[] {'@'});
+          string[] strTrackParts = track.Split(new char[] { '@' });
 
-          if( strTrackParts.Count() < 3)
+          if (strTrackParts.Count() < 3)
           {
             continue;
           }
@@ -243,20 +243,20 @@ namespace MediaPortal.Music.Database
       }
 
       var album = new AlbumInfo
-        {
-          Album = albumTitle,
-          Artist = albumArtist,
-          AlbumArtist = albumArtist,
-          Genre = MusicBrainzClient.GenreText(group),
-          Tones = string.Empty,
-          Styles = string.Join(", ", styles.ToArray()),
-          Review = review,
-          // Cover Art Archive serves the front cover of a release group without an api key
-          Image = "https://coverartarchive.org/release-group/" + releaseGroupId + "/front-500",
-          Rating = 0,
-          Tracks = BuildTrackList(release),
-          Year = iYear
-        };
+      {
+        Album = albumTitle,
+        Artist = albumArtist,
+        AlbumArtist = albumArtist,
+        Genre = MusicBrainzClient.GenreText(group),
+        Tones = string.Empty,
+        Styles = string.Join(", ", styles.ToArray()),
+        Review = review,
+        // Cover Art Archive serves the front cover of a release group without an api key
+        Image = "https://coverartarchive.org/release-group/" + releaseGroupId + "/front-500",
+        Rating = 0,
+        Tracks = BuildTrackList(release),
+        Year = iYear
+      };
 
       Set(album);
 
@@ -288,7 +288,7 @@ namespace MediaPortal.Music.Database
     /// <returns></returns>
     public AlbumInfo Get()
     {
-     var album = new AlbumInfo();
+      var album = new AlbumInfo();
       if (_bLoaded)
       {
         int iYear;

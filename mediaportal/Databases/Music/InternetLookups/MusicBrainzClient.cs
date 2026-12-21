@@ -204,7 +204,7 @@ namespace MediaPortal.Music.Database
         weighted.Add(new KeyValuePair<int, string>(count, Text(item, "name")));
       }
 
-      weighted.Sort(delegate(KeyValuePair<int, string> left, KeyValuePair<int, string> right)
+      weighted.Sort(delegate (KeyValuePair<int, string> left, KeyValuePair<int, string> right)
                       {
                         return right.Key.CompareTo(left.Key);
                       });
