@@ -7,53 +7,57 @@ exclude-contributors:
   - dependabot
 categories:
   - title: ❗️ Breaking Changes
-    labels:
-      - breaking
-      - breaking changes
+    semver-increment: major
+    when:
+      labels:
+        - breaking
+        - breaking changes
   - title: 🎥 Mediaportal
-    labels:
-      - database
-      - engine
-      - grabber
-      - MPE
-      - tuning
-      - TV
-      - Jira
+    when:
+      labels:
+        - database
+        - engine
+        - grabber
+        - MPE
+        - tuning
+        - TV
+        - Jira
   - title: 📱 Skins
-    labels:
-      - skin
+    when:
+      labels:
+        - skin
   - title: 🚀 Features
-    labels:
-      - feature
-      - enhancement
+    when:
+      labels:
+        - feature
+        - enhancement
   - title: 🐛 Bug Fixes
-    labels:
-      - fix
-      - bug
-      - bugfix
-      - critical
+    when:
+      labels:
+        - fix
+        - bug
+        - bugfix
+        - critical
   - title: 🧰 Maintenance
-    labels:
-      - chore
-      - cosmetic
-      - dependencies
-      - documentation
-      - workflow
-change-template: "- $TITLE @$AUTHOR ($URL)"
+    when:
+      labels:
+        - chore
+        - cosmetic
+        - dependencies
+        - documentation
+        - workflow
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: major
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      label: minor
+  - type: version-resolver
+    semver-increment: patch
+change-template: "- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_URL)"
 change-title-escapes: '\<*_&'  # You can add # and @ to disable mentions, and add ` to disable code blocks.
-version-resolver:
-  major:
-    labels:
-      - major
-      - breaking
-  minor:
-    labels:
-      - minor
-  patch:
-    labels:
-      - patch
-      - dependencies
-  default: patch
 template: |
   [![Downloads](https://img.shields.io/github/downloads/$OWNER/$REPOSITORY/Release_$RESOLVED_VERSION/total)](https://github.com/$OWNER/$REPOSITORY/releases/tag/Release_$RESOLVED_VERSION)
 
