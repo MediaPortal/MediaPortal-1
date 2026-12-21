@@ -55,7 +55,7 @@ namespace MediaPortal.Video.Database
     private bool _skipExisting;
     private bool _refreshdbOnly;
     private bool _fetchActors;
-    
+
     public IMDBFetcher(IMDB.IProgress progress)
     {
       _imdb = new IMDB(this);
@@ -73,17 +73,17 @@ namespace MediaPortal.Video.Database
     public bool Fetch(string movieName)
     {
       _movieName = movieName;
-      
+
       if (movieName == string.Empty)
       {
         return true;
       }
-      
+
       if (!OnSearchStarting(this))
       {
         return false;
       }
-      
+
       _movieThread = new Thread(FetchThread);
       _movieThread.Name = "IMDBFetcher";
       _movieThread.IsBackground = true;
@@ -102,7 +102,7 @@ namespace MediaPortal.Video.Database
       try
       {
         _disableCancel = false;
-        
+
         if (_movieName == null)
         {
           return;
@@ -110,7 +110,7 @@ namespace MediaPortal.Video.Database
 
         _imdb.Find(_movieName);
       }
-      catch (ThreadAbortException) {}
+      catch (ThreadAbortException) { }
       finally
       {
         OnSearchEnd(this);
@@ -174,10 +174,10 @@ namespace MediaPortal.Video.Database
 
     #region Fetch Movie details
 
-     public bool FetchDetails(int selectedMovie, ref IMDBMovie currentMovie)
-     {
-       return FetchDetails(selectedMovie, ref currentMovie, true);
-     }
+    public bool FetchDetails(int selectedMovie, ref IMDBMovie currentMovie)
+    {
+      return FetchDetails(selectedMovie, ref currentMovie, true);
+    }
 
     // Movie details fetch/refresh
     public bool FetchDetails(int selectedMovie, ref IMDBMovie currentMovie, bool addToDatabase)
@@ -186,7 +186,7 @@ namespace MediaPortal.Video.Database
       {
         _movieDetails = currentMovie;
         _addToDatabase = addToDatabase;
-        
+
         if ((selectedMovie < 0) || (selectedMovie >= Count))
         {
           return true;
@@ -194,12 +194,12 @@ namespace MediaPortal.Video.Database
 
         _url = this[selectedMovie];
         _movieName = _url.Title;
-        
+
         if (!OnDetailsStarting(this))
         {
           return false;
         }
-        
+
         _detailsThread = new Thread(FetchDetailsThread);
         _detailsThread.IsBackground = true;
         _detailsThread.Name = "IMDBDetails";
@@ -218,23 +218,23 @@ namespace MediaPortal.Video.Database
       }
       return true;
     }
-    
+
     private void FetchDetailsThread()
     {
       try
       {
         _disableCancel = false;
-        
+
         if (_movieDetails == null)
         {
           _movieDetails = new IMDBMovie();
         }
-        
+
         if (_url == null)
         {
           return;
         }
-        
+
         // Progress bar visualization (GUI and Config), not neccessary as we see text but it looks better then text only
         // Action steps in code for which we want to see progress increase
         // Action 0-1 - Movie details fetch (20%)
@@ -242,21 +242,21 @@ namespace MediaPortal.Video.Database
         // Action 2-3 - FanArt download & actors fetch (60%)
         // Action 3-4 - Actor fetch (80%)
         // Action 3-4 - End (100%)
-        
+
         string line1 = GUILocalizeStrings.Get(198);
         OnProgress(line1, _url.Title, string.Empty, 0);
-        
+
         if (_imdb.GetDetails(_url, ref _movieDetails))
         {
           //percent = percent + step; // **Progress bar downloading details end
           OnProgress(line1, _url.Title, string.Empty, 20);
-          
+
           // Get special settings for grabbing
           bool folderTitle = _foldercheck;
           int faCount;
           bool stripPrefix;
           bool useFanArt;
-          
+
           using (Settings xmlreader = new MPSettings())
           {
             // Number of downloaded fanart per movie
@@ -264,7 +264,7 @@ namespace MediaPortal.Video.Database
             stripPrefix = xmlreader.GetValueAsBool("moviedatabase", "striptitleprefixes", false);
             useFanArt = xmlreader.GetValueAsBool("moviedatabase", "usefanart", false);
           }
-          
+
           if (stripPrefix)
           {
             string tmpTitle = _movieDetails.Title;
@@ -295,7 +295,7 @@ namespace MediaPortal.Video.Database
             // Remove stack endings for video file(CD, Part...)
             if (files.Count > 0)
             {
-              movieFile = (string) files[0];
+              movieFile = (string)files[0];
               Util.Utils.RemoveStackEndings(ref movieFile);
             }
 
@@ -315,7 +315,7 @@ namespace MediaPortal.Video.Database
                 _movieDetails.ThumbURL = "file://" + localCover;
               }
             }
-              // Try local movefilename.jpg
+            // Try local movefilename.jpg
             else if (File.Exists(localCover))
             {
               _movieDetails.ThumbURL = "file://" + localCover;
@@ -362,7 +362,7 @@ namespace MediaPortal.Video.Database
                   // **Progress bar message for IMPAw end
                   OnProgress(line1, _url.Title, string.Empty, 30);
                 }
-                
+
                 // All fail, last try IMDB
                 if (impSearch.Count == 0 && tmdbSearch.Count == 0)
                 {
@@ -409,16 +409,16 @@ namespace MediaPortal.Video.Database
             // **Progress bar message fanart start
             line1 = GUILocalizeStrings.Get(921) + ": Fanart";
             OnProgress(line1, _url.Title, string.Empty, 40);
-            
+
             string localFanart = string.Empty;
             FanArt fanartSearch = new FanArt();
-            
+
             // Check local fanart (only if every movie is in it's own folder), lookin for fanart.jpg
             // Looking for fanart.jpg or videofilename-fanart.jpg
             if (folderTitle)
             {
               localFanart = moviePath + @"\fanart.jpg";
-              
+
               if (File.Exists(localFanart))
               {
                 _movieDetails.FanartURL = "file://" + localFanart;
@@ -426,7 +426,7 @@ namespace MediaPortal.Video.Database
               else
               {
                 localFanart = moviePath + @"\" + Util.Utils.GetFilename(movieFile, true) + @"-fanart.jpg";
-                
+
                 if (File.Exists(localFanart))
                 {
                   _movieDetails.FanartURL = "file://" + localFanart;
@@ -436,13 +436,13 @@ namespace MediaPortal.Video.Database
             else
             {
               localFanart = moviePath + @"\" + Util.Utils.GetFilename(movieFile, true) + @"-fanart.jpg";
-              
+
               if (File.Exists(localFanart))
               {
                 _movieDetails.FanartURL = "file://" + localFanart;
               }
             }
-            
+
             OnProgress(line1, _url.Title, string.Empty, 50);
             if (_movieDetails.FanartURL == string.Empty || _movieDetails.FanartURL == Strings.Unknown)
             {
@@ -455,7 +455,7 @@ namespace MediaPortal.Video.Database
             {
               fanartSearch.GetLocalFanart(_movieDetails.ID, _movieDetails.FanartURL, 0);
             }
-            
+
             // **Progress bar message fanart End
             OnProgress(line1, _url.Title, string.Empty, 60);
           }
@@ -482,15 +482,15 @@ namespace MediaPortal.Video.Database
           if (_movieDetails.ID >= 0 && _addToDatabase)
           {
             // **Progress bar downloading cover art, final step
-            line1 = GUILocalizeStrings.Get(1009); 
+            line1 = GUILocalizeStrings.Get(1009);
             OnProgress(line1, _url.Title, string.Empty, 80);
-            
+
             // Save cover thumbs
             if (!string.IsNullOrEmpty(_movieDetails.ThumbURL))
             {
               DownloadCoverArt(Thumbs.MovieTitle, _movieDetails.ThumbURL, titleExt);
             }
-            
+
             // Set folder.jpg for ripped DVDs
             try
             {
@@ -501,7 +501,7 @@ namespace MediaPortal.Video.Database
               {
                 // Remove \VIDEO_TS from directory structure
                 string directoryDVD = path.Substring(0, path.LastIndexOf(@"\"));
-                
+
                 if (Directory.Exists(directoryDVD))
                 {
                   // Copy large cover file as folder.jpg
@@ -513,7 +513,7 @@ namespace MediaPortal.Video.Database
             {
               Log.Error("IMDBFetcher.FetchDetailsThread() folder.jpg copy error: {0}", ex.Message);
             }
-            
+
             // Check movie table if there is an entry that new movie is already played as share
             int percentage = 0;
             int timesWatched = 0;
@@ -525,7 +525,7 @@ namespace MediaPortal.Video.Database
 
             // Save movie info
             VideoDatabase.SetMovieInfoById(_movieDetails.ID, ref _movieDetails, true);
-            
+
             // Add custom user groups
             if (_movieDetails.ID > 0)
             {
@@ -556,7 +556,7 @@ namespace MediaPortal.Video.Database
           _movieDetails = null;
         }
       }
-      catch (ThreadAbortException) {}
+      catch (ThreadAbortException) { }
       finally
       {
         OnDetailsEnd(this);
@@ -582,18 +582,18 @@ namespace MediaPortal.Video.Database
       {
         return false;
       }
-      
+
       _actorsThread = new Thread(FetchActorsThread);
       _actorsThread.IsBackground = true;
       _actorsThread.Name = "IMDBActors";
       _actorsThread.Start();
-      
+
       if (!OnActorsStarted(this))
       {
         CancelFetchActors();
         return false;
       }
-      
+
       return true;
     }
 
@@ -607,7 +607,7 @@ namespace MediaPortal.Video.Database
       finally
       {
         OnDetailsEnd(this);
-        
+
         if (_actorsThread.IsAlive)
         {
           _actorsThread.Abort();
@@ -621,7 +621,7 @@ namespace MediaPortal.Video.Database
     private void FetchActorsInMovie(bool updateMovieInfo)
     {
       ArrayList actors = new ArrayList();
-      
+
       if (_movieDetails == null)
       {
         return;
@@ -638,7 +638,7 @@ namespace MediaPortal.Video.Database
       {
         return;
       }
-      
+
       if (actors.Count > 0)
       {
         double percent = 0.00;
@@ -670,7 +670,7 @@ namespace MediaPortal.Video.Database
           role = temp[2];
 
           percent += step;
-          OnProgress(actorName + (string.IsNullOrEmpty(role) ? "" : " as " + role), string.Empty, string.Empty, (int) percent);
+          OnProgress(actorName + (string.IsNullOrEmpty(role) ? "" : " as " + role), string.Empty, string.Empty, (int)percent);
 
           // Add actor and link actor to movie
           int actorId = VideoDatabase.AddActor(actorImdbId, actorName);
@@ -681,7 +681,7 @@ namespace MediaPortal.Video.Database
           }
 
           VideoDatabase.AddActorToMovie(_movieDetails.ID, actorId, role);
-          
+
           // Update director in movieinfo
           if (director)
           {
@@ -707,7 +707,7 @@ namespace MediaPortal.Video.Database
         }
       }
     }
-    
+
     #endregion
 
     #region Single Actor info fetch/refresh
@@ -724,7 +724,7 @@ namespace MediaPortal.Video.Database
     {
       if (actor == string.Empty)
         return null;
-      
+
       IMDBFetcher fetcher = new IMDBFetcher(progress);
       fetcher._movieDetails = details;
       // Find actor
@@ -759,7 +759,7 @@ namespace MediaPortal.Video.Database
       }
       return null;
     }
-    
+
     public IMDB FindActor(string actor)
     {
       if (!OnActorInfoStarting(this))
@@ -772,14 +772,14 @@ namespace MediaPortal.Video.Database
       _actorThread.IsBackground = true;
       _actorThread.Name = "IMDBSingleActor";
       _actorThread.Start();
-      
+
       //if (!OnActorInfoStarting(this))
       if (OnActorsStarted(this))
       {
         CancelFetchActor();
         return _imdb;
       }
-      
+
       return _imdb;
     }
 
@@ -793,7 +793,7 @@ namespace MediaPortal.Video.Database
       finally
       {
         OnDetailsEnd(this);
-        
+
         if (_actorThread.IsAlive)
         {
           _actorThread.Abort();
@@ -828,7 +828,7 @@ namespace MediaPortal.Video.Database
       _actorId = actorId;
       _actorIndex = actorIndex;
 
-      if(_actorThread != null)
+      if (_actorThread != null)
       {
         _actorThread.Abort();
         _actorThread = null;
@@ -844,7 +844,7 @@ namespace MediaPortal.Video.Database
         CancelFetchActor();
         return _imdbActor;
       }
-      
+
       return _imdbActor;
     }
 
@@ -858,7 +858,7 @@ namespace MediaPortal.Video.Database
       finally
       {
         OnDetailsEnd(this);
-        
+
         if (_actorThread.IsAlive)
         {
           _actorThread.Abort();
@@ -882,7 +882,7 @@ namespace MediaPortal.Video.Database
       {
         string actorRole = _imdbActor[j].Role;
         string actorMovieId = _imdbActor[j].MovieImdbID;
-        
+
         if (actorMovieId == _movieDetails.IMDBNumber)
         {
           if (!string.IsNullOrEmpty(actorRole))
@@ -914,7 +914,7 @@ namespace MediaPortal.Video.Database
       }
 
       VideoDatabase.SetActorInfo(_actorId, _imdbActor);
-      
+
       // Actor thumbs
       if (!string.IsNullOrEmpty(_imdbActor.ThumbnailUrl) && !userActorImage)
       {
@@ -943,7 +943,7 @@ namespace MediaPortal.Video.Database
     }
 
     #endregion
-    
+
     public void CancelFetchActors()
     {
       if (_actorsThread == null)
@@ -1375,7 +1375,7 @@ namespace MediaPortal.Video.Database
 
       Util.Utils.RemoveStackEndings(ref strMovieName);
       currentMovie.SearchString = strMovieName;
-      
+
       if (currentMovie.ID >= 0 || !addToDatabase)
       {
         if (!Win32API.IsConnectedToInternet())
@@ -1435,14 +1435,14 @@ namespace MediaPortal.Video.Database
             if (fetcher.Count > 0)
             {
               int iMoviesFound = fetcher.Count;
-              
+
               // EPG - one result, get movie without ask
               if (iMoviesFound == 1 && !addToDatabase)
               {
                 selectedMovie = 0;
                 break;
               }
-              
+
               //GEMX 28.03.08: There should always be a choice to enter the movie manually 
               //               in case the 1 and only found name is wrong
               if (!fetcher.OnSelectMovie(fetcher, out selectedMovie))
@@ -1470,12 +1470,12 @@ namespace MediaPortal.Video.Database
               {
                 return false;
               }
-              
+
               if (!fetcher.OnRequestMovieTitle(fetcher, out strMovieName))
               {
                 return false;
               }
-              
+
               if (strMovieName == string.Empty)
               {
                 return false;
@@ -1483,12 +1483,12 @@ namespace MediaPortal.Video.Database
             }
           }
         } while (selectedMovie < 0);
-        
+
         if (!fetcher.FetchDetails(selectedMovie, ref currentMovie, addToDatabase))
         {
           return false;
         }
-        
+
         IMDBMovie movieDetails = fetcher.Movie;
 
         if (movieDetails != null)
@@ -1500,12 +1500,12 @@ namespace MediaPortal.Video.Database
           currentMovie = movieDetails;
           return true;
         }
-        
+
         if (fetcher.Movie == null)
         {
           fetcher.Movie = currentMovie;
         }
-        
+
         return fetcher.OnDetailsNotFound(fetcher);
       }
       return false;
@@ -1571,20 +1571,20 @@ namespace MediaPortal.Video.Database
     {
       bool success = true;
       ArrayList availableFiles = new ArrayList();
-      
+
       foreach (string path in paths)
       // Caution - Thumb creation spam no1 starts in CountFiles
       {
         VideoDatabase.GetVideoFiles(path, ref availableFiles);
       }
-      
+
       if (progress != null)
       {
         progress.OnScanStart(availableFiles.Count);
       }
 
       int count = 1;
-      
+
       foreach (string file in availableFiles)
       {
         if ((progress != null) && (!progress.OnScanIterating(count)))
@@ -1598,7 +1598,7 @@ namespace MediaPortal.Video.Database
 
         var pattern = Util.Utils.StackExpression();
         int stackSequence = 0; // seq 0 = [x-y], seq 1 = CD1, Part1....
-        
+
         for (int i = 0; i < pattern.Length; i++)
         {
           if (pattern[i].IsMatch(file))
@@ -1675,7 +1675,7 @@ namespace MediaPortal.Video.Database
           success = false;
           break;
         }
-        
+
         if ((progress != null) && (!progress.OnScanIterated(count++)))
         {
           success = false;
@@ -1704,7 +1704,7 @@ namespace MediaPortal.Video.Database
                                 bool getActors, bool refreshDBonly)
     {
       bool success = true;
-      
+
       if (progress != null)
       {
         progress.OnScanStart(1);
@@ -1795,7 +1795,7 @@ namespace MediaPortal.Video.Database
       }
       return success;
     }
-    
+
     public static bool GetInfoFromIMDB(IMDB.IProgress progress, ref IMDBMovie movieDetails, bool isFuzzyMatching,
                                        bool getActors)
     {
@@ -1844,7 +1844,7 @@ namespace MediaPortal.Video.Database
             xmlwriter.SetValueAsBool("thumbnails", "videoondemand", false);
           }
           List<GUIListItem> items = dir.GetDirectoryUnProtectedExt(path, true);
-          
+
           foreach (GUIListItem item in items)
           {
             if (item.IsFolder)
@@ -1898,50 +1898,87 @@ namespace MediaPortal.Video.Database
     {
       try
       {
-      // First check for DVD/BD folders and take main path
-      bool isDvdBd = false;
-      if (path.ToUpperInvariant().Contains(@"\VIDEO_TS"))
-      {
-        path = path.Replace(@"\VIDEO_TS", string.Empty);
-        isDvdBd = true;
-      }
-      else if (path.ToUpperInvariant().Contains(@"\BDMV"))
-      {
-        path = path.Replace(@"\BDMV", string.Empty);
-        isDvdBd = true;
-      }
-
-      // DVD or BD
-      if (isDvdBd || dedicatedMovieFolders)
-      {
-        // Check for tt in path name
-        if (MatchImdb(ref path))
+        // First check for DVD/BD folders and take main path
+        bool isDvdBd = false;
+        if (path.ToUpperInvariant().Contains(@"\VIDEO_TS"))
         {
-          searchString = path;
+          path = path.Replace(@"\VIDEO_TS", string.Empty);
+          isDvdBd = true;
+        }
+        else if (path.ToUpperInvariant().Contains(@"\BDMV"))
+        {
+          path = path.Replace(@"\BDMV", string.Empty);
+          isDvdBd = true;
+        }
+
+        // DVD or BD
+        if (isDvdBd || dedicatedMovieFolders)
+        {
+          // Check for tt in path name
+          if (MatchImdb(ref path))
+          {
+            searchString = path;
+          }
+          else
+          {
+            // Get all txt and nfo files in main path directory
+            ArrayList files = new ArrayList();
+            string[] txtFiles = Directory.GetFiles(path, "*.txt", SearchOption.TopDirectoryOnly);
+            files.AddRange(txtFiles);
+            txtFiles = Directory.GetFiles(path, "*.nfo", SearchOption.TopDirectoryOnly);
+            files.AddRange(txtFiles);
+
+            foreach (string file in files)
+            {
+              if (File.Exists(file))
+              {
+                // Check for tt in txt or nfo filename
+                string strFile = file;
+
+                if (MatchImdb(ref strFile))
+                {
+                  searchString = strFile;
+                  return;
+                }
+
+                // check for tt in files content (firts match success will break loop))
+                string txt = string.Empty;
+                using (StreamReader reader = new StreamReader(file))
+                {
+                  txt = reader.ReadToEnd();
+
+                  if (MatchImdb(ref txt))
+                  {
+                    searchString = txt;
+                    break;
+                  }
+                }
+              }
+            }
+          }
         }
         else
         {
-          // Get all txt and nfo files in main path directory
-          ArrayList files = new ArrayList();
-          string[] txtFiles = Directory.GetFiles(path, "*.txt", SearchOption.TopDirectoryOnly);
-          files.AddRange(txtFiles);
-          txtFiles = Directory.GetFiles(path, "*.nfo", SearchOption.TopDirectoryOnly);
-          files.AddRange(txtFiles);
+          // normal videos (nfo or txt files must contain videofilename part)
+          string[] txtFile = {
+                               path + @"\" + Util.Utils.GetFilename(filename,true) + @"-IMDB.txt",
+                               path + @"\" + Util.Utils.GetFilename(filename,true) + @"-IMDB.nfo",
+                               path + @"\" + Util.Utils.GetFilename(filename,true) + @".nfo",
+                               path + @"\" + Util.Utils.GetFilename(filename,true) + @".txt",
+                             };
 
-          foreach (string file in files)
+          foreach (string file in txtFile)
           {
             if (File.Exists(file))
             {
-              // Check for tt in txt or nfo filename
+              // check first tt in filename
               string strFile = file;
-              
               if (MatchImdb(ref strFile))
               {
                 searchString = strFile;
                 return;
               }
-              
-              // check for tt in files content (firts match success will break loop))
+              // check filename content for tt
               string txt = string.Empty;
               using (StreamReader reader = new StreamReader(file))
               {
@@ -1957,43 +1994,6 @@ namespace MediaPortal.Video.Database
           }
         }
       }
-      else
-      {
-        // normal videos (nfo or txt files must contain videofilename part)
-        string[] txtFile = {
-                               path + @"\" + Util.Utils.GetFilename(filename,true) + @"-IMDB.txt",
-                               path + @"\" + Util.Utils.GetFilename(filename,true) + @"-IMDB.nfo",
-                               path + @"\" + Util.Utils.GetFilename(filename,true) + @".nfo",
-                               path + @"\" + Util.Utils.GetFilename(filename,true) + @".txt",
-                             };
-
-        foreach (string file in txtFile)
-        {
-          if (File.Exists(file))
-          {
-            // check first tt in filename
-            string strFile = file;
-            if (MatchImdb(ref strFile))
-            {
-              searchString = strFile;
-              return;
-            }
-            // check filename content for tt
-            string txt = string.Empty;
-            using (StreamReader reader = new StreamReader(file))
-            {
-              txt = reader.ReadToEnd();
-
-              if (MatchImdb(ref txt))
-              {
-                searchString = txt;
-                break;
-              }
-            }
-          }
-        }
-      }
-      }
       catch (Exception ex)
       {
         Log.Error("IMDBFetcher SearchForImdbId exception {0}", ex.Message);
@@ -2002,8 +2002,8 @@ namespace MediaPortal.Video.Database
 
     private static bool MatchImdb(ref string strToMatch)
     {
-      Match match = Regex.Match(strToMatch, @"tt[\d]{7,8}?", RegexOptions.IgnoreCase);
-      
+      Match match = Regex.Match(strToMatch, @"tt\d{7,10}(?!\d)", RegexOptions.IgnoreCase);
+
       if (match.Success)
       {
         strToMatch = match.Value;
