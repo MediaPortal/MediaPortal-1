@@ -19,13 +19,16 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
-using HtmlAgilityPack;
+using MediaPortal.GUI.Library;
+using Newtonsoft.Json.Linq;
 
 namespace MediaPortal.Music.Database
 {
   /// <summary>
-  /// Class that converts data scraped from allmusic.com into database objects <see cref="ArtistInfo"/>
+  /// Class that converts data retrieved from MusicBrainz (and optionally Wikipedia)
+  /// into database objects <see cref="ArtistInfo"/>.
   /// </summary>
   public class MusicArtistInfo
   {
@@ -143,103 +146,78 @@ namespace MediaPortal.Music.Database
     #region Public Methods
 
     /// <summary>
-    /// Parse the Detail Page returned from the Allmusic Scraper
+    /// Load the artist details from MusicBrainz. The url is the pseudo url returned by
+    /// <see cref="AllmusicSiteScraper.GetArtists"/> ("mbid:&lt;guid&gt;").
     /// </summary>
-    /// <param name="strUrl">URL of artist details page</param>
-    /// <returns>True is scrape was sucessful</returns>
+    /// <param name="strUrl">Url of the artist</param>
+    /// <returns>True if the lookup was sucessful</returns>
     public bool Parse(string strUrl)
     {
-      var mainPage = new HtmlWeb().Load(strUrl);
-
-      // moods
-      var moods = string.Empty;
-      var moodNodes = mainPage.DocumentNode.SelectNodes(@"//section[@class=""moods""]/ul/*");
-      if (moodNodes != null)
+      string artistId = MusicBrainzClient.GetId(strUrl);
+      if (artistId.Length == 0)
       {
-        moods = moodNodes.Aggregate(moods, (current, mood) => current + (AllmusicSiteScraper.CleanInnerText(mood) + ", "));
-        moods = moods.TrimEnd(new[] {',', ' '});
+        Log.Debug("MusicArtistInfo.Parse: not a MusicBrainz url: {0}", strUrl);
+        return false;
       }
 
-      // artist name
-      var artistName = AllmusicSiteScraper.CleanInnerText(mainPage.DocumentNode.SelectSingleNode(@"//h2[@clas=""artist-name""]"));
-
-      // artist image URL
-      var artistImg = AllmusicSiteScraper.CleanAttribute(mainPage.DocumentNode.SelectSingleNode(@"//div[@class=""artist-image""]/img"), "src");
-
-      //years active
-      var yearsActive = AllmusicSiteScraper.CleanInnerText(mainPage.DocumentNode.SelectSingleNode(@"//section[@class=""basic-info""]/div[@class=""active-dates""]/div"));
-
-      //genre
-      var genres = string.Empty;
-      var genreNodes = mainPage.DocumentNode.SelectNodes(@"//section[@class=""basic-info""]/div[@class=""genre""]/div/a");
-      if (genreNodes != null)
+      JObject artist = MusicBrainzClient.LookupArtist(artistId);
+      if (artist == null)
       {
-        genres = genreNodes.Aggregate(genres, (current, genre) => current + (AllmusicSiteScraper.CleanInnerText(genre) + ", "));
-        genres = genres.TrimEnd(new[] { ',', ' ' }); // remove trailing ", "        
+        Log.Debug("MusicArtistInfo.Parse: no data for artist {0}", artistId);
+        return false;
       }
 
-      // born / formed
-      var born = AllmusicSiteScraper.CleanInnerText(mainPage.DocumentNode.SelectSingleNode(@"//section[@class=""basic-info""]/div[@class=""birth""]/div"));
+      string name = MusicBrainzClient.Text(artist, "name");
+      string type = MusicBrainzClient.Text(artist, "type");
+      string area = MusicBrainzClient.AreaText(artist);
+      string begin = MusicBrainzClient.Text(artist["life-span"], "begin");
 
-      // styles
-      var styles = string.Empty;
-      var styleNodes = mainPage.DocumentNode.SelectNodes(@"//section[@class=""basic-info""]/div[@class=""styles""]/div/a");
-      if (styleNodes != null)
+      // born / formed: date of the life span plus the area the artist comes from
+      var born = new List<string>();
+      if (begin.Length > 0)
       {
-        styles = styleNodes.Aggregate(styles, (current, style) => current + (AllmusicSiteScraper.CleanInnerText(style) + ", "));
-        styles = styles.TrimEnd(new[] { ',', ' ' }); // remove trailing ", "
+        born.Add(begin);
       }
-      
-      // bio
-      var bio = string.Empty;
-      var bioURL = "http://www.allmusic.com/" + AllmusicSiteScraper.CleanAttribute(mainPage.DocumentNode.SelectSingleNode(@"//ul[@class=""tabs overview""]/li[@class=""tab biography""]/a"), "href");
-      if (!string.IsNullOrEmpty(bioURL))
+      if (area.Length > 0)
       {
-        var bioPage = new HtmlWeb().Load(bioURL);
-        bio = AllmusicSiteScraper.CleanInnerText(bioPage.DocumentNode.SelectSingleNode(@"//section[@class=""biography""]/div[@class=""text""]"));
+        born.Add(area);
       }
 
-      // albums
-      var albumList = string.Empty;
-      var albumPageURL = "http://www.allmusic.com/" + AllmusicSiteScraper.CleanAttribute(mainPage.DocumentNode.SelectSingleNode(@"//ul[@class=""tabs overview""]/li[@class=""tab discography""]/a"), "href");
-      if (!string.IsNullOrEmpty(albumPageURL))
+      // styles carry what MusicBrainz knows besides genres: the type of the artist
+      var styles = new List<string>();
+      if (type.Length > 0)
       {
-        var albumPage = new HtmlWeb().Load(albumPageURL);
-        var albums = albumPage.DocumentNode.SelectNodes(@"//section[@class=""discography""]/table/tbody/tr");
-        if (albums != null)
-        {
-          foreach (var album in albums)
-          {
-            var year = AllmusicSiteScraper.CleanInnerText(album.SelectSingleNode(@"td[@class=""year""]"));
-            var title = AllmusicSiteScraper.CleanInnerText(album.SelectSingleNode(@"td[@class=""title""]/a"));
-            var label = AllmusicSiteScraper.CleanInnerText(album.SelectSingleNode(@"td[@class=""label""]"));
-
-            albumList += year + " - " + title + " (" + label + ")" + Environment.NewLine;
-          }
-        }
+        styles.Add(type);
       }
 
+      string biography = string.Empty;
+      if (MusicBrainzScraper.WikipediaBiographyEnabled && name.Length > 0)
+      {
+        biography = MusicBrainzClient.WikipediaBiography(name);
+      }
 
       var artistInfo = new ArtistInfo
-      {
-        AMGBio = bio,
-        Albums = albumList,
-        Artist = artistName,
-        Born = born,
-        Compilations = string.Empty,
-        Genres = genres,
-        Image = artistImg,
-        Instruments = string.Empty,
-        Misc = string.Empty,
-        Singles = string.Empty,
-        Styles = styles,
-        Tones = moods,
-        YearsActive = yearsActive
-      };
+        {
+          Artist = name.Length > 0 ? name : string.Empty,
+          Image = string.Empty,
+          Born = string.Join(", ", born.ToArray()),
+          YearsActive = type == "Person" ? string.Empty : MusicBrainzClient.LifeSpan(artist),
+          Genres = MusicBrainzClient.GenreText(artist),
+          Tones = string.Empty,
+          Styles = string.Join(", ", styles.ToArray()),
+          Instruments = string.Empty,
+          AMGBio = biography,
+          Misc = "MusicBrainz: https://musicbrainz.org/artist/" + artistId
+        };
+
+      AddDiscography(artistId, artistInfo);
 
       Set(artistInfo);
 
       _bLoaded = true;
+      Log.Debug("MusicArtistInfo.Parse: loaded '{0}' (albums {1}, compilations {2}, singles {3}, bio {4} chars)",
+                name, CountLines(artistInfo.Albums), CountLines(artistInfo.Compilations),
+                CountLines(artistInfo.Singles), biography.Length);
       return _bLoaded;
     }
 
@@ -290,6 +268,107 @@ namespace MediaPortal.Music.Database
         artist.Misc = Misc;
       }
       return artist;
+    }
+
+    #endregion
+
+    #region private methods
+
+    /// <summary>
+    /// Build the album / compilation / single lists from the release groups of the artist.
+    /// </summary>
+    private static void AddDiscography(string artistId, ArtistInfo artistInfo)
+    {
+      JArray groups = MusicBrainzClient.BrowseReleaseGroups(artistId);
+      if (groups == null || groups.Count == 0)
+      {
+        artistInfo.Albums = string.Empty;
+        artistInfo.Compilations = string.Empty;
+        artistInfo.Singles = string.Empty;
+        return;
+      }
+
+      var releases = new List<ReleaseEntry>();
+      foreach (JToken group in groups)
+      {
+        string title = MusicBrainzClient.Text(group, "title");
+        if (title.Length == 0)
+        {
+          continue;
+        }
+
+        string date = MusicBrainzClient.Text(group, "first-release-date");
+        string year = MusicBrainzClient.YearOf(date);
+        string primaryType = MusicBrainzClient.Text(group, "primary-type");
+        List<string> secondaryTypes = MusicBrainzClient.Strings(group["secondary-types"]);
+
+        var kind = new List<string>();
+        if (primaryType.Length > 0)
+        {
+          kind.Add(primaryType);
+        }
+        else
+        {
+          kind.Add("Release");
+        }
+        kind.AddRange(secondaryTypes);
+
+        var entry = new ReleaseEntry();
+        entry.SortKey = (date.Length > 0 ? date.PadRight(10, '0') : "9999-99-99") + "|" + title.ToLowerInvariant();
+        entry.Line = (year.Length > 0 ? year + " - " : string.Empty) + title + " (" +
+                     string.Join(", ", kind.ToArray()) + ")" + Environment.NewLine;
+        entry.PrimaryType = primaryType;
+        entry.SecondaryTypes = string.Join(";", secondaryTypes.ToArray());
+        releases.Add(entry);
+      }
+
+      releases.Sort(delegate(ReleaseEntry left, ReleaseEntry right)
+                      {
+                        return string.Compare(left.SortKey, right.SortKey, StringComparison.Ordinal);
+                      });
+
+      var albums = new System.Text.StringBuilder();
+      var compilations = new System.Text.StringBuilder();
+      var singles = new System.Text.StringBuilder();
+
+      foreach (ReleaseEntry release in releases)
+      {
+        if (release.PrimaryType == "Single" || release.PrimaryType == "EP")
+        {
+          singles.Append(release.Line);
+        }
+        else if (release.SecondaryTypes.IndexOf("Compilation", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+          compilations.Append(release.Line);
+        }
+        else
+        {
+          albums.Append(release.Line);
+        }
+      }
+
+      artistInfo.Albums = albums.ToString();
+      artistInfo.Compilations = compilations.ToString();
+      artistInfo.Singles = singles.ToString();
+    }
+
+    private static int CountLines(string text)
+    {
+      if (string.IsNullOrEmpty(text))
+      {
+        return 0;
+      }
+
+      return text.Split(new[] {Environment.NewLine}, StringSplitOptions.RemoveEmptyEntries).Length;
+    }
+
+    /// <summary>One line of the discography lists plus the data needed to sort and group it.</summary>
+    private sealed class ReleaseEntry
+    {
+      public string SortKey = string.Empty;
+      public string Line = string.Empty;
+      public string PrimaryType = string.Empty;
+      public string SecondaryTypes = string.Empty;
     }
 
     #endregion

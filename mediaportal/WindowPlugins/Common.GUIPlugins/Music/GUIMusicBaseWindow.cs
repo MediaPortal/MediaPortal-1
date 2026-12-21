@@ -1487,7 +1487,7 @@ namespace MediaPortal.GUI.Music
           dlgProgress.ShowProgressBar(true);
         }
 
-        var scraper = new AllmusicSiteScraper();
+        var scraper = new MusicBrainzScraper();
         List<AllMusicArtistMatch> artists;
         if (scraper.GetArtists(artistName, out artists))
         {
@@ -1795,7 +1795,7 @@ namespace MediaPortal.GUI.Music
           dlgProgress.ShowProgressBar(true);
         }
 
-        var scraper = new AllmusicSiteScraper();
+        var scraper = new MusicBrainzScraper();
         List<AllMusicArtistMatch> artists;
         var selectedMatch = new AllMusicArtistMatch();
 

@@ -320,14 +320,13 @@
     <Compile Include="MediaInfoService\SqlLite\MediaInfoDatabaseSqlLite.cs" />
     <Compile Include="Music\InternetLookups\AllMusicAlbumMatch.cs" />
     <Compile Include="Music\InternetLookups\AllMusicArtistMatch.cs" />
+    <Compile Include="Music\InternetLookups\MusicBrainzClient.cs" />
+    <Compile Include="Music\InternetLookups\MusicBrainzScraper.cs" />
     <Compile Include="Music\MusicDatabaseSettings.cs" />
     <Compile Include="Music\InternetLookups\AlbumInfo.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Music\AlbumSort.cs" />
-    <Compile Include="Music\InternetLookups\AllmusicSiteScraper.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Music\InternetLookups\AmazonWebservice.cs" />
     <Compile Include="Music\InternetLookups\ArtistInfo.cs">
       <SubType>Code</SubType>

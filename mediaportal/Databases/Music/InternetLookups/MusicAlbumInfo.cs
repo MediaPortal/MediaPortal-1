@@ -19,15 +19,18 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text.RegularExpressions;
-using HtmlAgilityPack;
+using System.Text;
+using MediaPortal.GUI.Library;
+using Newtonsoft.Json.Linq;
 
 namespace MediaPortal.Music.Database
 {
   /// <summary>
-  /// Class that converts data scraped from allmusic.com into database objects <see cref="AlbumInfo"/>
+  /// Class that converts data retrieved from MusicBrainz (and optionally Wikipedia)
+  /// into database objects <see cref="AlbumInfo"/>.
   /// </summary>
   public class MusicAlbumInfo
   {
@@ -171,113 +174,95 @@ namespace MediaPortal.Music.Database
     #region Public Methods
 
     /// <summary>
-    /// Take URL of an album details page and scrape details
+    /// Take the pseudo url of a release group (see <see cref="AllmusicSiteScraper.GetAlbumUrl"/>)
+    /// and load the album details from MusicBrainz.
     /// </summary>
-    /// <param name="strUrl">URL of album details page</param>
-    /// <returns>True if scrape was successful</returns>
+    /// <param name="strUrl">Url of the album</param>
+    /// <returns>True if the lookup was successful</returns>
     public bool Parse(string strUrl)
     {
-      var albumPage = new HtmlWeb().Load(strUrl);
-
-      // artist
-      var strAlbumArtist = AllmusicSiteScraper.CleanInnerText(albumPage.DocumentNode.SelectSingleNode(@"//h3[@class=""album-artist""]/span/a"));
-      
-      // album
-      var strAlbum = AllmusicSiteScraper.CleanInnerText(albumPage.DocumentNode.SelectSingleNode(@"//h2[@class=""album-title""]"));
-
-      // Image URL
-      var imgURL =
-        AllmusicSiteScraper.CleanAttribute(
-          albumPage.DocumentNode.SelectSingleNode(@"//div[@class=""album-cover""]/div[@class=""album-contain""]/img"),
-          "src");
-    
-      // Rating
-      var iRating = 0;
-      var ratingMatch = AllmusicSiteScraper.CleanInnerText(albumPage.DocumentNode.SelectSingleNode(@"//div[starts-with(@class,""allmusic-rating rating-allmusic"")]"));
-      int.TryParse(ratingMatch, out iRating);  
-      
-      // year
-      var iYear = 0;
-      var yearMatch = AllmusicSiteScraper.CleanInnerText(albumPage.DocumentNode.SelectSingleNode(@"//div[@class=""release-date""]/span"));
-      yearMatch = Regex.Replace(yearMatch, @".*(\d{4})", @"$1");
-      int.TryParse(yearMatch, out iYear);
-
-      // review
-      var strReview = AllmusicSiteScraper.CleanInnerText(albumPage.DocumentNode.SelectSingleNode(@"//div[@itemprop=""reviewBody""]"));
-
-      // build up track listing into one string
-      var strTracks = string.Empty;
-      var trackNodes = albumPage.DocumentNode.SelectNodes(@"//tr[@itemprop=""track""]");
-      if (trackNodes != null)
+      string releaseGroupId = MusicBrainzClient.GetId(strUrl);
+      if (releaseGroupId.Length == 0)
       {
-        foreach (var track in trackNodes)
-        {
-          var trackNo = AllmusicSiteScraper.CleanInnerText(track.SelectSingleNode(@"td[@class=""tracknum""]"));
-          var title =
-            AllmusicSiteScraper.CleanInnerText(
-              track.SelectSingleNode(@"td[@class=""title-composer""]/div[@class=""title""]/a"));
-          var strDuration = AllmusicSiteScraper.CleanInnerText(track.SelectSingleNode(@"td[@class=""time""]"));
-          var iDuration = 0;
-          var iPos = strDuration.IndexOf(":", StringComparison.Ordinal);
-          if (iPos >= 0)
-          {
-            var strMin = strDuration.Substring(0, iPos);
-            var strSec = strDuration.Substring(iPos + 1);
-            int iMin = 0, iSec = 0;
-            Int32.TryParse(strMin, out iMin);
-            Int32.TryParse(strSec, out iSec);
-            iDuration = (iMin*60) + iSec;
-          }
+        Log.Debug("MusicAlbumInfo.Parse: not a MusicBrainz url: {0}", strUrl);
+        return false;
+      }
 
-          strTracks += trackNo + "@" + title + "@" + iDuration.ToString(CultureInfo.InvariantCulture) + "|";
+      JObject group = MusicBrainzClient.LookupReleaseGroup(releaseGroupId);
+      if (group == null)
+      {
+        Log.Debug("MusicAlbumInfo.Parse: no data for release group {0}", releaseGroupId);
+        return false;
+      }
+
+      string albumTitle = MusicBrainzClient.Text(group, "title");
+      string albumArtist = MusicBrainzClient.ArtistCredit(group);
+      if (albumArtist.Length == 0)
+      {
+        albumArtist = MusicBrainzClient.Text(group["artist"], "name");
+      }
+
+      JArray releases = MusicBrainzClient.BrowseReleases(releaseGroupId);
+      JToken release = PickRelease(releases);
+
+      string date = MusicBrainzClient.Text(group, "first-release-date");
+      if (date.Length == 0 && release != null)
+      {
+        date = MusicBrainzClient.Text(release, "date");
+      }
+
+      var iYear = 0;
+      int.TryParse(MusicBrainzClient.YearOf(date), out iYear);
+
+      // styles: what MusicBrainz knows about the release itself
+      var styles = new List<string>();
+      string primaryType = MusicBrainzClient.Text(group, "primary-type");
+      if (primaryType.Length > 0)
+      {
+        styles.Add(primaryType);
+      }
+      styles.AddRange(MusicBrainzClient.Strings(group["secondary-types"]));
+      if (release != null)
+      {
+        string status = MusicBrainzClient.Text(release, "status");
+        if (status.Length > 0)
+        {
+          styles.Add(status);
+        }
+        string label = LabelOf(release);
+        if (label.Length > 0)
+        {
+          styles.Add(label);
         }
       }
 
-      // genres
-      var strGenres = string.Empty;
-      var genreNodes = albumPage.DocumentNode.SelectNodes(@"//section[@class=""basic-info""]/div[@class=""genre""]/div/a");
-      if (genreNodes != null)
+      string review = string.Empty;
+      if (MusicBrainzScraper.WikipediaBiographyEnabled && albumTitle.Length > 0)
       {
-        strGenres = genreNodes.Aggregate(strGenres, (current, genre) => current + (AllmusicSiteScraper.CleanInnerText(genre) + ", "));
-        strGenres = strGenres.TrimEnd(new[] { ',', ' ' }); // remove trailing ", "        
-      }
-
-      // build up styles into one string
-      var strThemes = string.Empty;
-      var themeNodes = albumPage.DocumentNode.SelectNodes(@"//section[@class=""themes""]/div/span[@class=""theme""]/a");
-      if (themeNodes != null)
-      {
-        strThemes = themeNodes.Aggregate(strThemes, (current, theme) => current + (AllmusicSiteScraper.CleanInnerText(theme) + ", "));
-        strThemes = strThemes.TrimEnd(new[] { ',', ' ' }); // remove trailing ", "
-      }
-
-      // build up moods into one string
-      var strMoods = string.Empty;
-      var moodNodes = albumPage.DocumentNode.SelectNodes(@"//section[@class=""moods""]/div/span[@class=""mood""]/a");
-      if (moodNodes != null)
-      {
-        strMoods = moodNodes.Aggregate(strMoods, (current, mood) => current + (AllmusicSiteScraper.CleanInnerText(mood) + ", "));
-        strMoods = strMoods.TrimEnd(new[] { ',', ' ' }); // remove trailing ", "
+        review = MusicBrainzClient.WikipediaAlbum(albumTitle, albumArtist);
       }
 
       var album = new AlbumInfo
-      {
-        Album = strAlbum,
-        Artist = strAlbumArtist,
-        Genre = strGenres,
-        Tones = strMoods,
-        Styles = strThemes,
-        Review = strReview,
-        Image = imgURL,
-        Rating = iRating,
-        Tracks = strTracks,
-        AlbumArtist = strAlbumArtist,
-        Year = iYear
-      };
+        {
+          Album = albumTitle,
+          Artist = albumArtist,
+          AlbumArtist = albumArtist,
+          Genre = MusicBrainzClient.GenreText(group),
+          Tones = string.Empty,
+          Styles = string.Join(", ", styles.ToArray()),
+          Review = review,
+          // Cover Art Archive serves the front cover of a release group without an api key
+          Image = "https://coverartarchive.org/release-group/" + releaseGroupId + "/front-500",
+          Rating = 0,
+          Tracks = BuildTrackList(release),
+          Year = iYear
+        };
 
       Set(album);
 
       Loaded = true;
+      Log.Debug("MusicAlbumInfo.Parse: loaded '{0}' by '{1}' ({2}, {3} tracks, review {4} chars)", albumTitle,
+                albumArtist, iYear, album.Tracks.Length == 0 ? 0 : album.Tracks.Split('|').Length - 1, review.Length);
       return true;
     }
 
@@ -322,6 +307,133 @@ namespace MediaPortal.Music.Database
 
       }
       return album;
+    }
+
+    #endregion
+
+    #region private methods
+
+    /// <summary>
+    /// Pick the edition to show: official releases first, then the earliest date,
+    /// preferably one that carries a track list.
+    /// </summary>
+    private static JToken PickRelease(JArray releases)
+    {
+      if (releases == null || releases.Count == 0)
+      {
+        return null;
+      }
+
+      JToken best = null;
+      string bestKey = null;
+
+      foreach (JToken release in releases)
+      {
+        string status = MusicBrainzClient.Text(release, "status");
+        string date = MusicBrainzClient.Text(release, "date");
+        JArray media = release["media"] as JArray;
+        var hasTracks = media != null && media.Count > 0;
+
+        string key = (status == "Official" ? "0" : "1") + "|" +
+                     (hasTracks ? "0" : "1") + "|" +
+                     (date.Length > 0 ? date.PadRight(10, '0') : "9999-99-99");
+
+        if (bestKey == null || string.Compare(key, bestKey, StringComparison.Ordinal) < 0)
+        {
+          bestKey = key;
+          best = release;
+        }
+      }
+
+      return best;
+    }
+
+    private static string LabelOf(JToken release)
+    {
+      JArray labelInfo = release["label-info"] as JArray;
+      if (labelInfo == null)
+      {
+        return string.Empty;
+      }
+
+      foreach (JToken info in labelInfo)
+      {
+        string name = MusicBrainzClient.Text(info["label"], "name");
+        if (name.Length > 0)
+        {
+          return name;
+        }
+      }
+
+      return string.Empty;
+    }
+
+    /// <summary>
+    /// Build the track list in the format the info dialog expects: number@title@seconds|
+    /// </summary>
+    private static string BuildTrackList(JToken release)
+    {
+      if (release == null)
+      {
+        return string.Empty;
+      }
+
+      JArray media = release["media"] as JArray;
+      if (media == null)
+      {
+        return string.Empty;
+      }
+
+      var tracks = new StringBuilder();
+      var index = 0;
+
+      foreach (JToken medium in media)
+      {
+        JArray trackList = medium["tracks"] as JArray;
+        if (trackList == null)
+        {
+          continue;
+        }
+
+        // multi disc releases get "<disc>-<track>" so the numbers stay unique
+        string disc = media.Count > 1 ? MusicBrainzClient.Text(medium, "position") : string.Empty;
+
+        foreach (JToken track in trackList)
+        {
+          index++;
+
+          string number = MusicBrainzClient.Text(track, "number");
+          if (number.Length == 0)
+          {
+            number = index.ToString(CultureInfo.InvariantCulture);
+          }
+          else if (disc.Length > 0)
+          {
+            number = disc + "-" + number.PadLeft(2, '0');
+          }
+
+          string title = MusicBrainzClient.Text(track, "title");
+          if (title.Length == 0)
+          {
+            continue;
+          }
+
+          int length;
+          if (!int.TryParse(MusicBrainzClient.Text(track, "length"), out length))
+          {
+            length = 0;
+          }
+
+          tracks.Append(number);
+          tracks.Append("@");
+          tracks.Append(title);
+          tracks.Append("@");
+          tracks.Append((length / 1000).ToString(CultureInfo.InvariantCulture));
+          tracks.Append("|");
+        }
+      }
+
+      return tracks.ToString();
     }
 
     #endregion
