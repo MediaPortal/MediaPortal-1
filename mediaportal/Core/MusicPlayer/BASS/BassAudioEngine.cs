@@ -2459,9 +2459,6 @@ namespace MediaPortal.MusicPlayer.BASS
         return false;
       }
 
-      // reset array in case of error
-      Array.Clear(fft, 0, fft.Length);
-
       // check if player provides FFT data
       if (Config.MusicPlayer == AudioPlayer.Asio || Config.MusicPlayer == AudioPlayer.DShow)
       {
