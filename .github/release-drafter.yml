@@ -16,16 +16,22 @@ categories:
     when:
       labels:
         - database
-        - engine
+        - Engine
         - grabber
         - MPE
-        - tuning
-        - TV
+        - music
+        - video
         - Jira
+        - Release
   - title: 📱 Skins
     when:
       labels:
         - skin
+  - title: 📺 Mediaportal (TV)
+    when:
+      labels:
+        - tuning
+        - TV
   - title: 🚀 Features
     when:
       labels:
