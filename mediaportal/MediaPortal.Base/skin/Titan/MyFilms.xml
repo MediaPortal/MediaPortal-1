@@ -87,6 +87,18 @@
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
 		<control>
+			<description>Fanart scrim</description>
+			<type>image</type>
+			<id>0</id>
+			<posX>0</posX>
+			<posY>0</posY>
+			<width>1280</width>
+			<height>720</height>
+			<texture>black.png</texture>
+			<colordiffuse>a0000000</colordiffuse>
+			<visible>yes</visible>
+		</control>
+		<control>
 			<description>Overlay NonFilmstrip</description>
 			<type>image</type>
 			<id>0</id>
@@ -199,11 +211,11 @@
 					<playedColor>ff77ccff</playedColor>
 					<!-- <playedColor>ffffffff</playedColor> -->
 					<textYOff>8</textYOff>
-					<textXOff>-10</textXOff>
+					<textXOff>100</textXOff>
 					<posX>847</posX>
 					<width>433</width>
 					<textYOff>3</textYOff>
-					<textXOff>-10</textXOff>
+					<textXOff>100</textXOff>
 					<textXOff2>420</textXOff2>
 					<textYOff2>32</textYOff2>
 					<font2>font12</font2>
@@ -455,7 +467,7 @@
 			<type>label</type>
 			<id>2073</id>
 			<posX>865</posX>
-			<posY>664</posY>
+			<posY>667</posY>
 			<font>font16</font>
 			<align>left</align>
 			<textcolor>60ffffff</textcolor>
@@ -469,7 +481,7 @@
 			<type>label</type>
 			<id>1</id>
 			<posX>1265</posX>
-			<posY>693</posY>
+			<posY>687</posY>
 			<font>font12</font>
 			<align>right</align>
 			<textcolor>60ffffff</textcolor>
@@ -498,7 +510,7 @@
 			<type>label</type>
 			<id>1022</id>
 			<posX>30</posX>
-			<posY>527</posY>
+			<posY>548</posY>
 			<width>750</width>
 			<label>#myfilms.db.category.value</label>
 			<textcolor>90FFFFFF</textcolor>
@@ -512,7 +524,7 @@
 			<type>fadelabel</type>
 			<id>1</id>
 			<posX>30</posX>
-			<posY>559</posY>
+			<posY>582</posY>
 			<width>750</width>
 			<label>#myfilms.db.year.value - #myfilms.db.length.value #myfilms.db.length.unit</label>
 			<textcolor>90FFFFFF</textcolor>
@@ -526,7 +538,7 @@
 			<type>label</type>
 			<id>1</id>
 			<posX>280</posX>
-			<posY>452</posY>
+			<posY>462</posY>
 			<label>(#myfilms.db.rating.value)</label>
 			<font>font10</font>
 			<align>left</align>
@@ -541,7 +553,7 @@
 			<description>Description value</description>
 			<id>1025</id>
 			<posX>30</posX>
-			<posY>593</posY>
+			<posY>610</posY>
 			<width>800</width>
 			<height>75</height>
 			<font>font12</font>
@@ -562,7 +574,7 @@
 			<id>1</id>
 			<posX>757</posX>
 			<!-- <posX>730</posX> -->
-			<posY>677</posY>
+			<posY>668</posY>
 			<width>80</width>
 			<label>Film:</label>
 			<font>font10</font>
@@ -574,8 +586,8 @@
 			<type>image</type>
 			<id>1</id>
 			<!-- <posX>785</posX> -->
-			<posX>808</posX>
-			<posY>676</posY>
+			<posX>840</posX>
+			<posY>667</posY>
 			<width>20</width>
 			<height>20</height>
 			<texture>tv_is_unavailable.png</texture>
@@ -588,8 +600,8 @@
 			<description>Movie available Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<posX>808</posX>
-			<posY>676</posY>
+			<posX>840</posX>
+			<posY>667</posY>
 			<width>20</width>
 			<height>20</height>
 			<texture>tv_is_available.png</texture>
@@ -671,7 +683,7 @@
 			<id>1</id>
 			<posX>757</posX>
 			<!-- <posX>730</posX> -->
-			<posY>698</posY>
+			<posY>690</posY>
 			<width>80</width>
 			<label>Trailer:</label>
 			<font>font10</font>
@@ -682,9 +694,10 @@
 			<description>Trailer Count</description>
 			<type>label</type>
 			<id>1</id>
-			<posX>737</posX>
-			<posY>698</posY>
-			<width>80</width>
+			<posX>690</posX>
+			<posY>690</posY>
+			<width>55</width>
+			<align>right</align>
 			<label>#myfilms.user.sourcetrailer.count</label>
 			<font>font10</font>
 			<textcolor>6FFFFFFF</textcolor>
@@ -695,8 +708,8 @@
 			<type>image</type>
 			<id>1</id>
 			<!-- <posX>785</posX> -->
-			<posX>808</posX>
-			<posY>697</posY>
+			<posX>840</posX>
+			<posY>689</posY>
 			<width>20</width>
 			<height>20</height>
 			<!-- <texture>MyFilms\led_frame_green.png</texture> -->
@@ -710,8 +723,8 @@
 			<description>Trailer available Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<posX>808</posX>
-			<posY>697</posY>
+			<posX>840</posX>
+			<posY>689</posY>
 			<width>20</width>
 			<height>20</height>
 			<!-- <texture>MyFilms\led_frame_red.png</texture> -->
