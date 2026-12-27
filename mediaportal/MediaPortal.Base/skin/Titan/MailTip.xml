@@ -165,7 +165,7 @@
       <id>2</id>
       <posX>80</posX>
       <posY>880</posY>
-      <width>180</width>
+      <width>190</width>
       <height>40</height>
       <textureFocus>black.png</textureFocus>
       <textureNoFocus>black.png</textureNoFocus>
@@ -180,9 +180,9 @@
       <description>delete button</description>
       <type>button</type>
       <id>3</id>
-      <posX>270</posX>
+      <posX>275</posX>
       <posY>880</posY>
-      <width>180</width>
+      <width>330</width>
       <height>40</height>
       <textureFocus>black.png</textureFocus>
       <textureNoFocus>black.png</textureNoFocus>
@@ -197,9 +197,9 @@
       <description>delete all button</description>
       <type>button</type>
       <id>4</id>
-      <posX>460</posX>
+      <posX>610</posX>
       <posY>880</posY>
-      <width>180</width>
+      <width>220</width>
       <height>40</height>
       <textureFocus>black.png</textureFocus>
       <textureNoFocus>black.png</textureNoFocus>
@@ -214,9 +214,9 @@
       <description>save attachments button</description>
       <type>button</type>
       <id>5</id>
-      <posX>650</posX>
+      <posX>835</posX>
       <posY>880</posY>
-      <width>180</width>
+      <width>300</width>
       <height>40</height>
       <textureFocus>black.png</textureFocus>
       <textureNoFocus>black.png</textureNoFocus>
@@ -231,9 +231,9 @@
       <description>sync button</description>
       <type>button</type>
       <id>9</id>
-      <posX>840</posX>
+      <posX>1140</posX>
       <posY>880</posY>
-      <width>180</width>
+      <width>260</width>
       <height>40</height>
       <textureFocus>black.png</textureFocus>
       <textureNoFocus>black.png</textureNoFocus>
