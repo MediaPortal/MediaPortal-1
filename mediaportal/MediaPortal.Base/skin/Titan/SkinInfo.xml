@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>7982</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <define>#header.label:Skin Info</define>
+  <controls>
+    <control>
+      <description>Background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>background.png</texture>
+      <colordiffuse>99000000</colordiffuse>
+    </control>
+    <control>
+      <description>Skin Info header</description>
+      <type>label</type>
+      <id>1</id>
+      <posX>120</posX>
+      <posY>110</posY>
+      <width>1680</width>
+      <height>70</height>
+      <label>Skin Info</label>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+    </control>
+    <control>
+      <description>Clock</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1500</posX>
+      <posY>110</posY>
+      <width>300</width>
+      <height>50</height>
+      <label>#time</label>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>right</align>
+      <animation effect="fade" start="85" end="100" time="1000" loop="true" condition="true">Conditional</animation>
+    </control>
+    <control>
+      <description>Skin Info version</description>
+      <type>label</type>
+      <id>3</id>
+      <posX>120</posX>
+      <posY>200</posY>
+      <width>1680</width>
+      <height>50</height>
+      <label>Titan for MediaPortal 1.39</label>
+      <font>font14</font>
+      <textcolor>ffeeeeee</textcolor>
+      <align>left</align>
+    </control>
+    <control>
+      <description>Skin Info text</description>
+      <type>textbox</type>
+      <id>0</id>
+      <posX>120</posX>
+      <posY>280</posY>
+      <width>1680</width>
+      <height>600</height>
+      <font>font14</font>
+      <textcolor>ffdddddd</textcolor>
+      <label>Titan is a MediaPortal 1.39 skin. This screen shows the skin information; press Back (Enter) to return to the previous window.</label>
+    </control>
+    <control>
+      <description>Back</description>
+      <type>button</type>
+      <id>2</id>
+      <posX>120</posX>
+      <posY>960</posY>
+      <width>260</width>
+      <height>60</height>
+      <label>Back</label>
+      <font>font14</font>
+      <onleft>2</onleft>
+      <onright>2</onright>
+      <onup>2</onup>
+      <ondown>2</ondown>
+    </control>
+  </controls>
+</window>
