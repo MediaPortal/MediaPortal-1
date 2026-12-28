@@ -7,7 +7,7 @@
       <type>image</type>
       <id>0</id>
       <visible>[control.hasfocus(7) | control.IsVisible(70001) | Control.IsVisible(70081)]</visible>
-      <texture>hover_my tv.png</texture>
+      <texture>hover_my tv series.png</texture>
     </control> 
 
 </controls>

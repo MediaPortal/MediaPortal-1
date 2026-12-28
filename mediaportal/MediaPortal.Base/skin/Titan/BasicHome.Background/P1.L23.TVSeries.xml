@@ -7,7 +7,7 @@
       <type>image</type>
       <id>0</id>
       <visible>control.hasfocus(7)</visible>
-      <texture>hover_my tv.png</texture>
+      <texture>hover_my tv series.png</texture>
     </control> 
 
 </controls>

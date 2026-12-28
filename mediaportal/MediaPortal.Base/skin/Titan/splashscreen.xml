@@ -6,7 +6,7 @@
 		<description>splashscreen background</description>
 		<type>image</type>
 		<id>1</id>
-		<texture>splashscreen.jpg</texture>
+		<texture>splashscreen.png</texture>
 	</control>
 
 	<control>

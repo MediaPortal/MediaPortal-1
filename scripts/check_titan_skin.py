@@ -18,6 +18,7 @@ Exit code 0 on success, 1 on errors.
 """
 from __future__ import annotations
 
+import filecmp
 import json
 import os
 import re
@@ -177,6 +178,8 @@ def main() -> int:
     if extended:
         for rel_low, source in collect_overlay(extended, errors).items():
             if rel_low in core_files:
+                if filecmp.cmp(source, core_files[rel_low], shallow=False):
+                    continue
                 errors.append(f"extended file replaces stock file: {rel_low}")
             overlay_files[rel_low] = source
             overlay_origin[rel_low] = os.path.basename(source)
