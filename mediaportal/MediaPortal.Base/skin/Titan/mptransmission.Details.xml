@@ -2,7 +2,8 @@
   <id>56348</id>
   <defaultcontrol>0</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
-  <define>#header.hover:hover_mptransmission.jpg</define>
+  <define>#header.label:mp-transmission</define>
+  <define>#header.hover:background.png</define>
   <controls>
     <control>
       <description>Background Image</description>
@@ -10,8 +11,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>#header.hover</texture>
     </control>
     <control>
@@ -20,8 +21,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>black.png</texture>
       <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -31,8 +32,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>60</height>
+      <width>1920</width>
+      <height>90</height>
       <texture>overlay_topbar.png</texture>
       <colordiffuse>c9ffffff</colordiffuse>
     </control>
@@ -40,10 +41,10 @@
       <description>Background Box</description>
       <type>image</type>
       <id>1</id>
-      <posX>40</posX>
-      <posY>100</posY>
-      <width>1200</width>
-      <height>450</height>
+      <posX>60</posX>
+      <posY>150</posY>
+      <width>1800</width>
+      <height>675</height>
       <texture>weatherframe2b.png</texture>
       <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -51,56 +52,56 @@
       <id>1</id>
       <description>Top Title Background</description>
       <type>image</type>
-      <posX>77</posX>
-      <posY>11</posY>
-      <width>437</width>
-      <height>35</height>
+      <posX>116</posX>
+      <posY>16</posY>
+      <width>656</width>
+      <height>52</height>
       <texture>tvtitlebg.png</texture>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <type>fadelabel</type>
       <description>Top Title</description>
-      <posX>493</posX>
-      <posY>13</posY>
-      <width>350</width>
+      <posX>740</posX>
+      <posY>20</posY>
+      <width>525</width>
       <font>mediastream12c</font>
       <align>right</align>
-      <visible>yes</visible>
+      <visible>no</visible>
       <label>mp-transmission</label>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <description>Top Title Background</description>
       <type>image</type>
-      <posX>450</posX>
-      <posY>11</posY>
-      <width>400</width>
-      <height>35</height>
+      <posX>675</posX>
+      <posY>16</posY>
+      <width>600</width>
+      <height>52</height>
       <texture>tvtitlebg.png</texture>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <type>fadelabel</type>
       <description>Top Title</description>
-      <posX>830</posX>
-      <posY>13</posY>
-      <width>350</width>
+      <posX>1245</posX>
+      <posY>20</posY>
+      <width>525</width>
       <font>mediastream12c</font>
       <align>right</align>
       <visible>yes</visible>
       <label>torrent details</label>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <import>mptransmission.sideMenu.xml</import>
@@ -109,8 +110,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>500</posX>
-      <posY>125</posY>
+      <posX>750</posX>
+      <posY>188</posY>
       <label>Torrent Details</label>
       <font>mediastream12c</font>
       <textcolor>ff006698</textcolor>
@@ -120,8 +121,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>200</posY>
+      <posX>375</posX>
+      <posY>300</posY>
       <label>Name: #mptransmission.Details.Name</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -130,8 +131,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>230</posY>
+      <posX>375</posX>
+      <posY>345</posY>
       <label>ETA: #mptransmission.Details.ETA</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -140,8 +141,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>260</posY>
+      <posX>375</posX>
+      <posY>390</posY>
       <label>Download Speed: #mptransmission.Details.DownloadSpeed</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -150,8 +151,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>290</posY>
+      <posX>375</posX>
+      <posY>435</posY>
       <label>Upload Speed: #mptransmission.Details.UploadSpeed</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -160,8 +161,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>320</posY>
+      <posX>375</posX>
+      <posY>480</posY>
       <label>Size: #mptransmission.Details.Size</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -170,8 +171,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>350</posY>
+      <posX>375</posX>
+      <posY>525</posY>
       <label>Peers: #mptransmission.Details.Peers</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -180,8 +181,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>380</posY>
+      <posX>375</posX>
+      <posY>570</posY>
       <label>Seeds: #mptransmission.Details.Seeds</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -190,8 +191,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>250</posX>
-      <posY>410</posY>
+      <posX>375</posX>
+      <posY>615</posY>
       <label>Progress: #mptransmission.Details.Progress</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>

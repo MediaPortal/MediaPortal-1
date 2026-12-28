@@ -3,6 +3,7 @@
   <id>22031923</id>
   <defaultcontrol>2</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
+  <define>#header.label:#header_label</define>
   <autohidetopbar>yes</autohidetopbar>
   <controls>
     <import>common.time.xml</import>
@@ -12,36 +13,53 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>background.png</texture>
     </control>
+
+
+
+<control>
+  <description>Readability scrim</description>
+  <type>image</type>
+  <id>0</id>
+  <posX>0</posX>
+  <posY>0</posY>
+  <width>1920</width>
+  <height>1080</height>
+  <texture>black.png</texture>
+  <colordiffuse>a0000000</colordiffuse>
+</control>
     <control>
       <description>header label</description>
       <type>label</type>
       <id>201</id>
-      <posX>398</posX>
-      <posY>93</posY>
+      <posX>597</posX>
+      <posY>140</posY>
       <label>#header_label</label>
       <font>font16</font>
       <align>right</align>
       <textcolor>White</textcolor>
       <animation effect="fade" time="200">WindowOpen</animation>
       <animation effect="fade" time="200">WindowClose</animation>
+      <visible>no</visible>
     </control>
     <control>
       <description>button group</description>
       <type>group</type>
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="500">WindowClose</animation>
-      <animation effect="slide" time="250" start="-300,0">WindowOpen</animation>
-      <animation effect="slide" time="500" end="0,-300">WindowClose</animation>
-      <posX>113</posX>
-      <posY>129</posY>
+      <animation effect="slide" time="250" start="-450,0">WindowOpen</animation>
+      <animation effect="slide" time="500" end="0,-450">WindowClose</animation>
+      <posX>170</posX>
+      <posY>194</posY>
       <layout>StackLayout</layout>
       <control>
         <description>Start</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>2</id>
         <label>New game</label>
         <onleft>2</onleft>
@@ -52,6 +70,8 @@
       <control>
         <description>Mode</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>3</id>
         <label>Player: 2</label>
         <onleft>3</onleft>
@@ -62,6 +82,8 @@
       <control>
         <description>Computer</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>4</id>
         <label>Computer: 1</label>
         <onleft>4</onleft>
@@ -82,6 +104,8 @@
       <control>
         <description>Player</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>202</id>
         <label>#Yahtzee_Player</label>
         <font>font12</font>
@@ -92,6 +116,8 @@
       <control>
         <description>Try</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>203</id>
         <label>#Yahtzee_Try</label>
         <font>font12</font>
@@ -102,6 +128,8 @@
       <control>
         <description>Dice</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>6</id>
         <label>Dice</label>
         <onleft>6</onleft>
@@ -112,6 +140,8 @@
       <control>
         <description>Hints</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>7</id>
         <label>Give me a hint!</label>
         <onleft>7</onleft>
@@ -122,6 +152,8 @@
       <control>
         <description>What is this?</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>8</id>
         <label>What's this?</label>
         <onleft>8</onleft>
@@ -134,50 +166,50 @@
       <description>dice 01</description>
       <type>image</type>
       <id>801</id>
-      <posX>375</posX>
-      <posY>130</posY>
-      <width>50</width>
-      <height>50</height>
+      <posX>562</posX>
+      <posY>195</posY>
+      <width>75</width>
+      <height>75</height>
       <texture>#dice01</texture>
     </control>
     <control>
       <description>dice 02</description>
       <type>image</type>
       <id>802</id>
-      <posX>540</posX>
-      <posY>130</posY>
-      <width>50</width>
-      <height>50</height>
+      <posX>810</posX>
+      <posY>195</posY>
+      <width>75</width>
+      <height>75</height>
       <texture>#dice02</texture>
     </control>
     <control>
       <description>dice 03</description>
       <type>image</type>
       <id>803</id>
-      <posX>710</posX>
-      <posY>130</posY>
-      <width>50</width>
-      <height>50</height>
+      <posX>1065</posX>
+      <posY>195</posY>
+      <width>75</width>
+      <height>75</height>
       <texture>#dice03</texture>
     </control>
     <control>
       <description>dice 04</description>
       <type>image</type>
       <id>804</id>
-      <posX>880</posX>
-      <posY>130</posY>
-      <width>50</width>
-      <height>50</height>
+      <posX>1320</posX>
+      <posY>195</posY>
+      <width>75</width>
+      <height>75</height>
       <texture>#dice04</texture>
     </control>
     <control>
       <description>dice 05</description>
       <type>image</type>
       <id>805</id>
-      <posX>1050</posX>
-      <posY>130</posY>
-      <width>50</width>
-      <height>50</height>
+      <posX>1575</posX>
+      <posY>195</posY>
+      <width>75</width>
+      <height>75</height>
       <texture>#dice05</texture>
     </control>
     <control>
@@ -185,10 +217,10 @@
       <type>checkbutton</type>
       <id>901</id>
       <label>Hold</label>
-      <posX>430</posX>
-      <posY>130</posY>
-      <width>105</width>
-      <height>35</height>
+      <posX>645</posX>
+      <posY>195</posY>
+      <width>158</width>
+      <height>52</height>
       <font>font10</font>
       <onleft>6</onleft>
       <ondown>501</ondown>
@@ -198,10 +230,10 @@
       <type>checkbutton</type>
       <id>902</id>
       <label>Hold</label>
-      <posX>600</posX>
-      <posY>130</posY>
-      <width>105</width>
-      <height>35</height>
+      <posX>900</posX>
+      <posY>195</posY>
+      <width>158</width>
+      <height>52</height>
       <font>font10</font>
       <onleft>901</onleft>      
       <ondown>501</ondown>
@@ -211,10 +243,10 @@
       <type>checkbutton</type>
       <id>903</id>
       <label>Hold</label>
-      <posX>770</posX>
-      <posY>130</posY>
-      <width>105</width>
-      <height>35</height>
+      <posX>1155</posX>
+      <posY>195</posY>
+      <width>158</width>
+      <height>52</height>
       <font>font10</font>
       <onleft>902</onleft>      
       <ondown>501</ondown>
@@ -224,10 +256,10 @@
       <type>checkbutton</type>
       <id>904</id>
       <label>Hold</label>
-      <posX>940</posX>
-      <posY>130</posY>
-      <width>105</width>
-      <height>35</height>
+      <posX>1410</posX>
+      <posY>195</posY>
+      <width>158</width>
+      <height>52</height>
       <font>font10</font>
       <onleft>903</onleft>     
       <ondown>501</ondown>
@@ -237,10 +269,10 @@
       <type>checkbutton</type>
       <id>905</id>
       <label>Hold</label>
-      <posX>1110</posX>
-      <posY>130</posY>
-      <width>105</width>
-      <height>35</height>
+      <posX>1665</posX>
+      <posY>195</posY>
+      <width>158</width>
+      <height>52</height>
       <font>font10</font>
       <onleft>904</onleft>      
       <ondown>501</ondown>
@@ -249,13 +281,15 @@
     <control>
       <description>Ace's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>501</id>
-      <posX>375</posX>
-      <posY>190</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>285</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#501</label>
       <onleft>6</onleft>
@@ -266,13 +300,15 @@
     <control>
       <description>Two's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>502</id>
-      <posX>375</posX>
-      <posY>225</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>338</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#502</label>
       <onleft>6</onleft>
@@ -283,13 +319,15 @@
     <control>
       <description>Three's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>503</id>
-      <posX>375</posX>
-      <posY>260</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>390</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#503</label>
       <onleft>6</onleft>
@@ -300,13 +338,15 @@
     <control>
       <description>Four's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>504</id>
-      <posX>375</posX>
-      <posY>295</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>442</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#504</label>
       <onleft>6</onleft>
@@ -317,13 +357,15 @@
     <control>
       <description>Five's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>505</id>
-      <posX>375</posX>
-      <posY>330</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>495</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#505</label>
       <onleft>6</onleft>
@@ -334,13 +376,15 @@
     <control>
       <description>Six's</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>506</id>
-      <posX>375</posX>
-      <posY>365</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>548</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#506</label>
       <onleft>6</onleft>
@@ -351,9 +395,11 @@
     <control>
       <description>upper</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>507</id>
-      <posX>375</posX>
-      <posY>395</posY>
+      <posX>562</posX>
+      <posY>592</posY>
       <label>#507</label>
       <font>font12</font>
       <enabled>false</enabled>
@@ -364,13 +410,15 @@
     <control>
       <description>Three of a kind</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>508</id>
-      <posX>375</posX>
-      <posY>435</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>652</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#508</label>
       <onleft>6</onleft>
@@ -381,13 +429,15 @@
     <control>
       <description>Four of a kind</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>509</id>
-      <posX>375</posX>
-      <posY>470</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>705</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#509</label>
       <onleft>6</onleft>
@@ -398,13 +448,15 @@
     <control>
       <description>Full House</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>510</id>
-      <posX>375</posX>
-      <posY>505</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>758</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#510</label>
       <onleft>6</onleft>
@@ -415,13 +467,15 @@
     <control>
       <description>Small Straight</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>511</id>
-      <posX>375</posX>
-      <posY>540</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>810</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#511</label>
       <onleft>6</onleft>
@@ -432,13 +486,15 @@
     <control>
       <description>Large Straight</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>512</id>
-      <posX>375</posX>
-      <posY>575</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>862</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#512</label>
       <onleft>6</onleft>
@@ -449,13 +505,15 @@
     <control>
       <description>Yahtzee</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>513</id>
-      <posX>375</posX>
-      <posY>610</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>915</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#513</label>
       <onleft>6</onleft>
@@ -466,13 +524,15 @@
     <control>
       <description>Chance</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>514</id>
-      <posX>375</posX>
-      <posY>645</posY>
-      <width>220</width>
-      <height>35</height>
-      <textXOff>12</textXOff>
-      <textYOff>6</textYOff>
+      <posX>562</posX>
+      <posY>968</posY>
+      <width>330</width>
+      <height>52</height>
+      <textXOff>18</textXOff>
+      <textYOff>9</textYOff>
       <font>font10</font>
       <label>#514</label>
       <onleft>6</onleft>
@@ -483,9 +543,11 @@
     <control>
       <description>Total</description>
       <type>button</type>
+      <textcolor>White</textcolor>
+        <textcolorNoFocus>White</textcolorNoFocus>
       <id>515</id>
-      <posX>375</posX>
-      <posY>675</posY>
+      <posX>562</posX>
+      <posY>1012</posY>
       <label>#515</label>
       <font>font12</font>
       <enabled>false</enabled>
@@ -496,8 +558,8 @@
       <description>Forecast</description>
       <type>button</type>
       <id>516</id>
-      <posX>480</posX>
-      <posY>690</posY>
+      <posX>720</posX>
+      <posY>1035</posY>
       <label>#516</label>
       <font>font10</font>
       <enabled>false</enabled>
@@ -510,8 +572,8 @@
       <description>601</description>
       <type>label</type>
       <id>601</id>
-      <posX>650</posX>
-      <posY>193</posY>
+      <posX>975</posX>
+      <posY>290</posY>
       <label>#P601</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -520,8 +582,8 @@
       <description>602</description>
       <type>label</type>
       <id>602</id>
-      <posX>650</posX>
-      <posY>228</posY>
+      <posX>975</posX>
+      <posY>342</posY>
       <label>#P602</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -530,8 +592,8 @@
       <description>603</description>
       <type>label</type>
       <id>603</id>
-      <posX>650</posX>
-      <posY>263</posY>
+      <posX>975</posX>
+      <posY>394</posY>
       <label>#P603</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -540,8 +602,8 @@
       <description>604</description>
       <type>label</type>
       <id>604</id>
-      <posX>650</posX>
-      <posY>298</posY>
+      <posX>975</posX>
+      <posY>447</posY>
       <label>#P604</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -550,8 +612,8 @@
       <description>605</description>
       <type>label</type>
       <id>605</id>
-      <posX>650</posX>
-      <posY>333</posY>
+      <posX>975</posX>
+      <posY>500</posY>
       <label>#P605</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -560,8 +622,8 @@
       <description>606</description>
       <type>label</type>
       <id>606</id>
-      <posX>650</posX>
-      <posY>368</posY>
+      <posX>975</posX>
+      <posY>552</posY>
       <label>#P606</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -571,8 +633,8 @@
       <description>607</description>
       <type>label</type>
       <id>607</id>
-      <posX>650</posX>
-      <posY>401</posY>
+      <posX>975</posX>
+      <posY>602</posY>
       <label>#P607</label>
       <font>font12</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -582,8 +644,8 @@
       <description>608</description>
       <type>label</type>
       <id>608</id>
-      <posX>650</posX>
-      <posY>438</posY>
+      <posX>975</posX>
+      <posY>657</posY>
       <label>#P608</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -592,8 +654,8 @@
       <description>609</description>
       <type>label</type>
       <id>609</id>
-      <posX>650</posX>
-      <posY>473</posY>
+      <posX>975</posX>
+      <posY>710</posY>
       <label>#P609</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -602,8 +664,8 @@
       <description>610</description>
       <type>label</type>
       <id>610</id>
-      <posX>650</posX>
-      <posY>508</posY>
+      <posX>975</posX>
+      <posY>762</posY>
       <label>#P610</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -612,8 +674,8 @@
       <description>611</description>
       <type>label</type>
       <id>611</id>
-      <posX>650</posX>
-      <posY>543</posY>
+      <posX>975</posX>
+      <posY>814</posY>
       <label>#P611</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -622,8 +684,8 @@
       <description>612</description>
       <type>label</type>
       <id>612</id>
-      <posX>650</posX>
-      <posY>578</posY>
+      <posX>975</posX>
+      <posY>867</posY>
       <label>#P612</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -632,8 +694,8 @@
       <description>613</description>
       <type>label</type>
       <id>613</id>
-      <posX>650</posX>
-      <posY>613</posY>
+      <posX>975</posX>
+      <posY>920</posY>
       <label>#P613</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -642,8 +704,8 @@
       <description>614</description>
       <type>label</type>
       <id>614</id>
-      <posX>650</posX>
-      <posY>648</posY>
+      <posX>975</posX>
+      <posY>972</posY>
       <label>#P614</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -652,8 +714,8 @@
       <description>615</description>
       <type>label</type>
       <id>615</id>
-      <posX>650</posX>
-      <posY>680</posY>
+      <posX>975</posX>
+      <posY>1020</posY>
       <label>#P615</label>
       <font>font14</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -662,8 +724,8 @@
       <description>616</description>
       <type>label</type>
       <id>616</id>
-      <posX>710</posX>
-      <posY>695</posY>
+      <posX>1065</posX>
+      <posY>1042</posY>
       <label>#P616</label>
       <font>font10</font>
       <textcolor>FFdddddd</textcolor>
@@ -673,8 +735,8 @@
       <description>621</description>
       <type>label</type>
       <id>621</id>
-      <posX>800</posX>
-      <posY>193</posY>
+      <posX>1200</posX>
+      <posY>290</posY>
       <label>#P621</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -683,8 +745,8 @@
       <description>622</description>
       <type>label</type>
       <id>622</id>
-      <posX>800</posX>
-      <posY>228</posY>
+      <posX>1200</posX>
+      <posY>342</posY>
       <label>#P622</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -693,8 +755,8 @@
       <description>623</description>
       <type>label</type>
       <id>623</id>
-      <posX>800</posX>
-      <posY>263</posY>
+      <posX>1200</posX>
+      <posY>394</posY>
       <label>#P623</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -703,8 +765,8 @@
       <description>624</description>
       <type>label</type>
       <id>624</id>
-      <posX>800</posX>
-      <posY>298</posY>
+      <posX>1200</posX>
+      <posY>447</posY>
       <label>#P624</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -713,8 +775,8 @@
       <description>625</description>
       <type>label</type>
       <id>625</id>
-      <posX>800</posX>
-      <posY>333</posY>
+      <posX>1200</posX>
+      <posY>500</posY>
       <label>#P625</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -723,8 +785,8 @@
       <description>626</description>
       <type>label</type>
       <id>626</id>
-      <posX>800</posX>
-      <posY>368</posY>
+      <posX>1200</posX>
+      <posY>552</posY>
       <label>#P626</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -734,8 +796,8 @@
       <description>627</description>
       <type>label</type>
       <id>627</id>
-      <posX>800</posX>
-      <posY>401</posY>
+      <posX>1200</posX>
+      <posY>602</posY>
       <label>#P627</label>
       <font>font12</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -745,8 +807,8 @@
       <description>628</description>
       <type>label</type>
       <id>628</id>
-      <posX>800</posX>
-      <posY>438</posY>
+      <posX>1200</posX>
+      <posY>657</posY>
       <label>#P628</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -755,8 +817,8 @@
       <description>629</description>
       <type>label</type>
       <id>629</id>
-      <posX>800</posX>
-      <posY>473</posY>
+      <posX>1200</posX>
+      <posY>710</posY>
       <label>#P629</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -765,8 +827,8 @@
       <description>630</description>
       <type>label</type>
       <id>630</id>
-      <posX>800</posX>
-      <posY>508</posY>
+      <posX>1200</posX>
+      <posY>762</posY>
       <label>#P630</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -775,8 +837,8 @@
       <description>631</description>
       <type>label</type>
       <id>631</id>
-      <posX>800</posX>
-      <posY>543</posY>
+      <posX>1200</posX>
+      <posY>814</posY>
       <label>#P631</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -785,8 +847,8 @@
       <description>632</description>
       <type>label</type>
       <id>632</id>
-      <posX>800</posX>
-      <posY>578</posY>
+      <posX>1200</posX>
+      <posY>867</posY>
       <label>#P632</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -795,8 +857,8 @@
       <description>633</description>
       <type>label</type>
       <id>633</id>
-      <posX>800</posX>
-      <posY>613</posY>
+      <posX>1200</posX>
+      <posY>920</posY>
       <label>#P633</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -805,8 +867,8 @@
       <description>634</description>
       <type>label</type>
       <id>634</id>
-      <posX>800</posX>
-      <posY>648</posY>
+      <posX>1200</posX>
+      <posY>972</posY>
       <label>#P634</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -815,8 +877,8 @@
       <description>635</description>
       <type>label</type>
       <id>635</id>
-      <posX>800</posX>
-      <posY>680</posY>
+      <posX>1200</posX>
+      <posY>1020</posY>
       <label>#P635</label>
       <font>font14</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -825,8 +887,8 @@
       <description>636</description>
       <type>label</type>
       <id>636</id>
-      <posX>860</posX>
-      <posY>695</posY>
+      <posX>1290</posX>
+      <posY>1042</posY>
       <label>#P636</label>
       <font>font10</font>
       <textcolor>FFdddddd</textcolor>
@@ -836,8 +898,8 @@
       <description>641</description>
       <type>label</type>
       <id>641</id>
-      <posX>950</posX>
-      <posY>193</posY>
+      <posX>1425</posX>
+      <posY>290</posY>
       <label>#P641</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -846,8 +908,8 @@
       <description>642</description>
       <type>label</type>
       <id>642</id>
-      <posX>950</posX>
-      <posY>228</posY>
+      <posX>1425</posX>
+      <posY>342</posY>
       <label>#P642</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -856,8 +918,8 @@
       <description>643</description>
       <type>label</type>
       <id>643</id>
-      <posX>950</posX>
-      <posY>263</posY>
+      <posX>1425</posX>
+      <posY>394</posY>
       <label>#P643</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -866,8 +928,8 @@
       <description>644</description>
       <type>label</type>
       <id>644</id>
-      <posX>950</posX>
-      <posY>298</posY>
+      <posX>1425</posX>
+      <posY>447</posY>
       <label>#P644</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -876,8 +938,8 @@
       <description>645</description>
       <type>label</type>
       <id>645</id>
-      <posX>950</posX>
-      <posY>333</posY>
+      <posX>1425</posX>
+      <posY>500</posY>
       <label>#P645</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -886,8 +948,8 @@
       <description>646</description>
       <type>label</type>
       <id>646</id>
-      <posX>950</posX>
-      <posY>368</posY>
+      <posX>1425</posX>
+      <posY>552</posY>
       <label>#P646</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -897,8 +959,8 @@
       <description>647</description>
       <type>label</type>
       <id>647</id>
-      <posX>950</posX>
-      <posY>401</posY>
+      <posX>1425</posX>
+      <posY>602</posY>
       <label>#P647</label>
       <font>font12</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -908,8 +970,8 @@
       <description>648</description>
       <type>label</type>
       <id>648</id>
-      <posX>950</posX>
-      <posY>438</posY>
+      <posX>1425</posX>
+      <posY>657</posY>
       <label>#P648</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -918,8 +980,8 @@
       <description>649</description>
       <type>label</type>
       <id>649</id>
-      <posX>950</posX>
-      <posY>473</posY>
+      <posX>1425</posX>
+      <posY>710</posY>
       <label>#P649</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -928,8 +990,8 @@
       <description>650</description>
       <type>label</type>
       <id>650</id>
-      <posX>950</posX>
-      <posY>508</posY>
+      <posX>1425</posX>
+      <posY>762</posY>
       <label>#P650</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -938,8 +1000,8 @@
       <description>651</description>
       <type>label</type>
       <id>651</id>
-      <posX>950</posX>
-      <posY>543</posY>
+      <posX>1425</posX>
+      <posY>814</posY>
       <label>#P651</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -948,8 +1010,8 @@
       <description>652</description>
       <type>label</type>
       <id>652</id>
-      <posX>950</posX>
-      <posY>578</posY>
+      <posX>1425</posX>
+      <posY>867</posY>
       <label>#P652</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -958,8 +1020,8 @@
       <description>653</description>
       <type>label</type>
       <id>653</id>
-      <posX>950</posX>
-      <posY>613</posY>
+      <posX>1425</posX>
+      <posY>920</posY>
       <label>#P653</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -968,8 +1030,8 @@
       <description>654</description>
       <type>label</type>
       <id>654</id>
-      <posX>950</posX>
-      <posY>648</posY>
+      <posX>1425</posX>
+      <posY>972</posY>
       <label>#P654</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -978,8 +1040,8 @@
       <description>655</description>
       <type>label</type>
       <id>655</id>
-      <posX>950</posX>
-      <posY>680</posY>
+      <posX>1425</posX>
+      <posY>1020</posY>
       <label>#P655</label>
       <font>font14</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -988,8 +1050,8 @@
       <description>656</description>
       <type>label</type>
       <id>656</id>
-      <posX>1010</posX>
-      <posY>695</posY>
+      <posX>1515</posX>
+      <posY>1042</posY>
       <label>#P656</label>
       <font>font10</font>
       <textcolor>FFdddddd</textcolor>
@@ -999,8 +1061,8 @@
       <description>661</description>
       <type>label</type>
       <id>661</id>
-      <posX>1100</posX>
-      <posY>193</posY>
+      <posX>1650</posX>
+      <posY>290</posY>
       <label>#P661</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1009,8 +1071,8 @@
       <description>662</description>
       <type>label</type>
       <id>662</id>
-      <posX>1100</posX>
-      <posY>228</posY>
+      <posX>1650</posX>
+      <posY>342</posY>
       <label>#P662</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1019,8 +1081,8 @@
       <description>663</description>
       <type>label</type>
       <id>663</id>
-      <posX>1100</posX>
-      <posY>263</posY>
+      <posX>1650</posX>
+      <posY>394</posY>
       <label>#P663</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1029,8 +1091,8 @@
       <description>664</description>
       <type>label</type>
       <id>664</id>
-      <posX>1100</posX>
-      <posY>298</posY>
+      <posX>1650</posX>
+      <posY>447</posY>
       <label>#P664</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1039,8 +1101,8 @@
       <description>665</description>
       <type>label</type>
       <id>665</id>
-      <posX>1100</posX>
-      <posY>333</posY>
+      <posX>1650</posX>
+      <posY>500</posY>
       <label>#P665</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1049,8 +1111,8 @@
       <description>666</description>
       <type>label</type>
       <id>666</id>
-      <posX>1100</posX>
-      <posY>368</posY>
+      <posX>1650</posX>
+      <posY>552</posY>
       <label>#P666</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1060,8 +1122,8 @@
       <description>667</description>
       <type>label</type>
       <id>667</id>
-      <posX>1100</posX>
-      <posY>401</posY>
+      <posX>1650</posX>
+      <posY>602</posY>
       <label>#P667</label>
       <font>font12</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1071,8 +1133,8 @@
       <description>668</description>
       <type>label</type>
       <id>668</id>
-      <posX>1100</posX>
-      <posY>438</posY>
+      <posX>1650</posX>
+      <posY>657</posY>
       <label>#P668</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1081,8 +1143,8 @@
       <description>669</description>
       <type>label</type>
       <id>669</id>
-      <posX>1100</posX>
-      <posY>473</posY>
+      <posX>1650</posX>
+      <posY>710</posY>
       <label>#P669</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1091,8 +1153,8 @@
       <description>670</description>
       <type>label</type>
       <id>670</id>
-      <posX>1100</posX>
-      <posY>508</posY>
+      <posX>1650</posX>
+      <posY>762</posY>
       <label>#P670</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1101,8 +1163,8 @@
       <description>671</description>
       <type>label</type>
       <id>671</id>
-      <posX>1100</posX>
-      <posY>543</posY>
+      <posX>1650</posX>
+      <posY>814</posY>
       <label>#P671</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1111,8 +1173,8 @@
       <description>672</description>
       <type>label</type>
       <id>672</id>
-      <posX>1100</posX>
-      <posY>578</posY>
+      <posX>1650</posX>
+      <posY>867</posY>
       <label>#P672</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1121,8 +1183,8 @@
       <description>673</description>
       <type>label</type>
       <id>673</id>
-      <posX>1100</posX>
-      <posY>613</posY>
+      <posX>1650</posX>
+      <posY>920</posY>
       <label>#P673</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1131,8 +1193,8 @@
       <description>674</description>
       <type>label</type>
       <id>674</id>
-      <posX>1100</posX>
-      <posY>648</posY>
+      <posX>1650</posX>
+      <posY>972</posY>
       <label>#P674</label>
       <font>font11</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1141,8 +1203,8 @@
       <description>675</description>
       <type>label</type>
       <id>675</id>
-      <posX>1100</posX>
-      <posY>680</posY>
+      <posX>1650</posX>
+      <posY>1020</posY>
       <label>#P675</label>
       <font>font14</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -1151,8 +1213,8 @@
       <description>676</description>
       <type>label</type>
       <id>676</id>
-      <posX>1160</posX>
-      <posY>695</posY>
+      <posX>1740</posX>
+      <posY>1042</posY>
       <label>#P676</label>
       <font>font10</font>
       <textcolor>FFdddddd</textcolor>

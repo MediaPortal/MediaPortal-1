@@ -5,7 +5,7 @@
 <!--	<define>#header.label:#myfilms.config.pluginname (#myfilms.config.currentconfig)</define> -->
 	<define>#header.label:#myfilms.config.currentconfig</define>
 	<define>#header.background:hover_Films.png</define>
-	<animation effect="fade" time="250" start="100" end="100">WindowClose</animation>
+	<animation effect="fade" time="250" start="150" end="150">WindowClose</animation>
 	<controls>
     <!-- MyFilms skin interface version (plugin requirement V1.0) -->
     <settings>
@@ -42,8 +42,8 @@
 			<description>BG</description>
 			<id>1</id>
 			<type>image</type>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>bg.jpg</texture>    
 		</control>
 -->
@@ -54,8 +54,8 @@
 			<id>11</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<!-- <colordiffuse>40ffffff</colordiffuse> -->
 			<texture>#myfilms.fanart</texture>
 			<keepaspectratio>yes</keepaspectratio>
@@ -73,8 +73,8 @@
 			<id>21</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<!-- <colordiffuse>40ffffff</colordiffuse> -->
 			<texture>#myfilms.fanart2</texture>
 			<keepaspectratio>yes</keepaspectratio>
@@ -92,8 +92,8 @@
 			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>black.png</texture>
 			<colordiffuse>a0000000</colordiffuse>
 			<visible>yes</visible>
@@ -102,13 +102,13 @@
 			<description>Overlay NonFilmstrip</description>
 			<type>image</type>
 			<id>0</id>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>bg.jpg</texture>
 			<colordiffuse>c0ffffff</colordiffuse>
 			<visible>!facadeview.filmstrip</visible>
-			<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="250" delay="250">Hidden</animation>
+			<animation effect="fade" start="0" end="150" time="250">Visible</animation>
+			<animation effect="fade" start="150" end="0" time="250" delay="250">Hidden</animation>
 			<animation effect="fade" time="250">WindowOpen</animation>
 			<animation effect="fade" time="1">WindowClose</animation>			
 		</control>
@@ -116,21 +116,21 @@
 			<description>Overlay Filmstrip</description>
 			<type>image</type>
 			<id>0</id>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>MyFilms\fanart_overlay_overall.png</texture>
 			<colordiffuse>dfffffff</colordiffuse>
 			<visible>facadeview.filmstrip</visible>
-			<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="250" delay="250">Hidden</animation>
+			<animation effect="fade" start="0" end="150" time="250">Visible</animation>
+			<animation effect="fade" start="150" end="0" time="250" delay="250">Hidden</animation>
 			<animation effect="fade" time="250">WindowOpen</animation>
 			<animation effect="fade" time="1">WindowClose</animation>			
 		</control>
 		<control>
 			<type>label</type>
 			<id>1</id>
-			<posX>30</posX>
-			<posY>5</posY>
+			<posX>45</posX>
+			<posY>8</posY>
 			<label>#header.label</label>
 			<font>font28</font>
 			<align>left</align>
@@ -148,24 +148,24 @@
 				<type>facadeview</type>
 				<id>50</id>
 				<animation effect="fade" time="150">WindowClose</animation>	
-				<animation effect="slide" tween="circle" easing="out" time="200" start="800,0" reversible="false">WindowOpen</animation>
-				<animation effect="slide" tween="circle" easing="out" time="200" end="800,0" reversible="false">WindowClose</animation>
+				<animation effect="slide" tween="circle" easing="out" time="200" start="1200,0" reversible="false">WindowOpen</animation>
+				<animation effect="slide" tween="circle" easing="out" time="200" end="1200,0" reversible="false">WindowClose</animation>
 				<control>
 					<description>Thumbnail Panel</description>
 					<type>thumbnailpanel</type>
 					<onleft>4</onleft>
 					<!-- <onright>4</onright> -->
-					<posX>10</posX>
-					<posY>75</posY>
-					<width>1300</width>
-					<height>640</height>
+					<posX>15</posX>
+					<posY>112</posY>
+					<width>1950</width>
+					<height>960</height>
 					<scrollOffset>0</scrollOffset>
-					<itemWidth>159</itemWidth>
-					<itemHeight>210</itemHeight>
+					<itemWidth>238</itemWidth>
+					<itemHeight>315</itemHeight>
 					<textureWidth>147</textureWidth>
 					<textureHeight>187</textureHeight>
-					<thumbWidth>128</thumbWidth>
-					<thumbHeight>181</thumbHeight>
+					<thumbWidth>192</thumbWidth>
+					<thumbHeight>272</thumbHeight>
 					<thumbPosX>17</thumbPosX>
 					<thumbPosY>3</thumbPosY>
 					<itemWidthBig>258</itemWidthBig>
@@ -185,8 +185,8 @@
 					<renderUnfocusText>yes</renderUnfocusText>
 					<imageFolder>DVDCase.png</imageFolder>
 					<imageFolderFocus>DVDCase.png</imageFolderFocus>
-					<textXOff>2</textXOff>
-					<textYOff>2</textYOff>
+					<textXOff>3</textXOff>
+					<textYOff>3</textYOff>
 					<spinCanFocus>no</spinCanFocus>
     					<spinWidth>10</spinWidth>
     					<spinHeight>11</spinHeight>
@@ -210,21 +210,21 @@
 					<!-- <onrigth>6</onrigth> -->
 					<playedColor>ff77ccff</playedColor>
 					<!-- <playedColor>ffffffff</playedColor> -->
-					<textYOff>8</textYOff>
-					<textXOff>100</textXOff>
-					<posX>847</posX>
-					<width>433</width>
-					<textYOff>3</textYOff>
-					<textXOff>100</textXOff>
-					<textXOff2>420</textXOff2>
-					<textYOff2>32</textYOff2>
+					<textYOff>12</textYOff>
+					<textXOff>150</textXOff>
+					<posX>1270</posX>
+					<width>650</width>
+					<textYOff>4</textYOff>
+					<textXOff>150</textXOff>
+					<textXOff2>630</textXOff2>
+					<textYOff2>48</textYOff2>
 					<font2>font12</font2>
 					<textureHeight>60</textureHeight>
 					<textureFocus>bg_facade_line_focus.png</textureFocus>
 					<textureNoFocus>bg_facade_line_nofocus.png</textureNoFocus>
 					<IconXOff>10</IconXOff>
 					<IconYOff>10</IconYOff>
-					<height>590</height>
+					<height>885</height>
 				</control>
 				<control>
 					<description>Filmstrip view</description>
@@ -234,15 +234,15 @@
 					<scrollOffset>2</scrollOffset>
 					<onup>4</onup>
 					<onleft>4</onleft>
-					<posX>20</posX>
-					<posY>410</posY>
-					<width>1350</width>
-					<thumbWidth>150</thumbWidth>
-					<thumbHeight>215</thumbHeight>
+					<posX>30</posX>
+					<posY>615</posY>
+					<width>2025</width>
+					<thumbWidth>225</thumbWidth>
+					<thumbHeight>322</thumbHeight>
 					<thumbPosX>21</thumbPosX>
 					<thumbPosY>4</thumbPosY>
-					<itemWidth>180</itemWidth>
-					<itemHeight>280</itemHeight>
+					<itemWidth>270</itemWidth>
+					<itemHeight>420</itemHeight>
 					<textureWidth>175</textureWidth>
 					<textureHeight>223</textureHeight>
 					<showFrame>no</showFrame>
@@ -257,8 +257,8 @@
 					<showInfoImage>no</showInfoImage>
 					<InfoImage>-</InfoImage>
 					<visible>facadeview.filmstrip</visible>
-					<thumbAnimation effect="slide" end="0,-22" time="200">focus</thumbAnimation>
-					<thumbAnimation effect="zoom" start="100,100" end="120,120" time="200">focus</thumbAnimation>
+					<thumbAnimation effect="slide" end="0,-33" time="200">focus</thumbAnimation>
+					<thumbAnimation effect="zoom" start="150,150" end="180,180" time="200">focus</thumbAnimation>
 					<scrollOffset>3</scrollOffset>
 					<playedColor>ffffffff</playedColor>
 				</control>
@@ -268,11 +268,11 @@
 			<description>Selection display</description>
 			<type>fadelabel</type>
 			<id>12</id>
-			<posX>32</posX>
-			<posY>52</posY>
+			<posX>48</posX>
+			<posY>78</posY>
 			<font>font12</font>
 			<textcolor>aaffffff</textcolor>
-			<width>750</width>
+			<width>1125</width>
 			<label>#myfilms.view - #myfilms.select</label>
 			<wrapString> : : : </wrapString>
 			<visible>string.contains(#myfilms.view)|string.contains(#myfilms.select)</visible>
@@ -285,10 +285,10 @@
  		<control>
 			<id>0</id>
 			<type>image</type>
-			<posX>-200</posX>
-			<posY>630</posY>
-			<width>1680</width>
-			<height>100</height>
+			<posX>-300</posX>
+			<posY>945</posY>
+			<width>2520</width>
+			<height>150</height>
 			<texture>gradient.png</texture>
 			<visible>facadeview.filmstrip</visible>
 		</control>
@@ -296,9 +296,9 @@
 			<type>label</type>
 			<description>Title (Filmstrip)</description>
 			<id>1027</id>
-			<posX>30</posX>
-			<posY>667</posY>
-			<width>1220</width>
+			<posX>45</posX>
+			<posY>1000</posY>
+			<width>1830</width>
 			<align>center</align>
 			<font>font24</font>
 			<label>#myfilms.user.mastertitle.value</label>
@@ -311,9 +311,9 @@
 			<type>label</type>
 			<description>Year and Genre and Runtime (Filmstrip)</description>
 			<id>1</id>
-			<posX>30</posX>
-			<posY>703</posY>
-			<width>1220</width>
+			<posX>45</posX>
+			<posY>1054</posY>
+			<width>1830</width>
 			<align>center</align>
 			<font>font14</font>
 			<textcolor>60ffffff</textcolor>
@@ -327,9 +327,9 @@
 			<type>label</type>
 			<description>Runtime and rating (Filmstrip)</description>
 			<id>1</id>
-			<posX>1115</posX>
-			<posY>694</posY>
-			<width>220</width>
+			<posX>1672</posX>
+			<posY>1041</posY>
+			<width>330</width>
 			<align>right</align>
 			<font>font10</font>
 			<textcolor>60ffffff</textcolor>
@@ -344,10 +344,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2001 (Filmstrip)</description>
 			<id>1</id>
-			<posX>20</posX>
-			<posY>690</posY>
-			<width>750</width>
-			<height>22</height>
+			<posX>30</posX>
+			<posY>1035</posY>
+			<width>1125</width>
+			<height>33</height>
 			<texture>#myfilms.logos_id2001</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<spaceBetweenItems>0</spaceBetweenItems>
@@ -361,10 +361,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2002 (Filmstrip)</description>
 			<id>1</id>
-			<posX>20</posX>
-			<posY>690</posY>
-			<width>750</width>
-			<height>22</height>
+			<posX>30</posX>
+			<posY>1035</posY>
+			<width>1125</width>
+			<height>33</height>
 			<texture>#myfilms.logos_id2002</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<spaceBetweenItems>0</spaceBetweenItems>
@@ -378,10 +378,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2003 (Filmstrip)</description>
 			<id>1</id>
-			<posX>20</posX>
-			<posY>690</posY>
-			<width>750</width>
-			<height>22</height>
+			<posX>30</posX>
+			<posY>1035</posY>
+			<width>1125</width>
+			<height>33</height>
 			<texture>#myfilms.logos_id2003</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<spaceBetweenItems>0</spaceBetweenItems>
@@ -396,10 +396,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2012 (Filmstrip)</description>
 			<id>1</id>
-			<posX>20</posX>
-			<posY>690</posY>
-			<width>750</width>
-			<height>22</height>
+			<posX>30</posX>
+			<posY>1035</posY>
+			<width>1125</width>
+			<height>33</height>
 			<texture>#myfilms.logos_id2012</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<spaceBetweenItems>0</spaceBetweenItems>
@@ -412,10 +412,10 @@
 		<control>
 			<type>imagelist</type>
 			<id>1</id>
-			<posX>1125</posX>
-			<posY>696</posY>
-			<width>302</width>
-			<height>40</height>
+			<posX>1688</posX>
+			<posY>1044</posY>
+			<width>453</width>
+			<height>60</height>
 			<align>right</align>
 			<textureWidth>22</textureWidth>
 			<textureHeight>22</textureHeight>
@@ -439,10 +439,10 @@
 			<description>Backdrop Overlay - ListView</description>
 			<type>image</type>
 			<id>0</id>
-			<posX>815</posX>
-			<posY>48</posY>
-			<width>948</width>
-			<height>766</height>
+			<posX>1222</posX>
+			<posY>72</posY>
+			<width>1422</width>
+			<height>1149</height>
 			<texture>bg_facade.png</texture>
 			<visible>facadeview.list</visible>
 			<animation effect="fade" time="250">visiblechange</animation>
@@ -452,10 +452,10 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>847</posX>
-			<posY>47</posY>
-			<width>433</width>
-			<height>53</height>
+			<posX>1270</posX>
+			<posY>70</posY>
+			<width>650</width>
+			<height>80</height>
 			<texture>bg_facade_line_nofocus.png</texture>
 			<colordiffuse>77ffffff</colordiffuse>
 			<visible>facadeview.list</visible>
@@ -466,8 +466,8 @@
 		<control>
 			<type>label</type>
 			<id>2073</id>
-			<posX>865</posX>
-			<posY>667</posY>
+			<posX>1298</posX>
+			<posY>1000</posY>
 			<font>font16</font>
 			<align>left</align>
 			<textcolor>60ffffff</textcolor>
@@ -480,8 +480,8 @@
 		<control>
 			<type>label</type>
 			<id>1</id>
-			<posX>1265</posX>
-			<posY>687</posY>
+			<posX>1898</posX>
+			<posY>1030</posY>
 			<font>font12</font>
 			<align>right</align>
 			<textcolor>60ffffff</textcolor>
@@ -495,9 +495,9 @@
 			<description>Current program title</description>
 			<type>label</type>
 			<id>1027</id>
-			<posX>30</posX>
-			<posY>485</posY>
-			<width>750</width>
+			<posX>45</posX>
+			<posY>728</posY>
+			<width>1125</width>
 			<font>font22</font>
 			<label>#myfilms.user.mastertitle.value</label>
 			<visible>facadeview.list+control.hasfocus(50)</visible>
@@ -509,9 +509,9 @@
 			<description>Category value</description>
 			<type>label</type>
 			<id>1022</id>
-			<posX>30</posX>
-			<posY>548</posY>
-			<width>750</width>
+			<posX>45</posX>
+			<posY>822</posY>
+			<width>1125</width>
 			<label>#myfilms.db.category.value</label>
 			<textcolor>90FFFFFF</textcolor>
 			<visible>!control.isvisible(34)+facadeview.list+control.hasfocus(50)</visible>
@@ -523,9 +523,9 @@
 			<description>Runtime value</description>
 			<type>fadelabel</type>
 			<id>1</id>
-			<posX>30</posX>
-			<posY>582</posY>
-			<width>750</width>
+			<posX>45</posX>
+			<posY>873</posY>
+			<width>1125</width>
 			<label>#myfilms.db.year.value - #myfilms.db.length.value #myfilms.db.length.unit</label>
 			<textcolor>90FFFFFF</textcolor>
 			<visible>!control.isvisible(34)+!player.hasmedia+facadeview.list+control.hasfocus(50)</visible>
@@ -537,8 +537,8 @@
 			<description>RatingValue</description>
 			<type>label</type>
 			<id>1</id>
-			<posX>280</posX>
-			<posY>462</posY>
+			<posX>420</posX>
+			<posY>693</posY>
 			<label>(#myfilms.db.rating.value)</label>
 			<font>font10</font>
 			<align>left</align>
@@ -552,10 +552,10 @@
 			<type>textboxscrollup</type>
 			<description>Description value</description>
 			<id>1025</id>
-			<posX>30</posX>
-			<posY>610</posY>
-			<width>800</width>
-			<height>75</height>
+			<posX>45</posX>
+			<posY>915</posY>
+			<width>1200</width>
+			<height>112</height>
 			<font>font12</font>
 			<textcolor>FFFFFFFF</textcolor>
 			<label>#myfilms.db.description.value</label>
@@ -572,10 +572,10 @@
 			<description>Movie available Info Label</description>
 			<type>fadelabel</type>
 			<id>1</id>
-			<posX>757</posX>
-			<!-- <posX>730</posX> -->
-			<posY>668</posY>
-			<width>80</width>
+			<posX>1136</posX>
+			<!-- <posX>1095</posX> -->
+			<posY>1002</posY>
+			<width>120</width>
 			<label>Film:</label>
 			<font>font10</font>
 			<textcolor>6FFFFFFF</textcolor>
@@ -585,11 +585,11 @@
 			<description>Movie unavailable Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<!-- <posX>785</posX> -->
-			<posX>840</posX>
-			<posY>667</posY>
-			<width>20</width>
-			<height>20</height>
+			<!-- <posX>1178</posX> -->
+			<posX>1260</posX>
+			<posY>1000</posY>
+			<width>30</width>
+			<height>30</height>
 			<texture>tv_is_unavailable.png</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
@@ -600,10 +600,10 @@
 			<description>Movie available Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<posX>840</posX>
-			<posY>667</posY>
-			<width>20</width>
-			<height>20</height>
+			<posX>1260</posX>
+			<posY>1000</posY>
+			<width>30</width>
+			<height>30</height>
 			<texture>tv_is_available.png</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
@@ -616,8 +616,8 @@
 	<control>
 		<description>Filters group</description>
 		<type>group</type>
-		<posX>1095</posX>
-		<posY>21</posY>
+		<posX>1642</posX>
+		<posY>32</posY>
 		<layout>StackLayout(5,Horizontal)</layout>
        		<dimColor>ffffffff</dimColor>
 		<animation effect="fade" time="250">visiblechange</animation>
@@ -627,7 +627,7 @@
 			<type>image</type>
 			<description>UnWatched Global Filter Icon</description>
 			<id>0</id>
-			<width>16</width>
+			<width>24</width>
 			<keepaspectratio>yes</keepaspectratio>
 			<texture>MyFilms\overlayunwatched.png</texture>
 			<visible>string.contains(#myfilms.globalfilter.unwatched,True)</visible>
@@ -639,7 +639,7 @@
 			<type>image</type>
 			<description>Trailer Global Filter Icon</description>
 			<id>0</id>
-			<width>16</width>
+			<width>24</width>
 			<keepaspectratio>yes</keepaspectratio>
 			<texture>MyFilms\filmstrip.png</texture>
 			<visible>string.contains(#myfilms.globalfilter.trailersonly,True)</visible>
@@ -651,7 +651,7 @@
 			<type>image</type>
 			<description>Rating Global Filter Icon</description>
 			<id>0</id>
-			<width>18</width>
+			<width>27</width>
 			<keepaspectratio>yes</keepaspectratio>
 			<texture>MyFilms\UserRatingStarOn.png</texture>
 			<visible>string.contains(#myfilms.globalfilter.minrating,True)</visible>
@@ -681,10 +681,10 @@
 			<description>Trailer available Info Label</description>
 			<type>fadelabel</type>
 			<id>1</id>
-			<posX>757</posX>
-			<!-- <posX>730</posX> -->
-			<posY>690</posY>
-			<width>80</width>
+			<posX>1136</posX>
+			<!-- <posX>1095</posX> -->
+			<posY>1035</posY>
+			<width>120</width>
 			<label>Trailer:</label>
 			<font>font10</font>
 			<textcolor>6FFFFFFF</textcolor>
@@ -694,9 +694,9 @@
 			<description>Trailer Count</description>
 			<type>label</type>
 			<id>1</id>
-			<posX>690</posX>
-			<posY>690</posY>
-			<width>55</width>
+			<posX>1035</posX>
+			<posY>1035</posY>
+			<width>82</width>
 			<align>right</align>
 			<label>#myfilms.user.sourcetrailer.count</label>
 			<font>font10</font>
@@ -707,11 +707,11 @@
 			<description>Trailer unavailable Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<!-- <posX>785</posX> -->
-			<posX>840</posX>
-			<posY>689</posY>
-			<width>20</width>
-			<height>20</height>
+			<!-- <posX>1178</posX> -->
+			<posX>1260</posX>
+			<posY>1034</posY>
+			<width>30</width>
+			<height>30</height>
 			<!-- <texture>MyFilms\led_frame_green.png</texture> -->
 			<texture>tv_is_unavailable.png</texture>
 			<keepaspectratio>yes</keepaspectratio>
@@ -723,10 +723,10 @@
 			<description>Trailer available Icon</description>
 			<type>image</type>
 			<id>1</id>
-			<posX>840</posX>
-			<posY>689</posY>
-			<width>20</width>
-			<height>20</height>
+			<posX>1260</posX>
+			<posY>1034</posY>
+			<width>30</width>
+			<height>30</height>
 			<!-- <texture>MyFilms\led_frame_red.png</texture> -->
 			<texture>tv_is_available.png</texture>
 			<keepaspectratio>yes</keepaspectratio>
@@ -740,10 +740,10 @@
 			<description>Backdrop Overlay - ListView</description>
 			<type>image</type>
 			<id>0</id>
-			<posX>458</posX>
-			<posY>48</posY>
-			<width>948</width>
-			<height>766</height>
+			<posX>687</posX>
+			<posY>72</posY>
+			<width>1422</width>
+			<height>1149</height>
 			<texture>bg_facade.png</texture>
 			<visible>facadeview.smallicons|facadeview.largeicons</visible>
 			<animation effect="fade" time="250">visiblechange</animation>
@@ -751,10 +751,10 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>490</posX>
-			<posY>47</posY>
-			<width>790</width>
-			<height>53</height>
+			<posX>735</posX>
+			<posY>70</posY>
+			<width>1185</width>
+			<height>80</height>
 			<texture>bg_facade_line_nofocus.png</texture>
 			<colordiffuse>77ffffff</colordiffuse>
 			<visible>facadeview.smallicons|facadeview.largeicons</visible>
@@ -763,10 +763,10 @@
 		<control>
 			<id>0</id>
 			<type>image</type>
-			<posX>-200</posX>
-			<posY>680</posY>
-			<width>1680</width>
-			<height>60</height>
+			<posX>-300</posX>
+			<posY>1020</posY>
+			<width>2520</width>
+			<height>90</height>
 			<texture>gradient.png</texture>
 			<visible>facadeview.smallicons|facadeview.largeicons</visible>
 		</control> -->
@@ -774,9 +774,9 @@
 			<type>label</type>
 			<description>Title (Thumbs)</description>
 			<id>1027</id>
-			<posX>30</posX>
-			<posY>30</posY>
-			<width>1220</width>
+			<posX>45</posX>
+			<posY>45</posY>
+			<width>1830</width>
 			<align>center</align>
 			<font>font20</font>
 			<label>#myfilms.user.mastertitle.value</label>
@@ -787,9 +787,9 @@
 			<type>label</type>
 			<description>Year and Genre and Runtime (Thumbs)</description>
 			<id>1027</id>
-			<posX>30</posX>
-			<posY>57</posY>
-			<width>1220</width>
+			<posX>45</posX>
+			<posY>86</posY>
+			<width>1830</width>
 			<align>center</align>
 			<font>font12</font>
 			<textcolor>60ffffff</textcolor>
@@ -800,8 +800,8 @@
 		<!-- <control>
 			<type>label</type>
 			<id>2073</id>
-			<posX>1184</posX>
-			<posY>57</posY>
+			<posX>1776</posX>
+			<posY>86</posY>
 			<font>font10</font>
 			<align>left</align>
 			<textcolor>60ffffff</textcolor>
@@ -812,8 +812,8 @@
 		<control>
 			<type>label</type>
 			<id>2073</id>
-			<posX>10</posX>
-			<posY>699</posY>
+			<posX>15</posX>
+			<posY>1048</posY>
 			<font>font10</font>
 			<align>left</align>
 			<textcolor>9fffffff</textcolor>
@@ -830,10 +830,10 @@
 			<type>image</type>
 			<id>1020</id>
 			<keepaspectratio>no</keepaspectratio>
-			<posX>62</posX> 
-			<posY>88</posY> 
-			<width>245</width> 
-			<height>348</height> 
+			<posX>93</posX> 
+			<posY>132</posY> 
+			<width>368</width> 
+			<height>522</height> 
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture flipY="true" diffuse="Thumb_Mask.png">#myfilms.coverimage</texture>
@@ -853,10 +853,10 @@
 			<type>image</type>
 			<id>1020</id>
 			<keepaspectratio>yes</keepaspectratio>
-			<posX>62</posX> 
-			<posY>88</posY> 
-			<width>245</width> 
-			<height>348</height> 
+			<posX>93</posX> 
+			<posY>132</posY> 
+			<width>368</width> 
+			<height>522</height> 
 			<centered>yes</centered>
 			<texture flipY="true" diffuse="Thumb_Mask.png">#myfilms.coverimage</texture>
 			<!-- <texture flipY="true" diffuse="Thumb_Mask.png">#myfilms.picture</texture> -->
@@ -875,10 +875,10 @@
 			<type>image</type>
 			<id>1021</id>
 			<keepaspectratio>no</keepaspectratio>
-			<posX>62</posX> 
-			<posY>88</posY> 
-			<width>245</width> 
-			<height>348</height> 
+			<posX>93</posX> 
+			<posY>132</posY> 
+			<width>368</width> 
+			<height>522</height> 
 			<texture flipY="true" diffuse="Thumb_Mask.png">#myfilms.coverimage</texture>
 			<!-- <texture flipY="true" diffuse="Thumb_Mask.png">#myfilms.picture</texture> -->
 			<visible>no</visible>
@@ -894,10 +894,10 @@
 			<type>image</type>
 			<id>1</id>
 			<keepaspectratio>no</keepaspectratio>
-			<posX>30</posX>
-			<posY>83</posY>
-			<width>283</width>
-			<height>360</height>
+			<posX>45</posX>
+			<posY>124</posY>
+			<width>424</width>
+			<height>540</height>
 			<texture flipY="true" diffuse="Thumb_Mask.png">DVDCase.png</texture>
 			<visible>facadeview.list+control.hasfocus(50)+control.hasthumb(1020)</visible>
 			<animation effect="fade" time="250">visiblechange</animation>
@@ -909,10 +909,10 @@
 				<description>Watched Icon Background</description>
 				<type>image</type>
 				<id>0</id>
-				<posX>276</posX>
-				<posY>109</posY>
-				<width>32</width>
-				<height>40</height>
+				<posX>414</posX>
+				<posY>164</posY>
+				<width>48</width>
+				<height>60</height>
 				<colordiffuse>b0ffffff</colordiffuse>
 				<texture>MyFilms\overlaywubg.png</texture>
 				<visible>facadeview.list+!Control.HasFocus(10099)</visible>
@@ -924,10 +924,10 @@
 				<description>Watched Icon</description>
 				<type>image</type>
 				<id>0</id>
-				<posX>282</posX>
-				<posY>113</posY>
-				<width>24</width>
-				<height>24</height>
+				<posX>423</posX>
+				<posY>170</posY>
+				<width>36</width>
+				<height>36</height>
 				<texture>MyFilms\overlaywatched.png</texture>
 				<visible>facadeview.list+!Control.HasFocus(10099)+string.contains(#myfilms.user.watched.value)</visible>
 				<animation effect="fade" time="250">visiblechange</animation>
@@ -939,10 +939,10 @@
 				<description>Un-Watched Icon</description>
 				<type>image</type>
 				<id>0</id>
-				<posX>282</posX>
-				<posY>113</posY>
-				<width>24</width>
-				<height>24</height>
+				<posX>423</posX>
+				<posY>170</posY>
+				<width>36</width>
+				<height>36</height>
 				<texture>MyFilms\overlayunwatched.png</texture>
 				<visible>facadeview.list+!Control.HasFocus(10099)+!string.contains(#myfilms.user.watched.value)</visible>
 				<animation effect="fade" time="250">visiblechange</animation>
@@ -955,10 +955,10 @@
 		<control>
 			<type>imagelist</type>
 			<id>1</id>
-			<posX>30</posX>
-			<posY>456</posY>
-			<width>302</width>
-			<height>40</height>
+			<posX>45</posX>
+			<posY>684</posY>
+			<width>453</width>
+			<height>60</height>
 			<textureWidth>22</textureWidth>
 			<textureHeight>22</textureHeight>
 			<subitems>
@@ -977,10 +977,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2001</description>
 			<id>2001</id>
-			<posX>30</posX>
-			<posY>675</posY>
-			<width>750</width>
-			<height>34</height>
+			<posX>45</posX>
+			<posY>1012</posY>
+			<width>1125</width>
+			<height>51</height>
 			<texture>#myfilms.logos_id2001</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<visible>!player.hasmedia+control.hasfocus(50)+facadeview.list</visible>
@@ -990,10 +990,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2002</description>
 			<id>2002</id>
-			<posX>30</posX>
-			<posY>675</posY>
-			<width>750</width>
-			<height>34</height>
+			<posX>45</posX>
+			<posY>1012</posY>
+			<width>1125</width>
+			<height>51</height>
 			<texture>#myfilms.logos_id2002</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<visible>!player.hasmedia+control.hasfocus(50)+facadeview.list</visible>
@@ -1003,10 +1003,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2003</description>
 			<id>2003</id>
-			<posX>30</posX>
-			<posY>675</posY>
-			<width>750</width>
-			<height>34</height>
+			<posX>45</posX>
+			<posY>1012</posY>
+			<width>1125</width>
+			<height>51</height>
 			<texture>#myfilms.logos_id2003</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<visible>!player.hasmedia+control.hasfocus(50)+facadeview.list</visible>
@@ -1017,10 +1017,10 @@
 			<type>image</type>
 			<description>thumb Logos ID 2012 (Combined ID2001 and ID2002)</description>
 			<id>2012</id>
-			<posX>30</posX>
-			<posY>675</posY>
-			<width>750</width>
-			<height>34</height>
+			<posX>45</posX>
+			<posY>1012</posY>
+			<width>1125</width>
+			<height>51</height>
 			<texture>#myfilms.logos_id2012</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<visible>!player.hasmedia+control.hasfocus(50)+facadeview.list</visible>
@@ -1030,10 +1030,10 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>-386</posX>
-			<posY>3</posY>
-			<width>418</width>
-			<height>714</height>
+			<posX>-579</posX>
+			<posY>4</posY>
+			<width>627</width>
+			<height>1071</height>
 			<texture>bg_left.png</texture>
 			<colordiffuse>ffffffff</colordiffuse>
 			<animation effect="fade" time="50">WindowClose</animation>
@@ -1045,27 +1045,27 @@
 			<onexit>50</onexit>
 			<buttonX>0</buttonX>
 			<buttonY>0</buttonY>
-			<buttonwidth>56</buttonwidth>
-			<buttonheight>720</buttonheight>
+			<buttonwidth>84</buttonwidth>
+			<buttonheight>1080</buttonheight>
 			<textureFocus>-</textureFocus>
 			<textureNoFocus>-</textureNoFocus>
-			<width>425</width>
-			<height>720</height>
+			<width>638</width>
+			<height>1080</height>
 			<dimColor>00ffffff</dimColor>
-			<animation effect="fade" time="250" start="75" reversible="false">visible</animation>
-			<animation effect="slide" tween="circle" easing="out" time="250" start="-193,0" reversible="false">visible</animation>
-			<animation effect="fade" time="250" end="75" reversible="false">hidden</animation>
-			<animation effect="slide" tween="circle" easing="out" time="250" end="-193,0" reversible="false">hidden</animation>
-			<animation effect="slide" time="150" end="-400,0" reversible="false">WindowClose</animation>
-			<animation effect="slide" tween="circle" easing="out" time="250" start="-193,0" reversible="false">WindowOpen</animation>
-			<animation effect="fade" time="250" start="75" reversible="false">WindowOpen</animation>
+			<animation effect="fade" time="250" start="112" reversible="false">visible</animation>
+			<animation effect="slide" tween="circle" easing="out" time="250" start="-290,0" reversible="false">visible</animation>
+			<animation effect="fade" time="250" end="112" reversible="false">hidden</animation>
+			<animation effect="slide" tween="circle" easing="out" time="250" end="-290,0" reversible="false">hidden</animation>
+			<animation effect="slide" time="150" end="-600,0" reversible="false">WindowClose</animation>
+			<animation effect="slide" tween="circle" easing="out" time="250" start="-290,0" reversible="false">WindowOpen</animation>
+			<animation effect="fade" time="250" start="112" reversible="false">WindowOpen</animation>
 			<control>
 				<type>image</type>
 				<id>1</id>
 				<posX>0</posX>
 				<posY>0</posY>
-				<width>418</width>
-				<height>720</height>
+				<width>627</width>
+				<height>1080</height>
 				<texture>bg_left.png</texture>
 				<colordiffuse>ffffffff</colordiffuse>
 				<visible>!control.hasfocus(50)</visible>
@@ -1074,8 +1074,8 @@
 			<control>
 				<type>label</type>
 				<id>1</id>
-				<posX>30</posX>
-				<posY>35</posY>
+				<posX>45</posX>
+				<posY>52</posY>
 				<label>924</label>
 				<font>font24</font>
 				<align>left</align>
@@ -1085,9 +1085,9 @@
 				<type>image</type>
 				<id>1</id>
 				<posX>0</posX>
-				<posY>47</posY>
-				<width>385</width>
-				<height>53</height>
+				<posY>70</posY>
+				<width>578</width>
+				<height>80</height>
 				<texture>bg_button_nofocus.png</texture>
 			</control> 
 
@@ -1095,7 +1095,7 @@
 				<type>group</type>
 				<description>group element</description>
 				<posX>0</posX>
-				<posY>100</posY>
+				<posY>150</posY>
 				<layout>StackLayout</layout>
 				<animation effect="fade" time="450" reversible="true">visible</animation>
 				<animation effect="fade" time="450" reversible="true">hidden</animation>
@@ -1181,8 +1181,8 @@
 					<description>Separator</description>
 					<type>image</type>
 					<id>0</id>
-					<height>13</height>
-					<width>55</width>
+					<height>20</height>
+					<width>82</width>
 					<texture>bg_facade_line_nofocus.png</texture>
 				</control> 
 -->
@@ -1223,10 +1223,10 @@
 			<type>animation</type>
       <description>Waiting during search</description>
 			<id>3004</id>
-			<posX>608</posX>
-			<posY>328</posY>
-			<width>64</width>
-			<height>64</height>
+			<posX>912</posX>
+			<posY>492</posY>
+			<width>96</width>
+			<height>96</height>
 			<textures>common.waiting.1.png;common.waiting.2.png;common.waiting.3.png;common.waiting.4.png;common.waiting.5.png;common.waiting.6.png;common.waiting.7.png;common.waiting.8.png</textures>
 			<Duration>0:0:01.5</Duration>
 			<keepaspectratio>yes</keepaspectratio>
@@ -1238,8 +1238,8 @@
       <id>8</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1248,8 +1248,8 @@
       <id>22</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1258,8 +1258,8 @@
       <id>36</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1268,8 +1268,8 @@
       <id>37</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1278,8 +1278,8 @@
       <id>38</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1288,8 +1288,8 @@
       <id>39</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1298,8 +1298,8 @@
       <id>40</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1308,8 +1308,8 @@
       <id>41</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1318,8 +1318,8 @@
       <id>2001</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1328,8 +1328,8 @@
       <id>2002</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
     <control>
@@ -1338,18 +1338,18 @@
       <id>2003</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
+      <width>2</width>
+      <height>2</height>
       <visible>no</visible>
     </control>
           <control>
         <description>compat stub 2080</description>
         <type>animation</type>
         <id>2080</id>
-        <posX>-10</posX>
-        <posY>-10</posY>
-        <width>1</width>
-        <height>1</height>
+        <posX>-15</posX>
+        <posY>-15</posY>
+        <width>2</width>
+        <height>2</height>
         <textures>common.waiting.1.png;common.waiting.2.png;common.waiting.3.png;common.waiting.4.png;common.waiting.5.png;common.waiting.6.png;common.waiting.7.png;common.waiting.8.png</textures>
         <Duration>0:0:01.5</Duration>
         <keepaspectratio>yes</keepaspectratio>

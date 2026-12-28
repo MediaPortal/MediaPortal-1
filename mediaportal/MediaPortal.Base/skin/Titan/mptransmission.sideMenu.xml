@@ -7,20 +7,20 @@
       <defaultcontrol>2</defaultcontrol>
       <onexit>8</onexit>
       <dimColor>00ffffff</dimColor>
-      <buttonX>1231</buttonX>
-      <buttonY>55</buttonY>
-      <buttonwidth>49</buttonwidth>
-      <buttonheight>253</buttonheight>
+      <buttonX>1846</buttonX>
+      <buttonY>82</buttonY>
+      <buttonwidth>74</buttonwidth>
+      <buttonheight>380</buttonheight>
       <control>
         <type>image</type>
         <posX>0</posX>
         <posY>0</posY>
-        <width>278</width>
-        <height>720</height>
+        <width>417</width>
+        <height>1080</height>
         <texture>hiddenmenu_left.png</texture>
         <visible>true</visible>
-        <animation effect="slide" time="100" start="300,0">visible</animation>
-        <animation effect="slide" time="0" end="300,0">hidden</animation>
+        <animation effect="slide" time="100" start="450,0">visible</animation>
+        <animation effect="slide" time="0" end="450,0">hidden</animation>
       </control>
       <control>
         <id>0</id>
@@ -29,18 +29,18 @@
         <type>button</type>
         <posX>0</posX>
         <posY>0</posY>
-        <width>278</width>
-        <height>720</height>
+        <width>417</width>
+        <height>1080</height>
         <visible>true</visible>
-        <animation effect="slide" time="100" start="300,0">visible</animation>
-        <animation effect="slide" time="0" end="300,0">hidden</animation>
+        <animation effect="slide" time="100" start="450,0">visible</animation>
+        <animation effect="slide" time="0" end="450,0">hidden</animation>
       </control>
     <control>
       <description>Search</description>
       <type>button</type>
       <id>2</id>
-      <posX>40</posX>
-      <posY>240</posY>
+      <posX>60</posX>
+      <posY>360</posY>
       <label>Search Torrents</label>
       <onup>7</onup>
       <ondown>3</ondown>
@@ -49,8 +49,8 @@
       <description>Log</description>
       <type>button</type>
       <id>7</id>
-      <posX>40</posX>
-      <posY>490</posY>
+      <posX>60</posX>
+      <posY>735</posY>
       <label>Log</label>
       <onup>6</onup>
       <ondown>2</ondown>

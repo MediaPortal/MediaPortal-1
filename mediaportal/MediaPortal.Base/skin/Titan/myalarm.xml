@@ -10,18 +10,32 @@
       <description>BG</description>
       <type>image</type>
       <id>0</id>
-      <width>720</width>
-      <height>576</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>background.png</texture>
       <colorkey>0</colorkey>
       <colordiffuse>ffffffff</colordiffuse>
     </control>
+
+
+
+<control>
+  <description>Readability scrim</description>
+  <type>image</type>
+  <id>0</id>
+  <posX>0</posX>
+  <posY>0</posY>
+  <width>1920</width>
+  <height>1080</height>
+  <texture>black.png</texture>
+  <colordiffuse>40000000</colordiffuse>
+</control>
     <control>
       <description>logo</description>
       <type>image</type>
       <id>0</id>
-      <posX>250</posX>
-      <posY>20</posY>
+      <posX>667</posX>
+      <posY>38</posY>
       <texture>#header.image</texture>
       <colorkey>0</colorkey>
       <colordiffuse>ffffffff</colordiffuse>
@@ -30,11 +44,12 @@
       <description>Title of window</description>
       <type>label</type>
       <id>0</id>
-      <posX>20</posX>
-      <posY>20</posY>
+      <posX>53</posX>
+      <posY>38</posY>
       <label>#header.label</label>
       <font>font12</font>
       <textcolor>77ffffff</textcolor>
+      <visible>no</visible>
     </control>
 
     <import>common.time.xml</import>
@@ -78,33 +93,35 @@
       <onexit>50</onexit>
       <buttonX>0</buttonX>
       <buttonY>0</buttonY>
-      <buttonwidth>60</buttonwidth>
-      <buttonheight>576</buttonheight>
+      <buttonwidth>160</buttonwidth>
+      <buttonheight>1080</buttonheight>
       <textureFocus>Action_focus.png</textureFocus>
       <textureNoFocus>Action_nofocus.png</textureNoFocus>
-      <width>320</width>
-      <height>576</height>
+      <width>853</width>
+      <height>1080</height>
       <dimColor>00ffffff</dimColor>
       <control>
         <description>group element</description>
         <type>group</type>
-        <animation effect="slide" time="450" start="-300,0" reversible="false">visible</animation>
-        <animation effect="slide" time="450" end="-300,0" reversible="false">hidden</animation>
+        <animation effect="slide" time="450" start="-800,0" reversible="false">visible</animation>
+        <animation effect="slide" time="450" end="-800,0" reversible="false">hidden</animation>
         <visible>!Control.HasFocus(50)</visible>
         <control>
           <description>group element</description>
           <type>group</type>
-          <animation effect="slide" time="450" start="-300,0" reversible="false">visible</animation>
-          <animation effect="slide" time="450" end="-300,0" reversible="false">hidden</animation>
-          <posX>20</posX>
-          <posY>150</posY>
+          <animation effect="slide" time="450" start="-800,0" reversible="false">visible</animation>
+          <animation effect="slide" time="450" end="-800,0" reversible="false">hidden</animation>
+          <posX>53</posX>
+          <posY>281</posY>
           <layout>StackLayout</layout>
           <visible>!Control.HasFocus(50)</visible>
           <control>
             <description>New button</description>
             <type>button</type>
             <id>2</id>
-            <label>#MyAlarm.Translation.NewAlarm.Label</label>
+            <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
+        <label>#MyAlarm.Translation.NewAlarm.Label</label>
             <onup>17</onup>
             <ondown>4</ondown>
             <onright>50</onright>
@@ -117,8 +134,10 @@
             <description>Rename button</description>
             <type>button</type>
             <id>3</id>
-            <posX>60</posX>
-            <posY>97</posY>
+            <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
+        <posX>160</posX>
+            <posY>182</posY>
             <label>#MyAlarm.Translation.RenameAlarm.Label</label>
             <onup>2</onup>
             <ondown>4</ondown>
@@ -129,8 +148,10 @@
             <description>Delete button</description>
             <type>button</type>
             <id>4</id>
-            <posX>60</posX>
-            <posY>97</posY>
+            <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
+        <posX>160</posX>
+            <posY>182</posY>
             <label>#MyAlarm.Translation.DeleteAlarm.Label</label>
             <onup>2</onup>
             <ondown>2</ondown>
@@ -146,16 +167,16 @@
     <control>
       <description>enabled alarm</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>100</posY>
+      <posX>720</posX>
+      <posY>188</posY>
       <label>#MyAlarm.Translation.AlarmEnabled.Label</label>
       <visible>Control.IsVisible(61)+!Control.IsVisible(64)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>enabled alarm</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>100</posY>
+      <posX>720</posX>
+      <posY>188</posY>
       <label>#MyAlarm.Translation.AlarmEnabled.Label (#MyAlarm.Translation.SnoozeActive.Label @ #MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime)</label>
       <visible>Control.IsVisible(61)+Control.IsVisible(64)+Control.IsVisible(63)</visible>
     </control>
@@ -163,16 +184,16 @@
     <control>
       <description>disabled alarm</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>100</posY>
+      <posX>720</posX>
+      <posY>188</posY>
       <label>#MyAlarm.Translation.AlarmDisabled.Label</label>
       <visible>!Control.IsVisible(61)+!Control.IsVisible(64)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>disabled alarm</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>100</posY>
+      <posX>720</posX>
+      <posY>188</posY>
       <label>#MyAlarm.Translation.AlarmDisabled.Label (#MyAlarm.Translation.SnoozeActive.Label @ #MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime)</label>
       <visible>!Control.IsVisible(61)+Control.IsVisible(64)+Control.IsVisible(63)</visible>
     </control>
@@ -182,16 +203,16 @@
     <control>
       <description>Time</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>137</posY>
+      <posX>720</posX>
+      <posY>257</posY>
       <label>#MyAlarm.Translation.AlarmTime.Label</label>
       <visible>Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>alarm time</description>
       <type>label</type>
-      <posX>400</posX>
-      <posY>140</posY>
+      <posX>1120</posX>
+      <posY>262</posY>
       <label>#MyAlarm.SelectedAlarm.Time.shorttime</label>
       <visible>Control.IsVisible(63)</visible>
     </control>
@@ -201,16 +222,16 @@
     <control>
       <description>Date</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>177</posY>
+      <posX>720</posX>
+      <posY>332</posY>
       <label>#MyAlarm.Translation.AlarmDate.Label</label>
       <visible>!Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>alarm date</description>
       <type>label</type>
-      <posX>400</posX>
-      <posY>180</posY>
+      <posX>1120</posX>
+      <posY>338</posY>
       <label>#MyAlarm.SelectedAlarm.Time.shortdate</label>
       <visible>!Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
@@ -220,64 +241,64 @@
     <control>
       <description>Enabled Days</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>180</posY>
+      <posX>720</posX>
+      <posY>338</posY>
       <label>#MyAlarm.Translation.EnabledOnTheseDays.Label</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Monday</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>210</posY>
+      <posX>720</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Mon.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Tuesday</description>
       <type>label</type>
-      <posX>335</posX>
-      <posY>210</posY>
+      <posX>893</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Tue.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Wednesday</description>
       <type>label</type>
-      <posX>400</posX>
-      <posY>210</posY>
+      <posX>1120</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Wed.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Thursday</description>
       <type>label</type>
-      <posX>465</posX>
-      <posY>210</posY>
+      <posX>1240</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Thu.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Friday</description>
       <type>label</type>
-      <posX>530</posX>
-      <posY>210</posY>
+      <posX>1413</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Fri.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Saturday</description>
       <type>label</type>
-      <posX>585</posX>
-      <posY>210</posY>
+      <posX>1560</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Sat.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
     <control>
       <description>Sunday</description>
       <type>label</type>
-      <posX>645</posX>
-      <posY>210</posY>
+      <posX>1720</posX>
+      <posY>394</posY>
       <label>#MyAlarm.SelectedAlarm.Sun.ShortLocalized</label>
       <visible>Control.IsVisible(62)+Control.IsVisible(63)</visible>
     </control>
@@ -287,8 +308,8 @@
     <control>
       <description>Media Type</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>240</posY>
+      <posX>720</posX>
+      <posY>450</posY>
       <label>#MyAlarm.SelectedAlarm.MediaType.localized</label>
       <visible>Control.IsVisible(63)</visible>
     </control>
@@ -297,8 +318,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Sound</label>
-      <posX>270</posX>
-      <posY>270</posY>
+      <posX>720</posX>
+      <posY>506</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,File)+Control.IsVisible(63)</visible>
     </control>
     <control>
@@ -306,8 +327,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Playlist</label>
-      <posX>270</posX>
-      <posY>270</posY>
+      <posX>720</posX>
+      <posY>506</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Playlist)+Control.IsVisible(63)</visible>
     </control>
     <control>
@@ -315,8 +336,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Message</label>
-      <posX>270</posX>
-      <posY>270</posY>
+      <posX>720</posX>
+      <posY>506</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Message)+Control.IsVisible(63)</visible>
     </control>
 
@@ -335,16 +356,20 @@
         <description>composite control consisting of a list control and a thumbnail panel</description>
         <type>facadeview</type>
         <id>50</id>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <control>
           <description>listcontrol</description>
           <type>listcontrol</type>
           <id>50</id>
-          <animation effect="slide" time="450" start="-600,0">Focus</animation>
-          <animation effect="slide" time="450" end="-600,0">UnFocus</animation>
-          <posX>32</posX>
-          <posY>150</posY>
-          <width>230</width>
-          <height>360</height>
+          <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
+          <animation effect="slide" time="450" start="-1600,0">Focus</animation>
+          <animation effect="slide" time="450" end="-1600,0">UnFocus</animation>
+          <posX>85</posX>
+          <posY>281</posY>
+          <width>613</width>
+          <height>675</height>
           <onleft>2</onleft>
         </control>
       </control>

@@ -10,10 +10,10 @@
       <control>
          <type>textbox</type>
          <id>912</id>
-         <posX>760</posX>
-         <posY>305</posY>
-         <width>510</width>
-         <height>380</height>
+         <posX>1140</posX>
+         <posY>458</posY>
+         <width>765</width>
+         <height>570</height>
          <label>#dlCentral.About</label>
          <font>font11</font>
          <!--<textcolor>90ffffff</textcolor>-->

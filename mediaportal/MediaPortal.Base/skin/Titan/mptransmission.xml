@@ -2,8 +2,9 @@
   <id>56345</id>
   <defaultcontrol>5</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
+  <define>#header.label:mp-transmission</define>
   <disabletopbar>no</disabletopbar>
-  <define>#header.hover:hover_mptransmission.jpg</define>
+  <define>#header.hover:background.png</define>
   <controls>
     <control>
           <description>Background Image</description>
@@ -11,8 +12,8 @@
           <id>1</id>
           <posX>0</posX>
           <posY>0</posY>
-          <width>1280</width>
-          <height>720</height>
+          <width>1920</width>
+          <height>1080</height>
           <texture>#header.hover</texture>
     </control>
     <control>
@@ -21,8 +22,8 @@
           <id>1</id>
           <posX>0</posX>
           <posY>0</posY>
-          <width>1280</width>
-          <height>720</height>
+          <width>1920</width>
+          <height>1080</height>
           <texture>black.png</texture>
           <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -32,8 +33,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>60</height>
+      <width>1920</width>
+      <height>90</height>
       <texture>overlay_topbar.png</texture>
       <colordiffuse>c9ffffff</colordiffuse>
     </control>
@@ -41,10 +42,10 @@
         <description>Torrent List Box</description>
         <type>image</type>
         <id>1</id>
-        <posX>40</posX>
-        <posY>100</posY>
-        <width>1200</width>
-        <height>450</height>
+        <posX>60</posX>
+        <posY>150</posY>
+        <width>1800</width>
+        <height>675</height>
         <texture>weatherframe2b.png</texture>
         <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -52,10 +53,10 @@
       <description>Torrent Status Box</description>
       <type>image</type>
       <id>1</id>
-      <posX>40</posX>
-      <posY>550</posY>
-      <width>1200</width>
-      <height>150</height>
+      <posX>60</posX>
+      <posY>825</posY>
+      <width>1800</width>
+      <height>225</height>
       <texture>weatherframe2b.png</texture>
       <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -63,28 +64,28 @@
       <id>1</id>
       <description>Top Title Background</description>
       <type>image</type>
-      <posX>77</posX>
-      <posY>11</posY>
-      <width>437</width>
-      <height>35</height>
+      <posX>116</posX>
+      <posY>16</posY>
+      <width>656</width>
+      <height>52</height>
       <texture>tvtitlebg.png</texture>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <type>fadelabel</type>
       <description>Top Title</description>
-      <posX>493</posX>
-      <posY>13</posY>
-      <width>350</width>
+      <posX>740</posX>
+      <posY>20</posY>
+      <width>525</width>
       <font>mediastream12c</font>
       <align>right</align>
-      <visible>yes</visible>
+      <visible>no</visible>
       <label>mp-transmission</label>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <import>mptransmission.sideMenu.xml</import>
@@ -93,8 +94,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>500</posX>
-      <posY>125</posY>
+      <posX>750</posX>
+      <posY>188</posY>
       <label>Current Torrents</label>
       <font>mediastream12c</font>
       <textcolor>ff006698</textcolor>
@@ -104,8 +105,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>550</posX>
-      <posY>575</posY>
+      <posX>825</posX>
+      <posY>862</posY>
       <label>Torrent Stats</label>
       <font>mediastream12c</font>
       <textcolor>ff006698</textcolor>
@@ -115,8 +116,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>175</posX>
-      <posY>600</posY>
+      <posX>262</posX>
+      <posY>900</posY>
       <label>#numDownloads Active Torrents</label>
       <font>mediastream9c</font>
       <textcolor>ffffffff</textcolor>
@@ -126,8 +127,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>175</posX>
-      <posY>620</posY>
+      <posX>262</posX>
+      <posY>930</posY>
       <label>#numPausedDownloads Paused Torrents</label>
       <font>mediastream9c</font>
       <textcolor>ffffffff</textcolor>
@@ -137,8 +138,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>900</posX>
-      <posY>600</posY>
+      <posX>1350</posX>
+      <posY>900</posY>
       <label>#downloadSpeedTotal Download</label>
       <font>mediastream9c</font>
       <textcolor>ffffffff</textcolor>
@@ -148,8 +149,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>900</posX>
-      <posY>620</posY>
+      <posX>1350</posX>
+      <posY>930</posY>
       <label>#uploadSpeedTotal Upload</label>
       <font>mediastream9c</font>
       <textcolor>ffffffff</textcolor>
@@ -159,13 +160,13 @@
       <description>listcontrol</description>
       <type>listcontrol</type>
       <id>5</id>
-      <posX>70</posX>
-      <posY>170</posY>
-      <width>1000</width>
-      <height>450</height>
-      <textXOff>10</textXOff>
-      <textXOff2>900</textXOff2>
-      <textXOff3>1000</textXOff3>
+      <posX>105</posX>
+      <posY>255</posY>
+      <width>1500</width>
+      <height>675</height>
+      <textXOff>15</textXOff>
+      <textXOff2>1350</textXOff2>
+      <textXOff3>1500</textXOff3>
       <scrollOffset>2</scrollOffset>
       <onup>4</onup>
       <ondown>4</ondown>

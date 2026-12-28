@@ -2,7 +2,8 @@
   <id>56348</id>
   <defaultcontrol>0</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
-  <define>#header.hover:hover_mptransmission.jpg</define>
+  <define>#header.label:mp-transmission</define>
+  <define>#header.hover:background.png</define>
   <controls>
     <control>
       <description>Background Image</description>
@@ -10,8 +11,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>#header.hover</texture>
     </control>
     <control>
@@ -20,8 +21,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>black.png</texture>
       <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -31,8 +32,8 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>60</height>
+      <width>1920</width>
+      <height>90</height>
       <texture>overlay_topbar.png</texture>
       <colordiffuse>c9ffffff</colordiffuse>
     </control>
@@ -40,10 +41,10 @@
       <description>Background Box</description>
       <type>image</type>
       <id>1</id>
-      <posX>40</posX>
-      <posY>100</posY>
-      <width>1200</width>
-      <height>450</height>
+      <posX>60</posX>
+      <posY>150</posY>
+      <width>1800</width>
+      <height>675</height>
       <texture>weatherframe2b.png</texture>
       <colordiffuse>90ffffff</colordiffuse>
     </control>
@@ -51,56 +52,56 @@
       <id>1</id>
       <description>Top Title Background</description>
       <type>image</type>
-      <posX>77</posX>
-      <posY>11</posY>
-      <width>437</width>
-      <height>35</height>
+      <posX>116</posX>
+      <posY>16</posY>
+      <width>656</width>
+      <height>52</height>
       <texture>tvtitlebg.png</texture>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <type>fadelabel</type>
       <description>Top Title</description>
-      <posX>493</posX>
-      <posY>13</posY>
-      <width>350</width>
+      <posX>740</posX>
+      <posY>20</posY>
+      <width>525</width>
       <font>mediastream12c</font>
       <align>right</align>
-      <visible>yes</visible>
+      <visible>no</visible>
       <label>mp-transmission</label>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <description>Top Title Background</description>
       <type>image</type>
-      <posX>450</posX>
-      <posY>11</posY>
-      <width>400</width>
-      <height>35</height>
+      <posX>675</posX>
+      <posY>16</posY>
+      <width>600</width>
+      <height>52</height>
       <texture>tvtitlebg.png</texture>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <control>
       <id>1</id>
       <type>fadelabel</type>
       <description>Top Title</description>
-      <posX>830</posX>
-      <posY>13</posY>
-      <width>350</width>
+      <posX>1245</posX>
+      <posY>20</posY>
+      <width>525</width>
       <font>mediastream12c</font>
       <align>right</align>
       <visible>yes</visible>
       <label>statistics</label>
-      <animation effect="slide" start="-514,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
-      <animation effect="slide" start="0,0" end="-514,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
+      <animation effect="slide" start="-771,0" end="0,0" tween="quadratic" time="300" delay="0">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-771,0" tween="quadratic" time="300" delay="0">WindowClose</animation>
       <animation effect="fade" time="150">WindowClose</animation>
     </control>
     <import>mptransmission.sideMenu.xml</import>
@@ -109,8 +110,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>290</posX>
-      <posY>210</posY>
+      <posX>435</posX>
+      <posY>315</posY>
       <label>Cumulative</label>
       <font>mediastream12c</font>
       <textcolor>ff006698</textcolor>
@@ -120,8 +121,8 @@
       <description>text label</description>
       <type>label</type>
       <id>0</id>
-      <posX>750</posX>
-      <posY>210</posY>
+      <posX>1125</posX>
+      <posY>315</posY>
       <label>Current Session</label>
       <font>mediastream12c</font>
       <textcolor>ff006698</textcolor>
@@ -131,8 +132,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>200</posX>
-      <posY>250</posY>
+      <posX>300</posX>
+      <posY>375</posY>
       <label>Total Downloaded: #mptransmission.Stats.TotalDownloads</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -141,8 +142,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>200</posX>
-      <posY>280</posY>
+      <posX>300</posX>
+      <posY>420</posY>
       <label>Total Uploaded: #mptransmission.Stats.TotalUploads</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -151,8 +152,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>200</posX>
-      <posY>310</posY>
+      <posX>300</posX>
+      <posY>465</posY>
       <label>Files Added: #mptransmission.Stats.TotalFiles</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -161,8 +162,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>200</posX>
-      <posY>340</posY>
+      <posX>300</posX>
+      <posY>510</posY>
       <label>Number Of Sessions: #mptransmission.Stats.TotalSession</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -171,8 +172,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>200</posX>
-      <posY>370</posY>
+      <posX>300</posX>
+      <posY>555</posY>
       <label>Up Time: #mptransmission.Stats.TotalSeconds</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -184,8 +185,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>690</posX>
-      <posY>250</posY>
+      <posX>1035</posX>
+      <posY>375</posY>
       <label>Total Downloaded: #mptransmission.Stats.cur_TotalDownloads</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -194,8 +195,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>690</posX>
-      <posY>280</posY>
+      <posX>1035</posX>
+      <posY>420</posY>
       <label>Total Uploaded: #mptransmission.Stats.cur_TotalUploads</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -204,8 +205,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>690</posX>
-      <posY>310</posY>
+      <posX>1035</posX>
+      <posY>465</posY>
       <label>Files Added: #mptransmission.Stats.cur_TotalFiles</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -214,8 +215,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>690</posX>
-      <posY>340</posY>
+      <posX>1035</posX>
+      <posY>510</posY>
       <label>Number Of Sessions: #mptransmission.Stats.cur_TotalSession</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>
@@ -224,8 +225,8 @@
       <description>text label</description>
       <type>label</type>
       <id>1</id>
-      <posX>690</posX>
-      <posY>370</posY>
+      <posX>1035</posX>
+      <posY>555</posY>
       <label>Up Time: #mptransmission.Stats.cur_TotalSeconds</label>
       <align>left</align>
       <textcolor>ffffffff</textcolor>

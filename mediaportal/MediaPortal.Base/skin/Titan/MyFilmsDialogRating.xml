@@ -9,27 +9,27 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>black.png</texture>
 			<colordiffuse>60ffffff</colordiffuse>
 		</control>
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>270</posX>
-			<posY>147</posY>
-			<width>740</width>
-			<height>425</height>
+			<posX>405</posX>
+			<posY>220</posY>
+			<width>1110</width>
+			<height>638</height>
 			<texture>bg_dialog_new.png</texture>
 		</control>
 		<control>
 			<description>dialog Heading</description>
 			<type>fadelabel</type>
 			<id>2</id>
-			<posX>320</posX>
-			<posY>207</posY>
-			<width>640</width>
+			<posX>480</posX>
+			<posY>310</posY>
+			<width>960</width>
 			<label>934</label>
 			<textcolor>ffffffff</textcolor>
 			<font>font22</font>
@@ -38,10 +38,10 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>297</posX>
-			<posY>215</posY>
-			<width>686</width>
-			<height>53</height>
+			<posX>446</posX>
+			<posY>322</posY>
+			<width>1029</width>
+			<height>80</height>
 			<texture>bg_facade_line_nofocus.png</texture>
 			<colordiffuse>77ffffff</colordiffuse>
 		</control>
@@ -49,8 +49,8 @@
 			<description>Rating label</description>
 			<type>label</type>
 			<id>3</id>
-			<posX>320</posX>
-			<posY>285</posY>
+			<posX>480</posX>
+			<posY>428</posY>
 			<label>204</label>
 			<font>font12</font>
 			<textcolor>ffffffff</textcolor>
@@ -60,8 +60,8 @@
 			<description>Rating value</description>
 			<type>label</type>
 			<id>4</id>
-			<posX>640</posX>
-			<posY>345</posY>
+			<posX>960</posX>
+			<posY>518</posY>
 			<label>#myfilms.rating</label>
 			<font>font16</font>
 			<align>center</align>
@@ -72,10 +72,10 @@
 			<description>right button</description>
 			<type>button</type>
 			<id>10</id>
-			<posX>675</posX>
-			<posY>325</posY>
-			<width>46</width>
-			<height>33</height>
+			<posX>1012</posX>
+			<posY>488</posY>
+			<width>69</width>
+			<height>50</height>
 			<textureFocus>arrow_round_right_focus.png</textureFocus>
 			<textureNoFocus>arrow_round_right_nofocus.png</textureNoFocus>
 			<onleft>11</onleft>
@@ -87,10 +87,10 @@
 			<description>left button</description>
 			<type>button</type>
 			<id>11</id>
-			<posX>560</posX>
-			<posY>325</posY>
-			<width>46</width>
-			<height>33</height>
+			<posX>840</posX>
+			<posY>488</posY>
+			<width>69</width>
+			<height>50</height>
 			<textureFocus>arrow_round_left_focus.png</textureFocus>
 			<textureNoFocus>arrow_round_left_nofocus.png</textureNoFocus>
 			<onleft>11</onleft>
@@ -101,10 +101,10 @@
 		<control>
 			<type>imagelist</type>
 			<id>100</id>
-			<posX>440</posX>
-			<posY>386</posY>
-			<width>520</width>
-			<height>72</height>
+			<posX>660</posX>
+			<posY>579</posY>
+			<width>780</width>
+			<height>108</height>
 			<textureWidth>60</textureWidth>
 			<textureHeight>60</textureHeight>
 			<subitems>
@@ -120,10 +120,10 @@
 		<control>
 			<type>image</type>
 			<id>0</id>
-			<posX>297</posX>
-			<posY>420</posY>
-			<width>686</width>
-			<height>53</height>
+			<posX>446</posX>
+			<posY>630</posY>
+			<width>1029</width>
+			<height>80</height>
 			<texture>bg_facade_line_nofocus.png</texture>
 			<colordiffuse>77ffffff</colordiffuse>
 		</control>
@@ -131,16 +131,16 @@
 			<description>OK button</description>
 			<type>button</type>
 			<id>12</id>
-			<posX>540</posX>
-			<posY>476</posY>
-			<width>200</width>
+			<posX>810</posX>
+			<posY>714</posY>
+			<width>300</width>
 			<font>font18</font>
 			<textalign>center</textalign>
-			<height>60</height>
+			<height>90</height>
 			<textureFocus>bg_button2_focus.png</textureFocus>
 			<textureNoFocus>bg_button2_nofocus.png</textureNoFocus>
 			<textXOff>0</textXOff>
-			<textYOff>3</textYOff>
+			<textYOff>4</textYOff>
 			<label>186</label>
 			<onleft>11</onleft>
 			<onright>10</onright>
@@ -151,10 +151,10 @@
     <description>compatibility stub: LblRating</description>
     <type>label</type>
     <id>5</id>
-    <posX>-10</posX>
-    <posY>-10</posY>
-    <width>1</width>
-    <height>1</height>
+    <posX>-15</posX>
+    <posY>-15</posY>
+    <width>2</width>
+    <height>2</height>
     <visible>no</visible>
   </control>
 	</controls>

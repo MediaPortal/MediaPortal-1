@@ -6,9 +6,9 @@
             <description>Media File(s)</description>
             <type>fadelabel</type>
             <visible>control.isvisible(102)+string.equals(#dlCentral.Search.SearchType.Type,TVSHOW)</visible>
-            <posX>40</posX>
-            <posY>684</posY>
-            <width>900</width>
+            <posX>60</posX>
+            <posY>1026</posY>
+            <width>1350</width>
             <textcolor>ffffffff</textcolor>
             <label>#dlCentral.Search.Files.AllNames</label>
             <animation effect="Fade" time="250">WindowOpen</animation>
@@ -19,13 +19,13 @@
             <description>TVSeries Media Title</description>
             <type>fadelabel</type>
             <visible>control.isvisible(102)+string.equals(#dlCentral.Search.SearchType.Type,TVSHOW)</visible>
-            <posX>769</posX>
-            <posY>23</posY>
-            <width>340</width>
+            <posX>1154</posX>
+            <posY>34</posY>
+            <width>510</width>
             <font>font11</font>
             <align>RIGHT</align>
             <label>#dlCentral.Search.Media.TitleWithSE</label>
-            <animation delay="300" effect="Slide" end="0,0" start="-514,0" time="700" tween="Bounce">Visible</animation>
+            <animation delay="300" effect="Slide" end="0,0" start="-771,0" time="700" tween="Bounce">Visible</animation>
             <animation effect="Fade" time="250">WindowOpen</animation>
             <animation effect="Fade" time="250">WindowClose</animation>
             <wrapString> |  </wrapString>
@@ -36,10 +36,10 @@
             <description>Cover Art</description>
             <type>image</type>
             <visible>control.isvisible(102)</visible>
-            <posX>32</posX>
-            <posY>254</posY>
-            <width>256</width>
-            <height>185</height>
+            <posX>48</posX>
+            <posY>381</posY>
+            <width>384</width>
+            <height>278</height>
             <texture>#dlCentral.Search.Media.Thumb</texture>
             <animation effect="Fade" time="250">WindowOpen</animation>
             <animation effect="Fade" time="250">WindowClose</animation>
@@ -49,10 +49,10 @@
             <description>Cover Art Glass Overlay</description>
             <type>image</type>
             <visible>control.isvisible(102)+Control.HasThumb(911)</visible>
-            <posX>32</posX>
-            <posY>254</posY>
-            <width>228</width>
-            <height>177</height>
+            <posX>48</posX>
+            <posY>381</posY>
+            <width>342</width>
+            <height>266</height>
             <texture>glassoverlay2.png</texture>
             <animation effect="Fade" time="250">WindowOpen</animation>
             <animation effect="Fade" time="250">WindowClose</animation>
@@ -62,9 +62,9 @@
             <type>image</type>
             <visible>control.isvisible(102)</visible>
             <posX>0</posX>
-            <posY>675</posY>
-            <width>1280</width>
-            <height>47</height>
+            <posY>1012</posY>
+            <width>1920</width>
+            <height>70</height>
             <texture>imagestreamtitle.png</texture>
             <animation effect="Fade" time="250">WindowOpen</animation>
             <animation effect="Fade" time="250">WindowClose</animation>
@@ -74,8 +74,8 @@
             <description>Media Count Label</description>
             <type>label</type>
             <visible>control.isvisible(102)</visible>
-            <posX>1251</posX>
-            <posY>23</posY>
+            <posX>1876</posX>
+            <posY>34</posY>
             <font>font11</font>
             <textcolor>ffffffff</textcolor>
             <align>RIGHT</align>
@@ -93,20 +93,20 @@
                 <onleft>202</onleft>
                 <onright>202</onright>
                 <visible>control.isvisible(102)</visible>
-                <posX>500</posX>
-                <posY>250</posY>
-                <width>740</width>
-                <height>384</height>
+                <posX>750</posX>
+                <posY>375</posY>
+                <width>1110</width>
+                <height>576</height>
                 <animation effect="Fade" time="250">WindowOpen</animation>
                 <animation effect="Fade" time="250">WindowClose</animation>
-                <animation effect="Slide" start="800,0" time="150">WindowOpen</animation>
-                <animation effect="Slide" end="800,0" time="250">WindowClose</animation>
-                <textXOff>15</textXOff>
-                <textXOff2>740</textXOff2>
-                <textXOff3>90</textXOff3>
-                <textYOff>2</textYOff>
-                <textYOff2>35</textYOff2>
-                <textYOff3>35</textYOff3>
+                <animation effect="Slide" start="1200,0" time="150">WindowOpen</animation>
+                <animation effect="Slide" end="1200,0" time="250">WindowClose</animation>
+                <textXOff>22</textXOff>
+                <textXOff2>1110</textXOff2>
+                <textXOff3>135</textXOff3>
+                <textYOff>3</textYOff>
+                <textYOff2>52</textYOff2>
+                <textYOff3>52</textYOff3>
                 <font>mediastream12c</font>
                 <font2>mediastream9c</font2>
                 <font3>mediastream9c</font3>
@@ -116,8 +116,8 @@
                 <scrollOffset>1</scrollOffset>
                 <IconXOff>3</IconXOff>
                 <IconYOff>2</IconYOff>
-                <itemWidth>50</itemWidth>
-                <itemHeight>50</itemHeight>
+                <itemWidth>75</itemWidth>
+                <itemHeight>75</itemHeight>
                 <keepaspectratio>yes</keepaspectratio>
                 <spinPosX>1175</spinPosX>
                 <spinPosY>681</spinPosY>
@@ -134,10 +134,10 @@
             <id>210</id>
             <type>textboxscrollup</type>
             <visible>control.isvisible(102)</visible>
-            <posX>31</posX>
-            <posY>444</posY>
-            <width>458</width>
-            <height>191</height>
+            <posX>46</posX>
+            <posY>666</posY>
+            <width>687</width>
+            <height>286</height>
         </control>
     </controls>
 </window>

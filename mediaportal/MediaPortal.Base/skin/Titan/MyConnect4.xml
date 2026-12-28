@@ -3,6 +3,7 @@
   <id>22031969</id>
   <defaultcontrol>2</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
+  <define>#header.label:#header_label</define>
   <autohidetopbar>yes</autohidetopbar>
   <controls>
     <import>common.time.xml</import>
@@ -12,36 +13,53 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1366</width>
-      <height>768</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>background.png</texture>
     </control>
+
+
+
+<control>
+  <description>Readability scrim</description>
+  <type>image</type>
+  <id>0</id>
+  <posX>0</posX>
+  <posY>0</posY>
+  <width>1920</width>
+  <height>1080</height>
+  <texture>black.png</texture>
+  <colordiffuse>99000000</colordiffuse>
+</control>
     <control>
       <description>header label</description>
       <type>label</type>
       <id>201</id>
-      <posX>398</posX>
-      <posY>93</posY>
+      <posX>559</posX>
+      <posY>131</posY>
       <label>#header_label</label>
       <font>font16</font>
       <align>right</align>
       <textcolor>White</textcolor>
       <animation effect="fade" time="200">WindowOpen</animation>
       <animation effect="fade" time="200">WindowClose</animation>
+      <visible>no</visible>
     </control>
     <control>
       <description>button group</description>
       <type>group</type>
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="500">WindowClose</animation>
-      <animation effect="slide" time="250" start="-300,0">WindowOpen</animation>
-      <animation effect="slide" time="500" end="0,-300">WindowClose</animation>
-      <posX>113</posX>
-      <posY>129</posY>
+      <animation effect="slide" time="250" start="-422,0">WindowOpen</animation>
+      <animation effect="slide" time="500" end="0,-422">WindowClose</animation>
+      <posX>159</posX>
+      <posY>181</posY>
       <layout>StackLayout</layout>
       <control>
         <description>Start</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>2</id>
         <onleft>2</onleft>
         <onright>301</onright>
@@ -51,6 +69,8 @@
       <control>
         <description>Mode</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>3</id>
         <onleft>3</onleft>
         <onright>301</onright>
@@ -60,6 +80,8 @@
       <control>
         <description>Level</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>4</id>
         <onleft>4</onleft>
         <onright>301</onright>
@@ -78,6 +100,8 @@
       <control>
         <description>Round</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>202</id>
         <label>#Round</label>
         <font>font12</font>
@@ -88,6 +112,8 @@
       <control>
         <description>Player: / GameOver</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>203</id>
         <label>#Player</label>
         <font>font12</font>
@@ -98,6 +124,8 @@
       <control>
         <description>What is this?</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>6</id>
         <onleft>6</onleft>
         <onright>301</onright>
@@ -109,29 +137,29 @@
       <description>BackGround Game</description>
       <type>image</type>
       <id>15</id>
-      <posX>610</posX>
-      <posY>200</posY>
-      <width>460</width>
-      <height>380</height>
+      <posX>857</posX>
+      <posY>281</posY>
+      <width>647</width>
+      <height>534</height>
       <texture>MyConnBack.png</texture>
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="500">WindowClose</animation>
-      <animation effect="slide" time="400" start="0,-300">WindowOpen</animation>
-      <animation effect="slide" time="400" end="800,0">WindowClose</animation>
+      <animation effect="slide" time="400" start="0,-422">WindowOpen</animation>
+      <animation effect="slide" time="400" end="1124,0">WindowClose</animation>
     </control>
     <control>
       <description>game group</description>
       <type>group</type>
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="500">WindowClose</animation>
-      <animation effect="slide" time="400" start="0,-300">WindowOpen</animation>
-      <animation effect="slide" time="400" end="800,0">WindowClose</animation>
+      <animation effect="slide" time="400" start="0,-422">WindowOpen</animation>
+      <animation effect="slide" time="400" end="1124,0">WindowClose</animation>
       <control>
         <description>text label</description>
         <type>label</type>
         <id>18</id>
-        <posX>440</posX>
-        <posY>610</posY>
+        <posX>618</posX>
+        <posY>858</posY>
         <label>#Status</label>
         <font>font16</font>
         <align>Left</align>
@@ -140,11 +168,13 @@
       <control>
         <description>Pointer 01</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>301</id>
-        <posX>640</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>2</onleft>
         <onright>302</onright>
         <onup>301</onup>
@@ -154,11 +184,13 @@
       <control>
         <description>Pointer 02</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>302</id>
-        <posX>700</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>301</onleft>
         <onright>303</onright>
         <onup>302</onup>
@@ -168,11 +200,13 @@
       <control>
         <description>Pointer 03</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>303</id>
-        <posX>760</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>302</onleft>
         <onright>304</onright>
         <onup>303</onup>
@@ -182,11 +216,13 @@
       <control>
         <description>Pointer 04</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>304</id>
-        <posX>820</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>303</onleft>
         <onright>305</onright>
         <onup>304</onup>
@@ -196,11 +232,13 @@
       <control>
         <description>Pointer 05</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>305</id>
-        <posX>880</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>304</onleft>
         <onright>306</onright>
         <onup>305</onup>
@@ -210,11 +248,13 @@
       <control>
         <description>Pointer 06</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>306</id>
-        <posX>940</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>305</onleft>
         <onright>307</onright>
         <onup>306</onup>
@@ -224,11 +264,13 @@
       <control>
         <description>Pointer 07</description>
         <type>button</type>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>307</id>
-        <posX>1000</posX>
-        <posY>210</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>295</posY>
+        <width>56</width>
+        <height>56</height>
         <onleft>306</onleft>
         <onright>301</onright>
         <onup>307</onup>
@@ -238,379 +280,379 @@
       <control>
         <type>image</type>
         <id>101</id>
-        <posX>640</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>102</id>
-        <posX>700</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>103</id>
-        <posX>760</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>104</id>
-        <posX>820</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>105</id>
-        <posX>880</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>106</id>
-        <posX>940</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>107</id>
-        <posX>1000</posX>
-        <posY>260</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>366</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_1_7</texture>
       </control>
       <control>
         <type>image</type>
         <id>111</id>
-        <posX>640</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>112</id>
-        <posX>700</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>113</id>
-        <posX>760</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>114</id>
-        <posX>820</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>115</id>
-        <posX>880</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>116</id>
-        <posX>940</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>117</id>
-        <posX>1000</posX>
-        <posY>310</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>436</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_2_7</texture>
       </control>
       <control>
         <type>image</type>
         <id>121</id>
-        <posX>640</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>122</id>
-        <posX>700</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>123</id>
-        <posX>760</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>124</id>
-        <posX>820</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>125</id>
-        <posX>880</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>126</id>
-        <posX>940</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>127</id>
-        <posX>1000</posX>
-        <posY>360</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>506</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_3_7</texture>
       </control>
       <control>
         <type>image</type>
         <id>131</id>
-        <posX>640</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>132</id>
-        <posX>700</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>133</id>
-        <posX>760</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>134</id>
-        <posX>820</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>135</id>
-        <posX>880</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>136</id>
-        <posX>940</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>137</id>
-        <posX>1000</posX>
-        <posY>410</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>577</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_4_7</texture>
       </control>
       <control>
         <type>image</type>
         <id>141</id>
-        <posX>640</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>142</id>
-        <posX>700</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>143</id>
-        <posX>760</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>144</id>
-        <posX>820</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>145</id>
-        <posX>880</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>146</id>
-        <posX>940</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>147</id>
-        <posX>1000</posX>
-        <posY>460</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>647</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_5_7</texture>
       </control>
       <control>
         <type>image</type>
         <id>151</id>
-        <posX>640</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>900</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_1</texture>
       </control>
       <control>
         <type>image</type>
         <id>152</id>
-        <posX>700</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>984</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_2</texture>
       </control>
       <control>
         <type>image</type>
         <id>153</id>
-        <posX>760</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1068</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_3</texture>
       </control>
       <control>
         <type>image</type>
         <id>154</id>
-        <posX>820</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1153</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_4</texture>
       </control>
       <control>
         <type>image</type>
         <id>155</id>
-        <posX>880</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1237</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_5</texture>
       </control>
       <control>
         <type>image</type>
         <id>156</id>
-        <posX>940</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1321</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_6</texture>
       </control>
       <control>
         <type>image</type>
         <id>157</id>
-        <posX>1000</posX>
-        <posY>510</posY>
-        <width>40</width>
-        <height>40</height>
+        <posX>1406</posX>
+        <posY>717</posY>
+        <width>56</width>
+        <height>56</height>
         <texture>#Con_6_7</texture>
       </control>
     </control>

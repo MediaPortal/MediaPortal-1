@@ -4,6 +4,7 @@
   <id>426144</id>
   <defaultcontrol>2</defaultcontrol>
   <allowoverlay>no</allowoverlay>
+  <define>#header.label:#pipes_title</define>
   <controls>
     <import>common.time.xml</import>
     <control>
@@ -11,34 +12,51 @@
       <id>1</id>
       <posX>0</posX>
       <posY>0</posY>
-      <width>1280</width>
-      <height>720</height>
+      <width>1920</width>
+      <height>1080</height>
       <texture>background.png</texture>
     </control>
+
+
+
+<control>
+  <description>Readability scrim</description>
+  <type>image</type>
+  <id>0</id>
+  <posX>0</posX>
+  <posY>0</posY>
+  <width>1920</width>
+  <height>1080</height>
+  <texture>black.png</texture>
+  <colordiffuse>90000000</colordiffuse>
+</control>
     <control>
       <type>label</type>
       <description>Score</description>
       <id>31</id>
-      <posX>99</posX>
-      <posY>62</posY>
+      <posX>148</posX>
+      <posY>93</posY>
       <label>#pipes_title</label>
       <font>font18</font>
       <textcolor>20ffffff</textcolor>
+      <visible>no</visible>
     </control>
     <control>
       <type>group</type>
       <description>groupelement</description>
       <layout>StackLayout</layout>
-      <animation effect="slide" time="400" start="-300,0">WindowOpen</animation>
-      <animation effect="slide" time="400" end="0,-300">WindowClose</animation>
+      <animation effect="slide" time="400" start="-450,0">WindowOpen</animation>
+      <animation effect="slide" time="400" end="0,-450">WindowClose</animation>
       <animation effect="fade" time="500">WindowClose</animation>
       <animation effect="fade" time="250">WindowOpen</animation>
-      <posX>99</posX>
-      <posY>110</posY>
+      <posX>148</posX>
+      <posY>165</posY>
       <control>
         <description>New Game</description>
         <type>button</type>
         <label>19002</label>
+        <textcolor>White</textcolor>
+          <textcolorNoFocus>White</textcolorNoFocus>
         <id>2</id>
         <onleft>10</onleft>
         <onright>10</onright>
@@ -74,7 +92,7 @@
         <onup>4</onup>
         <ondown>2</ondown>
         <label>101000</label>
-        <height>40</height>
+        <height>60</height>
         <textureFocus>togglebutton-on-focus.png</textureFocus>
         <textureNoFocus>togglebutton-on-nofocus.png</textureNoFocus>
         <AltTextureFocus>togglebutton-off-focus.png</AltTextureFocus>
@@ -86,16 +104,16 @@
       <type>group</type>
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="250">WindowClose</animation>
-      <animation effect="slide" time="150" start="-300,0">WindowOpen</animation>
-      <animation effect="slide" time="250" end="800,0">WindowClose</animation>
+      <animation effect="slide" time="150" start="-450,0">WindowOpen</animation>
+      <animation effect="slide" time="250" end="1200,0">WindowClose</animation>
       <control>
         <description>Scoreboard background</description>
         <type>image</type>
         <id>1</id>
-        <posX>67</posX>
-        <posY>400</posY>
-        <width>337</width>
-        <height>280</height>
+        <posX>100</posX>
+        <posY>600</posY>
+        <width>506</width>
+        <height>420</height>
         <texture>Pipes\background.png</texture>
         <colordiffuse>60ffffff</colordiffuse>
       </control>
@@ -103,8 +121,8 @@
         <type>label</type>
         <description>Level: label</description>
         <id>207</id>
-        <posX>113</posX>
-        <posY>500</posY>
+        <posX>170</posX>
+        <posY>750</posY>
         <label>19006</label>
         <font>font14</font>
       </control>
@@ -112,8 +130,8 @@
         <type>label</type>
         <description>Level</description>
         <id>208</id>
-        <posX>366</posX>
-        <posY>500</posY>
+        <posX>549</posX>
+        <posY>750</posY>
         <label>#pipes_level</label>
         <font>font14</font>
         <align>right</align>
@@ -122,8 +140,8 @@
         <type>label</type>
         <description>Moves: label</description>
         <id>205</id>
-        <posX>113</posX>
-        <posY>540</posY>
+        <posX>170</posX>
+        <posY>810</posY>
         <label>Moves</label>
         <font>font14</font>
       </control>
@@ -131,8 +149,8 @@
         <type>label</type>
         <description>Moves</description>
         <id>206</id>
-        <posX>366</posX>
-        <posY>540</posY>
+        <posX>549</posX>
+        <posY>810</posY>
         <label>#pipes_moves</label>
         <font>font14</font>
         <align>right</align>
@@ -141,8 +159,8 @@
         <type>label</type>
         <description>Score: label</description>
         <id>201</id>
-        <posX>113</posX>
-        <posY>580</posY>
+        <posX>170</posX>
+        <posY>870</posY>
         <label>19005</label>
         <font>font14</font>
       </control>
@@ -150,8 +168,8 @@
         <type>label</type>
         <description>Score</description>
         <id>202</id>
-        <posX>366</posX>
-        <posY>580</posY>
+        <posX>549</posX>
+        <posY>870</posY>
         <label>#pipes_score</label>
         <font>font14</font>
         <align>right</align>
@@ -160,8 +178,8 @@
         <type>label</type>
         <description>Highscore: label</description>
         <id>203</id>
-        <posX>113</posX>
-        <posY>620</posY>
+        <posX>170</posX>
+        <posY>930</posY>
         <label>19008</label>
         <font>font14</font>
       </control>
@@ -169,8 +187,8 @@
         <type>label</type>
         <description>Highscore</description>
         <id>204</id>
-        <posX>366</posX>
-        <posY>620</posY>
+        <posX>549</posX>
+        <posY>930</posY>
         <label>#pipes_highscore</label>
         <font>font14</font>
         <align>right</align>
@@ -179,8 +197,8 @@
         <type>label</type>
         <description>Time</description>
         <id>25</id>
-        <posX>106</posX>
-        <posY>415</posY>
+        <posX>159</posX>
+        <posY>622</posY>
         <label>#pipes_time</label>
         <font>font32</font>
         <textcolor>60ffffff</textcolor>
@@ -190,12 +208,12 @@
       <type>group</type>
       <description>group element</description>
       <id>0</id>
-      <posX>512</posX>
-      <posY>100</posY>
-      <width>712</width>
-      <height>580</height>
-      <animation effect="slide" time="400" start="-300,0">WindowOpen</animation>
-      <animation effect="slide" time="400" end="0,-300">WindowClose</animation>
+      <posX>768</posX>
+      <posY>150</posY>
+      <width>1068</width>
+      <height>870</height>
+      <animation effect="slide" time="400" start="-450,0">WindowOpen</animation>
+      <animation effect="slide" time="400" end="0,-450">WindowClose</animation>
       <animation effect="fade" time="500">WindowClose</animation>
       <animation effect="fade" time="250">WindowOpen</animation>
       <mpe>
@@ -213,10 +231,10 @@
         <type>Pipes</type>
         <description>Pipes control</description>
         <id>10</id>
-        <posX>519</posX>
-        <posY>110</posY>
-        <width>702</width>
-        <height>570</height>
+        <posX>778</posX>
+        <posY>165</posY>
+        <width>1053</width>
+        <height>855</height>
         <colordiffuse>60ffffff</colordiffuse>
         <onleft>2</onleft>
         <onright>2</onright>
@@ -234,8 +252,8 @@
       <type>label</type>
       <description>Score</description>
       <id>28</id>
-      <posX>519</posX>
-      <posY>70</posY>
+      <posX>778</posX>
+      <posY>105</posY>
       <label>#pipes_status</label>
       <font>font18</font>
     </control>

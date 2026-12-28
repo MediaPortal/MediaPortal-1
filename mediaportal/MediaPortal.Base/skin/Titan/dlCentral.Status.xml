@@ -9,10 +9,10 @@
             <description>dlCentral Search dialog</description>
             <type>image</type>
             <colordiffuse>ddffffff</colordiffuse>
-            <posX>157</posX>
-            <posY>107</posY>
-            <width>1028</width>
-            <height>475</height>
+            <posX>236</posX>
+            <posY>160</posY>
+            <width>1542</width>
+            <height>712</height>
             <texture>dlDialog.png</texture>
         </control>
         <control>
@@ -22,107 +22,107 @@
             <onright>225</onright>
             <onup>225</onup>
             <ondown>225</ondown>
-            <posX>200</posX>
-            <posY>470</posY>
-            <width>270</width>
-            <height>15</height>
+            <posX>300</posX>
+            <posY>705</posY>
+            <width>405</width>
+            <height>22</height>
             <texturebg>osd_progress_background.png</texturebg>
         </control>
         <control>
             <id>224</id>
             <type>progress</type>
-            <posX>200</posX>
-            <posY>410</posY>
-            <width>270</width>
-            <height>15</height>
+            <posX>300</posX>
+            <posY>615</posY>
+            <width>405</width>
+            <height>22</height>
             <texturebg>osd_progress_background.png</texturebg>
         </control>
         <control>
             <id>223</id>
             <type>progress</type>
-            <posX>200</posX>
-            <posY>350</posY>
-            <width>270</width>
-            <height>15</height>
+            <posX>300</posX>
+            <posY>525</posY>
+            <width>405</width>
+            <height>22</height>
             <texturebg>osd_progress_background.png</texturebg>
         </control>
         <control>
             <id>222</id>
             <type>progress</type>
-            <posX>200</posX>
-            <posY>290</posY>
-            <width>270</width>
-            <height>15</height>
+            <posX>300</posX>
+            <posY>435</posY>
+            <width>405</width>
+            <height>22</height>
             <texturebg>osd_progress_background.png</texturebg>
         </control>
         <control>
             <id>221</id>
             <type>progress</type>
-            <posX>200</posX>
-            <posY>230</posY>
-            <width>270</width>
-            <height>15</height>
+            <posX>300</posX>
+            <posY>345</posY>
+            <width>405</width>
+            <height>22</height>
             <texturebg>osd_progress_background.png</texturebg>
         </control>
         <control>
             <id>251</id>
             <type>label</type>
-            <posX>200</posX>
-            <posY>200</posY>
+            <posX>300</posX>
+            <posY>300</posY>
         </control>
         <control>
             <id>252</id>
             <type>label</type>
-            <posX>200</posX>
-            <posY>260</posY>
+            <posX>300</posX>
+            <posY>390</posY>
         </control>
         <control>
             <id>253</id>
             <type>label</type>
-            <posX>200</posX>
-            <posY>320</posY>
+            <posX>300</posX>
+            <posY>480</posY>
         </control>
         <control>
             <id>254</id>
             <type>label</type>
-            <posX>200</posX>
-            <posY>380</posY>
+            <posX>300</posX>
+            <posY>570</posY>
         </control>
         <control>
             <id>255</id>
             <type>label</type>
-            <posX>200</posX>
-            <posY>440</posY>
+            <posX>300</posX>
+            <posY>660</posY>
         </control>
         <control>
             <id>451</id>
             <type>label</type>
-            <posX>480</posX>
-            <posY>225</posY>
+            <posX>720</posX>
+            <posY>338</posY>
         </control>
         <control>
             <id>452</id>
             <type>label</type>
-            <posX>480</posX>
-            <posY>285</posY>
+            <posX>720</posX>
+            <posY>428</posY>
         </control>
         <control>
             <id>453</id>
             <type>label</type>
-            <posX>480</posX>
-            <posY>345</posY>
+            <posX>720</posX>
+            <posY>518</posY>
         </control>
         <control>
             <id>454</id>
             <type>label</type>
-            <posX>480</posX>
-            <posY>405</posY>
+            <posX>720</posX>
+            <posY>608</posY>
         </control>
         <control>
             <id>455</id>
             <type>label</type>
-            <posX>480</posX>
-            <posY>465</posY>
+            <posX>720</posX>
+            <posY>698</posY>
         </control>
     </controls>
 </window>

@@ -21,24 +21,24 @@
 			<description>Visible when in the main view mode.</description>
 			<type>label</type>
 			<id>101</id>
-			<posX>-50</posX>
-			<posY>-50</posY>
+			<posX>-75</posX>
+			<posY>-75</posY>
 			<width>0</width>
 		</control>
 		<control>
 			<description>Visible when in the file view mode.</description>
 			<type>label</type>
 			<id>102</id>
-			<posX>-50</posX>
-			<posY>-50</posY>
+			<posX>-75</posX>
+			<posY>-75</posY>
 			<width>0</width>
 		</control>
 		<control>
 			<description>Visible when in the manual search mode.</description>
 			<type>label</type>
 			<id>103</id>
-			<posX>-50</posX>
-			<posY>-50</posY>
+			<posX>-75</posX>
+			<posY>-75</posY>
 			<width>0</width>
 		</control>
 		
@@ -46,8 +46,8 @@
 			<description>BG</description>
 			<type>image</type>
 			<id>0</id>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>#header.background.custom</texture>
 		</control>
 		
@@ -57,8 +57,8 @@
 			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>#dlCentral.Search.Media.FanArt</texture>
 		</control>
 
@@ -68,9 +68,18 @@
 			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>dlCentral_MainOverlay.png</texture>
+		</control>
+<control>
+			<description>Readability scrim</description>
+			<type>image</type>
+			<id>0</id>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>black.png</texture>
+			<colordiffuse>c8000000</colordiffuse>
 		</control>
 
 		<!-- Controls common to all views of the GUI -->
@@ -82,9 +91,9 @@
             <type>label</type>
             <label>#header.label</label>
             <id>0</id>
-            <posX>60</posX>
-            <posY>10</posY>
-            <width>900</width>
+            <posX>90</posX>
+            <posY>15</posY>
+            <width>1350</width>
             <align>left</align>
             <font>font13</font>
 			<textcolor>ffFFFFFF</textcolor>
@@ -96,8 +105,8 @@
 			<description>Date Time</description>
 			<type>label</type>
 			<id>0</id>
-			<posX>1260</posX>
-			<posY>1</posY>
+			<posX>1890</posX>
+			<posY>2</posY>
 			<label>#date / #time</label>
 			<align>right</align>
 			<font>font12</font>

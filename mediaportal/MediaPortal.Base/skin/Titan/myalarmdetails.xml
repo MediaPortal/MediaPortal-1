@@ -10,8 +10,8 @@
       <description>BG</description>
       <type>image</type>
       <id>0</id>
-      <width>720</width>
-      <height>576</height>
+      <width>1686</width>
+      <height>1080</height>
       <texture>background.png</texture>
       <colorkey>0</colorkey>
       <colordiffuse>ffffffff</colordiffuse>
@@ -20,8 +20,8 @@
       <description>logo</description>
       <type>image</type>
       <id>0</id>
-      <posX>250</posX>
-      <posY>20</posY>
+      <posX>585</posX>
+      <posY>38</posY>
       <texture>#header.image</texture>
       <colorkey>0</colorkey>
       <colordiffuse>ffffffff</colordiffuse>
@@ -30,8 +30,8 @@
       <description>Title of window</description>
       <type>label</type>
       <id>0</id>
-      <posX>20</posX>
-      <posY>20</posY>
+      <posX>47</posX>
+      <posY>38</posY>
       <label>#header.label</label>
       <font>font12</font>
       <textcolor>77ffffff</textcolor>
@@ -75,8 +75,8 @@
       <type>button</type>
       <id>3</id>
       <label>#MyAlarm.SelectedAlarm.Name</label>
-      <posX>40</posX>
-      <posY>97</posY>
+      <posX>94</posX>
+      <posY>182</posY>
       <onleft>3</onleft>
       <onright>31</onright>
       <onup>3</onup>
@@ -91,8 +91,8 @@
       <!--
       <label>#MyAlarm.Translation.Enabled.Label</label>
       -->
-      <posX>60</posX>
-      <posY>137</posY>
+      <posX>140</posX>
+      <posY>257</posY>
       <onleft>21</onleft>
       <!--<onright>21</onright>-->
       <onup>3</onup>
@@ -107,8 +107,8 @@
       <!--
       <label>#MyAlarm.Translation.Recurring.Label</label>
       -->
-      <posX>60</posX>
-      <posY>177</posY>
+      <posX>140</posX>
+      <posY>332</posY>
       <onleft>22</onleft>
       <!--<onright>21</onright>-->
       <onup>21</onup>
@@ -122,8 +122,8 @@
       <!--
       <label>#MyAlarm.Translation.FadeInVolume.Label</label>
       -->
-      <posX>60</posX>
-      <posY>217</posY>
+      <posX>140</posX>
+      <posY>407</posY>
       <onleft>24</onleft>
       <!--<onright>21</onright>-->
       <onup>22</onup>
@@ -137,8 +137,8 @@
       <!--
       <label>#MyAlarm.Translation.FadeInVolume.Label</label>
       -->
-      <posX>60</posX>
-      <posY>257</posY>
+      <posX>140</posX>
+      <posY>482</posY>
       <onleft>23</onleft>
       <!--<onright>21</onright>-->
       <onup>24</onup>
@@ -150,8 +150,8 @@
       <type>button</type>
       <id>25</id>
       <label>#MyAlarm.SelectedAlarm.MediaType.localized</label>
-      <posX>40</posX>
-      <posY>297</posY>
+      <posX>94</posX>
+      <posY>557</posY>
       <onleft>25</onleft>
       <!--<onright>21</onright>-->
       <onup>23</onup>
@@ -162,8 +162,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Sound</label>
-      <posX>270</posX>
-      <posY>297</posY>
+      <posX>632</posX>
+      <posY>557</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,File)</visible>
     </control>
     <control>
@@ -171,8 +171,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Playlist</label>
-      <posX>270</posX>
-      <posY>297</posY>
+      <posX>632</posX>
+      <posY>557</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Playlist)</visible>
     </control>
     <control>
@@ -180,8 +180,8 @@
       <type>label</type>
       <id>0</id>
       <label>#MyAlarm.SelectedAlarm.Message</label>
-      <posX>270</posX>
-      <posY>297</posY>
+      <posX>632</posX>
+      <posY>557</posY>
       <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Message)</visible>
     </control>
 
@@ -190,8 +190,8 @@
     <control>
       <description>Time</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>137</posY>
+      <posX>632</posX>
+      <posY>257</posY>
       <label>#MyAlarm.Translation.AlarmTime.Label</label>
     </control>
     <control>
@@ -201,8 +201,8 @@
       <orientation>vertical</orientation>
       <digits>2</digits>
       <id>31</id>
-      <posX>400</posX>
-      <posY>140</posY>
+      <posX>937</posX>
+      <posY>262</posY>
       <onleft>3</onleft>
       <onright>32</onright>
       <onup>31</onup>
@@ -220,8 +220,8 @@
       <orientation>vertical</orientation>
       <digits>2</digits>
       <id>32</id>
-      <posX>450</posX>
-      <posY>140</posY>
+      <posX>1054</posX>
+      <posY>262</posY>
       <onleft>31</onleft>
       <onright>32</onright>
       <onup>32</onup>
@@ -238,8 +238,8 @@
     <control>
       <description>Date</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>177</posY>
+      <posX>632</posX>
+      <posY>332</posY>
       <label>#MyAlarm.Translation.AlarmDate.Label</label>
       <visible>!Control.IsVisible(62)</visible>
     </control>
@@ -250,8 +250,8 @@
       <orientation>vertical</orientation>
       <digits>2</digits>
       <id>33</id>
-      <posX>400</posX>
-      <posY>180</posY>
+      <posX>937</posX>
+      <posY>338</posY>
       <onleft>3</onleft>
       <onright>34</onright>
       <onup>31</onup>
@@ -270,8 +270,8 @@
       <orientation>vertical</orientation>
       <digits>2</digits>
       <id>34</id>
-      <posX>450</posX>
-      <posY>180</posY>
+      <posX>1054</posX>
+      <posY>338</posY>
       <onleft>33</onleft>
       <onright>35</onright>
       <onup>31</onup>
@@ -290,8 +290,8 @@
       <orientation>vertical</orientation>
       <digits>4</digits>
       <id>35</id>
-      <posX>500</posX>
-      <posY>180</posY>
+      <posX>1171</posX>
+      <posY>338</posY>
       <onleft>34</onleft>
       <onright>35</onright>
       <onup>31</onup>
@@ -309,8 +309,8 @@
     <control>
       <description>Enabled Days</description>
       <type>label</type>
-      <posX>270</posX>
-      <posY>180</posY>
+      <posX>632</posX>
+      <posY>338</posY>
       <label>#MyAlarm.Translation.EnabledOnTheseDays.Label</label>
       <visible>Control.IsVisible(62)</visible>
     </control>
@@ -318,10 +318,10 @@
       <description>Monday checkbox</description>
       <type>checkmark</type>
       <id>10</id>
-      <posX>270</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>632</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>657</label>
       <onleft>3</onleft>
       <onright>11</onright>
@@ -333,10 +333,10 @@
       <description>Tuesday checkbox</description>
       <type>checkmark</type>
       <id>11</id>
-      <posX>335</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>784</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>658</label>
       <onleft>10</onleft>
       <onright>12</onright>
@@ -348,10 +348,10 @@
       <description>Wednesday checkbox</description>
       <type>checkmark</type>
       <id>12</id>
-      <posX>400</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>937</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>659</label>
       <onleft>11</onleft>
       <onright>13</onright>
@@ -363,10 +363,10 @@
       <description>Thursday checkbox</description>
       <type>checkmark</type>
       <id>13</id>
-      <posX>465</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>1089</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>660</label>
       <onleft>12</onleft>
       <onright>14</onright>
@@ -378,10 +378,10 @@
       <description>Friday checkbox</description>
       <type>checkmark</type>
       <id>14</id>
-      <posX>530</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>1241</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>661</label>
       <onleft>13</onleft>
       <onright>15</onright>
@@ -393,10 +393,10 @@
       <description>Saturday checkbox</description>
       <type>checkmark</type>
       <id>15</id>
-      <posX>585</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>1370</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>662</label>
       <onleft>14</onleft>
       <onright>16</onright>
@@ -408,10 +408,10 @@
       <description>Sunday checkbox</description>
       <type>checkmark</type>
       <id>16</id>
-      <posX>645</posX>
-      <posY>210</posY>
-      <width>50</width>
-      <height>20</height>
+      <posX>1510</posX>
+      <posY>394</posY>
+      <width>117</width>
+      <height>38</height>
       <label>663</label>
       <onleft>15</onleft>
       <onright>16</onright>
@@ -425,9 +425,9 @@
       <type>button</type>
       <id>5</id>
       <label>#MyAlarm.Translation.SaveAlarm.Label</label>
-      <posX>40</posX>
-      <posY>347</posY>
-      <width>250</width>
+      <posX>94</posX>
+      <posY>651</posY>
+      <width>585</width>
       <onleft>4</onleft>
       <onright>6</onright>
       <onup>25</onup>
@@ -438,9 +438,9 @@
       <type>button</type>
       <id>6</id>
       <label>#MyAlarm.Translation.CancelAlarm.Label</label>
-      <posX>310</posX>
-      <posY>347</posY>
-      <width>250</width>
+      <posX>726</posX>
+      <posY>651</posY>
+      <width>585</width>
       <onleft>5</onleft>
       <onright>4</onright>
       <onup>25</onup>
@@ -451,9 +451,9 @@
       <type>button</type>
       <id>4</id>
       <label>#MyAlarm.Translation.DeleteAlarm.Label</label>
-      <posX>570</posX>
-      <posY>347</posY>
-      <width>250</width>
+      <posX>1335</posX>
+      <posY>651</posY>
+      <width>585</width>
       <onleft>6</onleft>
       <onright>5</onright>
       <onup>25</onup>
