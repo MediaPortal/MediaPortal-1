@@ -868,7 +868,7 @@ namespace MediaPortal.GUI.Music
           Log.Info("Playlist: Selected Playlist contains more than {0} entries. Defer Loading the rest of the songs.", _maxNumberOfSongsToLoad);
           break;
         }
-        
+
         PlayListItem playListItem = playlist[i];
         if (m_database.GetSongByFileName(playListItem.FileName, ref song))
         {
@@ -1273,7 +1273,7 @@ namespace MediaPortal.GUI.Music
       dlg.AddLocalizedString(1208); // composer
       dlg.AddLocalizedString(1209); // times played
       dlg.AddLocalizedString(6001); // file type / codec
-      
+
       switch (CurrentSortMethod)
       {
         case MusicSort.SortMethod.Name:
@@ -1487,7 +1487,7 @@ namespace MediaPortal.GUI.Music
           dlgProgress.ShowProgressBar(true);
         }
 
-        var scraper = new AllmusicSiteScraper();
+        var scraper = new MusicBrainzScraper();
         List<AllMusicArtistMatch> artists;
         if (scraper.GetArtists(artistName, out artists))
         {
@@ -1509,12 +1509,12 @@ namespace MediaPortal.GUI.Music
               pDlg.Reset();
               pDlg.SetHeading(GUILocalizeStrings.Get(1303));
               foreach (var i in artists.Select(artistMatch => new GUIListItem
-                {
-                  Label = artistMatch.Artist + " - " + artistMatch.Genre,
-                  Label2 = artistMatch.YearsActive,
-                  Path = artistMatch.ArtistUrl,
-                  IconImage = artistMatch.ImageUrl
-                }))
+              {
+                Label = artistMatch.Artist + " - " + artistMatch.Genre,
+                Label2 = artistMatch.YearsActive,
+                Path = artistMatch.ArtistUrl,
+                IconImage = artistMatch.ImageUrl
+              }))
               {
                 pDlg.Add(i);
               }
@@ -1795,7 +1795,7 @@ namespace MediaPortal.GUI.Music
           dlgProgress.ShowProgressBar(true);
         }
 
-        var scraper = new AllmusicSiteScraper();
+        var scraper = new MusicBrainzScraper();
         List<AllMusicArtistMatch> artists;
         var selectedMatch = new AllMusicArtistMatch();
 
@@ -1823,12 +1823,12 @@ namespace MediaPortal.GUI.Music
               pDlg.SetHeading(GUILocalizeStrings.Get(1303));
 
               foreach (var i in artists.Select(artistMatch => new GUIListItem
-                                                                {
-                                                                  Label = artistMatch.Artist + " - " + artistMatch.Genre,
-                                                                  Label2 = artistMatch.YearsActive,
-                                                                  Path = artistMatch.ArtistUrl,
-                                                                  IconImage = artistMatch.ImageUrl
-                                                                }))
+              {
+                Label = artistMatch.Artist + " - " + artistMatch.Genre,
+                Label2 = artistMatch.YearsActive,
+                Path = artistMatch.ArtistUrl,
+                IconImage = artistMatch.ImageUrl
+              }))
               {
                 pDlg.Add(i);
               }

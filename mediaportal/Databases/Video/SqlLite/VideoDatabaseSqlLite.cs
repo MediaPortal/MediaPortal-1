@@ -6220,14 +6220,14 @@ namespace MediaPortal.Video.Database
 
     public bool CheckMovieImdbId(string id)
     {
-      // IMDBtt search check tt number, must be exactly 9-10 chars with leading zeros if needed
-      if (string.IsNullOrEmpty(id) || !(9 <= id.Length && id.Length <= 10))
+      // IMDBtt search check tt number, must be exactly 9-12 chars with leading zeros if needed
+      if (string.IsNullOrEmpty(id) || !(9 <= id.Length && id.Length <= 12))
       {
         return false;
       }
 
       // Final IMDBtt check
-      Match ttNo = Regex.Match(id, @"tt[\d]{7,8}?", RegexOptions.IgnoreCase);
+      Match ttNo = Regex.Match(id, @"^tt\d{7,10}$", RegexOptions.IgnoreCase);
 
       if (!ttNo.Success)
       {
@@ -6239,14 +6239,14 @@ namespace MediaPortal.Video.Database
 
     public bool CheckActorImdbId(string id)
     {
-      // IMDBnm search check nm number, must be exactly 9-10 chars with leading zeros if needed
-      if (string.IsNullOrEmpty(id) || !(9 <= id.Length && id.Length <= 10))
+      // IMDBnm search check nm number, must be exactly 9-12 chars with leading zeros if needed
+      if (string.IsNullOrEmpty(id) || !(9 <= id.Length && id.Length <= 12))
       {
         return false;
       }
 
-      // Final IMDBtt check
-      Match ttNo = Regex.Match(id, @"nm[\d]{7,8}?", RegexOptions.IgnoreCase);
+      // Final IMDBnm check
+      Match ttNo = Regex.Match(id, @"nm[\d]{7,10}(?!\d)", RegexOptions.IgnoreCase);
 
       if (!ttNo.Success)
       {
