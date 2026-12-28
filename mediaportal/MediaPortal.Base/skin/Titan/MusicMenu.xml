@@ -11,17 +11,17 @@
 		<type>image</type>
 		<id>1</id>
 		<texture>Animations\Background_stage.png</texture>
-		<width>1366</width>
-		<height>768</height>
+		<width>1920</width>
+		<height>1080</height>
 	</control>
 
 	<control>
 		<description>seperator animation</description>
 		<type>animation</type>
-		<posX>408</posX>
-		<posY>200</posY>
-		<width>444</width>
-		<height>312</height>
+		<posX>573</posX>
+		<posY>281</posY>
+		<width>624</width>
+		<height>439</height>
 		<textures>Animations\Guitar\guitar_0010000.png;Animations\Guitar\guitar_0010001.png;Animations\Guitar\guitar_0010002.png;Animations\Guitar\guitar_0010003.png;Animations\Guitar\guitar_0010004.png;Animations\Guitar\guitar_0010005.png;Animations\Guitar\guitar_0010006.png;Animations\Guitar\guitar_0010007.png;Animations\Guitar\guitar_0010008.png;Animations\Guitar\guitar_0010009.png;Animations\Guitar\guitar_0010010.png;Animations\Guitar\guitar_0010011.png;Animations\Guitar\guitar_0010012.png;Animations\Guitar\guitar_0010013.png;Animations\Guitar\guitar_0010014.png;Animations\Guitar\guitar_0010015.png;Animations\Guitar\guitar_0010016.png;Animations\Guitar\guitar_0010017.png;Animations\Guitar\guitar_0010018.png;Animations\Guitar\guitar_0010019.png;Animations\Guitar\guitar_0010020.png;Animations\Guitar\guitar_0010021.png;Animations\Guitar\guitar_0010022.png;Animations\Guitar\guitar_0010023.png;Animations\Guitar\guitar_0010024.png;Animations\Guitar\guitar_0010025.png;Animations\Guitar\guitar_0010026.png;Animations\Guitar\guitar_0010027.png;Animations\Guitar\guitar_0010028.png;Animations\Guitar\guitar_0010029.png</textures>
 		<Duration>0:0:2.0</Duration>
 		<RepeatBehavior>0</RepeatBehavior>
@@ -31,10 +31,10 @@
 	<control>
 		<description>seperator animation</description>
 		<type>animation</type>
-		<posX>32</posX>
-		<posY>131</posY>
-		<width>373</width>
-		<height>256</height>
+		<posX>45</posX>
+		<posY>184</posY>
+		<width>524</width>
+		<height>360</height>
 		<textures>Animations\musicvideo\musicvideo0001.png;Animations\musicvideo\musicvideo0002.png;Animations\musicvideo\musicvideo0003.png;Animations\musicvideo\musicvideo0004.png;Animations\musicvideo\musicvideo0005.png;Animations\musicvideo\musicvideo0006.png;Animations\musicvideo\musicvideo0007.png;Animations\musicvideo\musicvideo0008.png;Animations\musicvideo\musicvideo0009.png;Animations\musicvideo\musicvideo0010.png;Animations\musicvideo\musicvideo0011.png;Animations\musicvideo\musicvideo0012.png;Animations\musicvideo\musicvideo0013.png;Animations\musicvideo\musicvideo0014.png;Animations\musicvideo\musicvideo0015.png;Animations\musicvideo\musicvideo0016.png;Animations\musicvideo\musicvideo0017.png;Animations\musicvideo\musicvideo0018.png;Animations\musicvideo\musicvideo0019.png;Animations\musicvideo\musicvideo0020.png;Animations\musicvideo\musicvideo0021.png;Animations\musicvideo\musicvideo0022.png;Animations\musicvideo\musicvideo0023.png;Animations\musicvideo\musicvideo0024.png;Animations\musicvideo\musicvideo0025.png;Animations\musicvideo\musicvideo0026.png;Animations\musicvideo\musicvideo0027.png</textures>
 		<Duration>0:0:2.0</Duration>
 		<RepeatBehavior>0</RepeatBehavior>
@@ -44,10 +44,10 @@
 	<control>
 		<description>seperator animation</description>
 		<type>animation</type>
-		<posX>277</posX>
-		<posY>106</posY>
-		<width>320</width>
-		<height>218</height>
+		<posX>389</posX>
+		<posY>149</posY>
+		<width>450</width>
+		<height>307</height>
 		<textures>Animations\musicvideo\musicvideo0001.png;Animations\musicvideo\musicvideo0002.png;Animations\musicvideo\musicvideo0003.png;Animations\musicvideo\musicvideo0004.png;Animations\musicvideo\musicvideo0005.png;Animations\musicvideo\musicvideo0006.png;Animations\musicvideo\musicvideo0007.png;Animations\musicvideo\musicvideo0008.png;Animations\musicvideo\musicvideo0009.png;Animations\musicvideo\musicvideo0010.png;Animations\musicvideo\musicvideo0011.png;Animations\musicvideo\musicvideo0012.png;Animations\musicvideo\musicvideo0013.png;Animations\musicvideo\musicvideo0014.png;Animations\musicvideo\musicvideo0015.png;Animations\musicvideo\musicvideo0016.png;Animations\musicvideo\musicvideo0017.png;Animations\musicvideo\musicvideo0018.png;Animations\musicvideo\musicvideo0019.png;Animations\musicvideo\musicvideo0020.png;Animations\musicvideo\musicvideo0021.png;Animations\musicvideo\musicvideo0022.png;Animations\musicvideo\musicvideo0023.png;Animations\musicvideo\musicvideo0024.png;Animations\musicvideo\musicvideo0025.png;Animations\musicvideo\musicvideo0026.png;Animations\musicvideo\musicvideo0027.png</textures>
 		<Duration>0:0:2.0</Duration>
 		<RepeatBehavior>0</RepeatBehavior>
@@ -57,10 +57,10 @@
 	<control>
 		<description>seperator animation</description>
 		<type>animation</type>
-		<posX>903</posX>
-		<posY>143</posY>
-		<width>355</width>
-		<height>243</height>
+		<posX>1269</posX>
+		<posY>201</posY>
+		<width>499</width>
+		<height>342</height>
 		<textures>Animations\musicvideo2\musicvideo0001.png;Animations\musicvideo2\musicvideo0002.png;Animations\musicvideo2\musicvideo0003.png;Animations\musicvideo2\musicvideo0004.png;Animations\musicvideo2\musicvideo0005.png;Animations\musicvideo2\musicvideo0006.png;Animations\musicvideo2\musicvideo0007.png;Animations\musicvideo2\musicvideo0008.png;Animations\musicvideo2\musicvideo0009.png;Animations\musicvideo2\musicvideo0010.png;Animations\musicvideo2\musicvideo0011.png;Animations\musicvideo2\musicvideo0012.png;Animations\musicvideo2\musicvideo0013.png;Animations\musicvideo2\musicvideo0014.png;Animations\musicvideo2\musicvideo0015.png;Animations\musicvideo2\musicvideo0016.png;Animations\musicvideo2\musicvideo0017.png;Animations\musicvideo2\musicvideo0018.png;Animations\musicvideo2\musicvideo0019.png;Animations\musicvideo2\musicvideo0020.png;Animations\musicvideo2\musicvideo0021.png;Animations\musicvideo2\musicvideo0022.png;Animations\musicvideo2\musicvideo0023.png;Animations\musicvideo2\musicvideo0024.png;Animations\musicvideo2\musicvideo0025.png;Animations\musicvideo2\musicvideo0026.png;Animations\musicvideo2\musicvideo0027.png</textures>
 		<Duration>0:0:2.0</Duration>
 		<RepeatBehavior>0</RepeatBehavior>
@@ -70,10 +70,10 @@
 	<control>
 		<description>seperator animation</description>
 		<type>animation</type>
-		<posX>746</posX>
-		<posY>118</posY>
-		<width>320</width>
-		<height>218</height>
+		<posX>1049</posX>
+		<posY>166</posY>
+		<width>450</width>
+		<height>307</height>
 		<textures>Animations\musicvideo2\musicvideo0001.png;Animations\musicvideo2\musicvideo0002.png;Animations\musicvideo2\musicvideo0003.png;Animations\musicvideo2\musicvideo0004.png;Animations\musicvideo2\musicvideo0005.png;Animations\musicvideo2\musicvideo0006.png;Animations\musicvideo2\musicvideo0007.png;Animations\musicvideo2\musicvideo0008.png;Animations\musicvideo2\musicvideo0009.png;Animations\musicvideo2\musicvideo0010.png;Animations\musicvideo2\musicvideo0011.png;Animations\musicvideo2\musicvideo0012.png;Animations\musicvideo2\musicvideo0013.png;Animations\musicvideo2\musicvideo0014.png;Animations\musicvideo2\musicvideo0015.png;Animations\musicvideo2\musicvideo0016.png;Animations\musicvideo2\musicvideo0017.png;Animations\musicvideo2\musicvideo0018.png;Animations\musicvideo2\musicvideo0019.png;Animations\musicvideo2\musicvideo0020.png;Animations\musicvideo2\musicvideo0021.png;Animations\musicvideo2\musicvideo0022.png;Animations\musicvideo2\musicvideo0023.png;Animations\musicvideo2\musicvideo0024.png;Animations\musicvideo2\musicvideo0025.png;Animations\musicvideo2\musicvideo0026.png;Animations\musicvideo2\musicvideo0027.png</textures>
 		<Duration>0:0:2.0</Duration>
 		<RepeatBehavior>0</RepeatBehavior>

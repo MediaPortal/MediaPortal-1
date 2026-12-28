@@ -5,7 +5,7 @@
 	<allowoverlay>player.hasmedia+!facadeview.filmstrip</allowoverlay>
 	<define>#header.background:hover_Films.png</define>
 	<define>#header.label:Filme</define>
-	<animation effect="fade" time="250" start="100" end="100">WindowClose</animation>
+	<animation effect="fade" time="250" start="150" end="150">WindowClose</animation>
 	<controls>
 		<import>common.window.background.xml</import>
 <!--
@@ -15,8 +15,8 @@
 			<id>1</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>bg.jpg</texture>    
 		</control>
 -->
@@ -26,14 +26,14 @@
 			<id>1000</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
    		<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture>#myfilms.fanart</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="1">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -43,8 +43,8 @@
 			<id>1001</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
       <imagepath></imagepath>
       <timeperimage>3000</timeperimage>
       <fadetime>1000</fadetime>
@@ -57,26 +57,26 @@
 			<description>BG Overlay</description>
 			<type>image</type>
 			<id>0</id>
-			<width>1280</width>
-			<height>720</height>
+			<width>1920</width>
+			<height>1080</height>
 			<texture>bg.jpg</texture>
 			<colordiffuse>c0ffffff</colordiffuse>
       <visible>!Control.HasFocus(10099)</visible>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 		</control>
 <!--		<import>common.time.xml</import>			-->
 		<control>
 			<type>label</type>
 			<id>1</id>
-			<posX>30</posX>
-			<posY>10</posY>
+			<posX>45</posX>
+			<posY>15</posY>
 			<label>#header.label</label>
 			<font>font28</font>
 			<align>left</align>
 			<textcolor>60ffffff</textcolor>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -88,25 +88,25 @@
 			<id>0</id>
 			<posX>0</posX>
 			<posY>0</posY>
-			<width>1280</width>
-			<height>120</height>
+			<width>1920</width>
+			<height>180</height>
 			<texture>fanart_overlay_top.png</texture>
 			<colordiffuse>ffffffff</colordiffuse>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
  		<control>
 			<id>0</id>
 			<type>image</type>
-			<posX>-200</posX>
-			<posY>630</posY>
-			<width>1680</width>
-			<height>100</height>
+			<posX>-300</posX>
+			<posY>945</posY>
+			<width>2520</width>
+			<height>150</height>
 			<texture>gradient.png</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -118,16 +118,16 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10301</id>
-			<posX>15</posX>
-			<posY>15</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>22</posX>
+			<posY>22</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture>#myfilms.moviethumb1</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -135,16 +135,16 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10302</id>
-			<posX>332</posX>
-			<posY>15</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>498</posX>
+			<posY>22</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture>#myfilms.moviethumb2</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -152,16 +152,16 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10303</id>
-			<posX>649</posX>
-			<posY>15</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>974</posX>
+			<posY>22</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture>#myfilms.moviethumb3</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -169,16 +169,16 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10304</id>
-			<posX>966</posX>
-			<posY>15</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>1449</posX>
+			<posY>22</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
 			<texture>#myfilms.moviethumb4</texture>
-      <animation effect="fade" start="100" end="0" time="500">Hidden</animation>
-      <animation effect="fade" start="0" end="100" time="500">Visible</animation>
+      <animation effect="fade" start="150" end="0" time="500">Hidden</animation>
+      <animation effect="fade" start="0" end="150" time="500">Visible</animation>
 			<animation effect="fade" time="250">WindowClose</animation>	
 			<animation effect="fade" time="250">WindowOpen</animation>
 		</control>
@@ -187,10 +187,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10305</id>
-			<posX>15</posX>
-			<posY>190</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>22</posX>
+			<posY>285</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -200,10 +200,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10306</id>
-			<posX>332</posX>
-			<posY>190</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>498</posX>
+			<posY>285</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -213,10 +213,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10307</id>
-			<posX>649</posX>
-			<posY>190</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>974</posX>
+			<posY>285</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -226,10 +226,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10308</id>
-			<posX>966</posX>
-			<posY>190</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>1449</posX>
+			<posY>285</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -240,10 +240,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10309</id>
-			<posX>15</posX>
-			<posY>365</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>22</posX>
+			<posY>548</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -253,10 +253,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10310</id>
-			<posX>332</posX>
-			<posY>365</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>498</posX>
+			<posY>548</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -266,10 +266,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10311</id>
-			<posX>649</posX>
-			<posY>365</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>974</posX>
+			<posY>548</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -279,10 +279,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10312</id>
-			<posX>966</posX>
-			<posY>365</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>1449</posX>
+			<posY>548</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -293,10 +293,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10313</id>
-			<posX>15</posX>
-			<posY>540</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>22</posX>
+			<posY>810</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -306,10 +306,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10314</id>
-			<posX>332</posX>
-			<posY>540</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>498</posX>
+			<posY>810</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -319,10 +319,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10315</id>
-			<posX>649</posX>
-			<posY>540</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>974</posX>
+			<posY>810</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>
@@ -332,10 +332,10 @@
 			<description>MovieThumb</description>
 			<type>image</type>
 			<id>10316</id>
-			<posX>966</posX>
-			<posY>540</posY>
-			<width>305</width>
-			<height>165</height>
+			<posX>1449</posX>
+			<posY>810</posY>
+			<width>458</width>
+			<height>248</height>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>
 			<zoom>yes</zoom>

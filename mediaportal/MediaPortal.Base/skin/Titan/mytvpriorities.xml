@@ -12,15 +12,15 @@
 		<description>BG</description>
 		<type>image</type>
 		<id>1</id>
-		<width>1366</width>
-		<height>768</height>
+		<width>1920</width>
+		<height>1080</height>
 	</control>
 
 	<control>
 		<type>image</type>
 		<id>1</id>
-		<posX>106</posX>
-		<posY>12</posY>
+		<posX>149</posX>
+		<posY>17</posY>
 		<texture>defaultTVlogo.png</texture>
 		<animation effect="fade" time="250">WindowOpen</animation>
 		<animation effect="fade" time="250">WindowClose</animation>
@@ -31,8 +31,8 @@
 <control>
 		<type>image</type>
 		<id>1</id>
-		<posX>60</posX>
-		<posY>20</posY>
+		<posX>84</posX>
+		<posY>28</posY>
 		<texture>defaultTVlogo.png</texture>
 		<animation effect="fade" time="250">WindowOpen</animation>
 		<animation effect="fade" time="250">WindowClose</animation>
@@ -41,8 +41,8 @@
 	<control>
 		<type>image</type>
 		<id>1</id>
-		<posX>75</posX>
-		<posY>370</posY>
+		<posX>105</posX>
+		<posY>520</posY>
 		<texture>hover_my tv.png</texture>
 		<animation effect="fade" time="250">WindowOpen</animation>
 		<animation effect="fade" time="250">WindowClose</animation>
@@ -52,8 +52,8 @@
 		<description>Priorities Text Label</description>
 		<type>label</type>
 		<id>1</id>
-		<posX>250</posX>
-		<posY>70</posY>
+		<posX>351</posX>
+		<posY>98</posY>
 		<label>877</label>
 		<align>right</align>
 		<textcolor>FFFFFFFF</textcolor>
@@ -65,8 +65,8 @@
 		<description>Date</description>
 		<type>label</type>
 		<id>200</id>
-		<posX>690</posX>
-		<posY>30</posY>
+		<posX>970</posX>
+		<posY>42</posY>
 		<label>#date</label>
 		<align>right</align>
 		<font>font12</font>
@@ -79,8 +79,8 @@
 		<description>Time</description>
 		<type>label</type>
 		<id>201</id>
-		<posX>690</posX>
-		<posY>50</posY>
+		<posX>970</posX>
+		<posY>70</posY>
 		<label>#time</label>
 		<align>right</align>
 		<font>font12</font>
@@ -93,8 +93,8 @@
 		<description>Number of Files Label</description>
 		<type>label</type>
 		<id>12</id>
-		<posX>260</posX>
-		<posY>530</posY>
+		<posX>365</posX>
+		<posY>745</posY>
 		<label>#itemcount</label>
 		<font>font12</font>
 		<align>left</align>
@@ -107,9 +107,9 @@
 		<description>Selected item Label</description>
 		<type>fadelabel</type>
 		<id>1</id>
-		<posX>660</posX>
-		<posY>70</posY>
-		<width>400</width>
+		<posX>928</posX>
+		<posY>98</posY>
+		<width>562</width>
 		<label>#selecteditem</label>
 		<font>font12</font>
 		<align>right</align>
@@ -128,20 +128,20 @@
 			<description>scheduler recordings listcontrol</description>
 			<type>updownlistcontrol</type>
 			<id>10</id>
-			<height>462</height>
-			<textXOff>106</textXOff>
-			<textYOff>2</textYOff>
-			<textXOff2>746</textXOff2>
-			<textYOff2>36</textYOff2>
-			<textXOff3>177</textXOff3>
-			<textYOff3>36</textYOff3>
+			<height>650</height>
+			<textXOff>149</textXOff>
+			<textYOff>3</textYOff>
+			<textXOff2>1049</textXOff2>
+			<textYOff2>51</textYOff2>
+			<textXOff3>249</textXOff3>
+			<textYOff3>51</textYOff3>
 			<IconXOff>21</IconXOff>
 			<PinIconXOff>50</PinIconXOff>
 			<PinIconYOff>15</PinIconYOff>
 			<spinPosX>1077</spinPosX>
 			<spinPosY>522</spinPosY>
-			<itemWidth>62</itemWidth>
-			<itemHeight>43</itemHeight>
+			<itemWidth>87</itemWidth>
+			<itemHeight>60</itemHeight>
 			<textureFocus>album_background_focus.png</textureFocus>
 			<textureNoFocus>album_background_nofocus.png</textureNoFocus>
 			<spaceBetweenItems>8</spaceBetweenItems>
@@ -161,9 +161,9 @@
 		<description>Current program title</description>
 		<type>fadelabel</type>
 		<id>13</id>
-		<posX>462</posX>
-		<posY>550</posY>
-		<width>444</width>
+		<posX>649</posX>
+		<posY>773</posY>
+		<width>624</width>
 		<label>#TV.Scheduled.Title</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -175,8 +175,8 @@
 		<description>Current program time</description>
 		<type>label</type>
 		<id>14</id>
-		<posX>462</posX>
-		<posY>575</posY>
+		<posX>649</posX>
+		<posY>809</posY>
 		<label>#TV.Scheduled.Time</label>
 		<align>left</align>
 		<font>font12</font>
@@ -189,10 +189,10 @@
 		<description>Description1</description>
 		<type>textboxscrollup</type>
 		<id>15</id>
-		<posX>462</posX>
-		<posY>606</posY>
-		<width>764</width>
-		<height>81</height>
+		<posX>649</posX>
+		<posY>852</posY>
+		<width>1074</width>
+		<height>114</height>
 		<label>#TV.Scheduled.Description</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -204,8 +204,8 @@
 		<description>genre</description>
 		<type>label</type>
 		<id>17</id>
-		<posX>1173</posX>
-		<posY>575</posY>
+		<posX>1649</posX>
+		<posY>809</posY>
 		<label>#TV.Scheduled.Genre</label>
 		<align>right</align>
 		<font>font12</font>
