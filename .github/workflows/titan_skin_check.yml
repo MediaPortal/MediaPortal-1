@@ -1,4 +1,4 @@
-name: Titan skin check
+name: Skin / Titan | Check
 
 on:
   pull_request:

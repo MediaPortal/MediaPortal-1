@@ -1,4 +1,4 @@
-name: Titan interaction test
+name: Skin / Titan | Interaction Test
 
 on:
   workflow_dispatch:

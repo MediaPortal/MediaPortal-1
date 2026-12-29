@@ -1,4 +1,4 @@
-name: Titan visual regression
+name: Skin / Titan | Visual Regression
 
 on:
   workflow_dispatch:
