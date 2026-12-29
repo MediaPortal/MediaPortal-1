@@ -1,63 +1,63 @@
-<?xml version="1.0" encoding="utf-8"?>
-<window>
-  <controls>
-
-    <control>
-      <description>BG</description>
-      <type>image</type>
-      <id>1</id>
-      <width>2880</width>
-      <height>1620</height>
-      <texture>hover_ClickfinderProgramGuide.png</texture>
-    </control>
-    <control>
-      <description>BG</description>
-      <type>image</type>
-      <id>1</id>
-      <width>2880</width>
-      <height>1620</height>
-      <texture>fanart_overlay.png</texture>
-    </control>
-
-    <control>
-      <description>background listview</description>
-      <type>image</type>
-      <id>0</id>
-      <posX>0</posX>
-      <posY>0</posY>
-      <width>2880</width>
-      <height>1620</height>
-      <texture>fanart_overlay.png</texture>
-      <animation effect="fade" time="250">WindowOpen</animation>
-      <animation effect="fade" time="250">WindowClose</animation>
-    </control>
-
-    <control>
-      <description>VIEWPORT</description>
-      <type>image</type>
-      <id>0</id>
-      <posX>15</posX>
-      <posY>218</posY>
-      <width>2854</width>
-      <height>1346</height>
-      <texture>panel_Clickfinder ProgramGuide.png</texture>
-      <animation effect="fade" time="250">WindowOpen</animation>
-      <animation effect="fade" time="250">WindowClose</animation>
-    </control>
-
-    <control>
-      <id>0</id>
-      <type>image</type>
-      <posX>90</posX>
-      <posY>51</posY>
-      <width>102</width>
-      <height>90</height>
-      <texture>icon_ClickfinderProgramGuide.png</texture>
-      <animation effect="fade" time="250">WindowOpen</animation>
-      <animation effect="fade" time="250">WindowClose</animation>
-    </control>
-
-    
-  
-  </controls>
-</window>
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+  <controls>
+
+    <control>
+      <description>BG</description>
+      <type>image</type>
+      <id>1</id>
+      <width>2880</width>
+      <height>1620</height>
+      <texture>hover_ClickfinderProgramGuide.png</texture>
+    </control>
+    <control>
+      <description>BG</description>
+      <type>image</type>
+      <id>1</id>
+      <width>2880</width>
+      <height>1620</height>
+      <texture>fanart_overlay.png</texture>
+    </control>
+
+    <control>
+      <description>background listview</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>2880</width>
+      <height>1620</height>
+      <texture>fanart_overlay.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+
+    <control>
+      <description>VIEWPORT</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>15</posX>
+      <posY>218</posY>
+      <width>2854</width>
+      <height>1346</height>
+      <texture>panel_Clickfinder ProgramGuide.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+
+    <control>
+      <id>0</id>
+      <type>image</type>
+      <posX>90</posX>
+      <posY>51</posY>
+      <width>102</width>
+      <height>90</height>
+      <texture>icon_ClickfinderProgramGuide.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+
+    
+  
+  </controls>
+</window>

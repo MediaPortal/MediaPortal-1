@@ -1,908 +1,908 @@
-<?xml version="1.0" encoding="utf-8"?>
-<window>
-  <controls>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Movie 1</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie1.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Movie 1 BG</description>
-        <posX>1290</posX>
-        <posY>105</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>MovieImage 1</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1308</posX>
-        <posY>111</posY>
-        <width>150</width>
-        <height>129</height>
-        <texture>#ClickfinderPG.Movie1.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieRatingStar Image 1</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>1470</posX>
-        <posY>150</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Movie1.RatingStar</percentage>
-      </control>
-      <control>
-        <description>MovieTvMovieStar1</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1290</posX>
-        <posY>204</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture>#ClickfinderPG.Movie1.TvMovieStar</texture>
-        <centered>no</centered>
-        <keepaspectratio>no</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieTitle 1</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>117</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie1.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>MovieGenre 1</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>171</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie1.Genre</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>MovieTime 1</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>1890</posX>
-        <posY>210</posY>
-        <align>right</align>
-        <width>382</width>
-        <scrollStartDelaySec>30</scrollStartDelaySec>
-        <label>#ClickfinderPG.Movie1.Channel - #ClickfinderPG.Movie1.Time</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Movie 2</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie2.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Movie 2 BG</description>
-        <posX>1290</posX>
-        <posY>248</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>MovieImage 2</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1308</posX>
-        <posY>254</posY>
-        <width>150</width>
-        <height>129</height>
-        <texture>#ClickfinderPG.Movie2.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieRatingStar Image 2</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>1470</posX>
-        <posY>292</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Movie2.RatingStar</percentage>
-      </control>
-      <control>
-        <description>MovieTvMovieStar2</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1290</posX>
-        <posY>346</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture>#ClickfinderPG.Movie2.TvMovieStar</texture>
-        <centered>no</centered>
-        <keepaspectratio>no</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieTitle 2</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>260</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie2.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>MovieGenre 2</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>314</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie2.Genre</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>MovieTime 2</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>1890</posX>
-        <posY>352</posY>
-        <align>right</align>
-        <width>382</width>
-        <scrollStartDelaySec>30</scrollStartDelaySec>
-        <label>#ClickfinderPG.Movie2.Channel - #ClickfinderPG.Movie2.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Movie 3</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie3.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Movie 3 BG</description>
-        <posX>1290</posX>
-        <posY>390</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>MovieImage 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1308</posX>
-        <posY>396</posY>
-        <width>150</width>
-        <height>129</height>
-        <texture>#ClickfinderPG.Movie3.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieRatingStar Image 3</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>1470</posX>
-        <posY>435</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Movie3.RatingStar</percentage>
-      </control>
-      <control>
-        <description>MovieTvMovieStar3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1290</posX>
-        <posY>489</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture>#ClickfinderPG.Movie3.TvMovieStar</texture>
-        <centered>no</centered>
-        <keepaspectratio>no</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieTitle 3</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>402</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie3.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>MovieGenre 3</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>456</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie3.Genre</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>MovieTime 3</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>1890</posX>
-        <posY>495</posY>
-        <align>right</align>
-        <width>382</width>
-        <scrollStartDelaySec>30</scrollStartDelaySec>
-        <label>#ClickfinderPG.Movie3.Channel - #ClickfinderPG.Movie3.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Movie 4</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie4.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Movie 4 BG</description>
-        <posX>1290</posX>
-        <posY>532</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>MovieImage 4</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1308</posX>
-        <posY>538</posY>
-        <width>150</width>
-        <height>129</height>
-        <texture>#ClickfinderPG.Movie4.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieRatingStar Image 4</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>1470</posX>
-        <posY>578</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Movie4.RatingStar</percentage>
-      </control>
-      <control>
-        <description>MovieTvMovieStar4</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>1290</posX>
-        <posY>632</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture>#ClickfinderPG.Movie4.TvMovieStar</texture>
-        <centered>no</centered>
-        <keepaspectratio>no</keepaspectratio>
-      </control>
-      <control>
-        <description>MovieTitle 4</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>544</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie4.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>MovieGenre 4</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>1470</posX>
-        <posY>602</posY>
-        <width>420</width>
-        <label>#ClickfinderPG.Movie4.Genre</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>MovieTime 4</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>1890</posX>
-        <posY>638</posY>
-        <align>right</align>
-        <width>382</width>
-        <scrollStartDelaySec>30</scrollStartDelaySec>
-        <label>#ClickfinderPG.Movie4.Channel - #ClickfinderPG.Movie4.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-    </control>
-
-    <!-- Series Overlay-->
-
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Series 1</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series1.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Series 1 BG</description>
-        <posX>0</posX>
-        <posY>105</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>SeriesImage 1</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>15</posX>
-        <posY>117</posY>
-        <width>90</width>
-        <height>117</height>
-        <texture>#ClickfinderPG.Series1.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>SeriesTitle 1</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>117</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series1.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>SeriesRatingStar Image 1</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>150</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Series1.RatingStar</percentage>
-      </control>
-      <control>
-        <description>CountNewEpisodes 1</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>174</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series1.CountNewEpisodes</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>NewEpisodesNumbers 1</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>600</posX>
-        <posY>213</posY>
-        <width>480</width>
-        <align>right</align>
-        <label>#ClickfinderPG.Series1.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>RecordingState 1</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>207</posY>
-        <width>30</width>
-        <height>30</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series1.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series1.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series1.RecordingState,ClickfinderPG_recOnce.png)</visible>
-      </control>
-      <control>
-        <description>RecordingState 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>210</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series3.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series1.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series1.RecordingState,ClickfinderPG_recSeries.png)</visible>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Series 2</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series2.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Series 2 BG</description>
-        <posX>0</posX>
-        <posY>248</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>SeriesImage 2</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>15</posX>
-        <posY>260</posY>
-        <width>90</width>
-        <height>117</height>
-        <texture>#ClickfinderPG.Series2.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>SeriesTitle 2</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>260</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series2.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>SeriesRatingStar Image 2</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>292</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Series2.RatingStar</percentage>
-      </control>
-      <control>
-        <description>CountNewEpisodes 2</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>316</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series2.CountNewEpisodes</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>NewEpisodesNumbers 2</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>600</posX>
-        <posY>352</posY>
-        <width>480</width>
-        <align>right</align>
-        <label>#ClickfinderPG.Series2.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>RecordingState 2</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>350</posY>
-        <width>30</width>
-        <height>30</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series2.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series2.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series2.RecordingState,ClickfinderPG_recOnce.png)</visible>
-      </control>
-      <control>
-        <description>RecordingState 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>352</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series3.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series2.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series2.RecordingState,ClickfinderPG_recSeries.png)</visible>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Series 3</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series3.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Series 3 BG</description>
-        <posX>0</posX>
-        <posY>390</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>SeriesImage 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>15</posX>
-        <posY>402</posY>
-        <width>90</width>
-        <height>117</height>
-        <texture>#ClickfinderPG.Series3.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>SeriesTitle 3</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>402</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series3.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>SeriesRatingStar Image 3</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>435</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Series3.RatingStar</percentage>
-      </control>
-      <control>
-        <description>CountNewEpisodes 3</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>459</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series3.CountNewEpisodes</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>NewEpisodesNumbers 3</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>600</posX>
-        <posY>495</posY>
-        <width>480</width>
-        <align>right</align>
-        <label>#ClickfinderPG.Series3.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>RecordingState 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>489</posY>
-        <width>30</width>
-        <height>30</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series3.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series3.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series3.RecordingState,ClickfinderPG_recOnce.png)</visible>
-      </control>
-      <control>
-        <description>RecordingState 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>492</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series3.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series3.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series3.RecordingState,ClickfinderPG_recSeries.png)</visible>
-      </control>
-    </control>
-    <control>
-      <description>GROUP: Clickfinder ProgramGuide: Series 4</description>
-      <type>group</type>
-      <dimColor>0xffffffff</dimColor>
-      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series4.Title,)]</visible>
-      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
-      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
-      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
-      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
-      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
-      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
-      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
-      <control>
-        <description>Series 4 BG</description>
-        <posX>0</posX>
-        <posY>532</posY>
-        <type>image</type>
-        <id>0</id>
-        <width>630</width>
-        <height>144</height>
-        <texture>pic_preview_thumb_background.png</texture>
-        <colordiffuse>99FFFFFF</colordiffuse>
-      </control>
-      <control>
-        <description>SeriesImage 4</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>15</posX>
-        <posY>544</posY>
-        <width>90</width>
-        <height>117</height>
-        <texture>#ClickfinderPG.Series4.Image</texture>
-        <filtered>yes</filtered>
-        <centered>yes</centered>
-        <keepaspectratio>yes</keepaspectratio>
-      </control>
-      <control>
-        <description>SeriesTitle 4</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>544</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series4.Title</label>
-        <font>mediastream10tc</font>
-        <textcolor>White</textcolor>
-      </control>
-      <control>
-        <description>SeriesRatingStar Image 4</description>
-        <type>imagelist</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>578</posY>
-        <width>180</width>
-        <height>15</height>
-        <textureWidth>18</textureWidth>
-        <textureHeight>18</textureHeight>
-        <subitems>
-          <subitem>UserRatingStarOff.png</subitem>
-          <subitem>stargood.png</subitem>
-        </subitems>
-        <orientation>horizontal</orientation>
-        <align>left</align>
-        <imagesToDraw>10</imagesToDraw>
-        <percentage>#ClickfinderPG.Series4.RatingStar</percentage>
-      </control>
-      <control>
-        <description>CountNewEpisodes 4</description>
-        <type>fadelabel</type>
-        <id>0</id>
-        <posX>120</posX>
-        <posY>602</posY>
-        <width>480</width>
-        <label>#ClickfinderPG.Series4.CountNewEpisodes</label>
-        <font>mediastream10</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>NewEpisodesNumbers 4</description>
-        <type>label</type>
-        <id>0</id>
-        <posX>600</posX>
-        <posY>638</posY>
-        <width>480</width>
-        <align>right</align>
-        <label>#ClickfinderPG.Series4.Time</label>
-        <font>mediastream10c</font>
-        <textcolor>ff909090</textcolor>
-      </control>
-      <control>
-        <description>RecordingState 4</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>628</posY>
-        <width>30</width>
-        <height>30</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series4.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series4.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series4.RecordingState,ClickfinderPG_recOnce.png)</visible>
-      </control>
-      <control>
-        <description>RecordingState 3</description>
-        <type>image</type>
-        <id>1</id>
-        <posX>120</posX>
-        <posY>632</posY>
-        <width>48</width>
-        <height>48</height>
-        <texture></texture>
-        <colorkey>0</colorkey>
-        <filtered>yes</filtered>
-        <centered>no</centered>
-        <keepaspectratio>yes</keepaspectratio>
-        <texture>#ClickfinderPG.Series3.RecordingState</texture>
-        <visible>string.equals(#ClickfinderPG.Series4.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series4.RecordingState,ClickfinderPG_recSeries.png)</visible>
-      </control>
-    </control>
-  </controls>
-</window>
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+  <controls>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Movie 1</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie1.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Movie 1 BG</description>
+        <posX>1290</posX>
+        <posY>105</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>MovieImage 1</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1308</posX>
+        <posY>111</posY>
+        <width>150</width>
+        <height>129</height>
+        <texture>#ClickfinderPG.Movie1.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieRatingStar Image 1</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>1470</posX>
+        <posY>150</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Movie1.RatingStar</percentage>
+      </control>
+      <control>
+        <description>MovieTvMovieStar1</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1290</posX>
+        <posY>204</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture>#ClickfinderPG.Movie1.TvMovieStar</texture>
+        <centered>no</centered>
+        <keepaspectratio>no</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieTitle 1</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>117</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie1.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>MovieGenre 1</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>171</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie1.Genre</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>MovieTime 1</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>1890</posX>
+        <posY>210</posY>
+        <align>right</align>
+        <width>382</width>
+        <scrollStartDelaySec>30</scrollStartDelaySec>
+        <label>#ClickfinderPG.Movie1.Channel - #ClickfinderPG.Movie1.Time</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Movie 2</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie2.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Movie 2 BG</description>
+        <posX>1290</posX>
+        <posY>248</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>MovieImage 2</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1308</posX>
+        <posY>254</posY>
+        <width>150</width>
+        <height>129</height>
+        <texture>#ClickfinderPG.Movie2.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieRatingStar Image 2</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>1470</posX>
+        <posY>292</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Movie2.RatingStar</percentage>
+      </control>
+      <control>
+        <description>MovieTvMovieStar2</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1290</posX>
+        <posY>346</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture>#ClickfinderPG.Movie2.TvMovieStar</texture>
+        <centered>no</centered>
+        <keepaspectratio>no</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieTitle 2</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>260</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie2.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>MovieGenre 2</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>314</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie2.Genre</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>MovieTime 2</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>1890</posX>
+        <posY>352</posY>
+        <align>right</align>
+        <width>382</width>
+        <scrollStartDelaySec>30</scrollStartDelaySec>
+        <label>#ClickfinderPG.Movie2.Channel - #ClickfinderPG.Movie2.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Movie 3</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie3.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Movie 3 BG</description>
+        <posX>1290</posX>
+        <posY>390</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>MovieImage 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1308</posX>
+        <posY>396</posY>
+        <width>150</width>
+        <height>129</height>
+        <texture>#ClickfinderPG.Movie3.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieRatingStar Image 3</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>1470</posX>
+        <posY>435</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Movie3.RatingStar</percentage>
+      </control>
+      <control>
+        <description>MovieTvMovieStar3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1290</posX>
+        <posY>489</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture>#ClickfinderPG.Movie3.TvMovieStar</texture>
+        <centered>no</centered>
+        <keepaspectratio>no</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieTitle 3</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>402</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie3.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>MovieGenre 3</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>456</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie3.Genre</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>MovieTime 3</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>1890</posX>
+        <posY>495</posY>
+        <align>right</align>
+        <width>382</width>
+        <scrollStartDelaySec>30</scrollStartDelaySec>
+        <label>#ClickfinderPG.Movie3.Channel - #ClickfinderPG.Movie3.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Movie 4</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Movie4.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Movie 4 BG</description>
+        <posX>1290</posX>
+        <posY>532</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>MovieImage 4</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1308</posX>
+        <posY>538</posY>
+        <width>150</width>
+        <height>129</height>
+        <texture>#ClickfinderPG.Movie4.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieRatingStar Image 4</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>1470</posX>
+        <posY>578</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Movie4.RatingStar</percentage>
+      </control>
+      <control>
+        <description>MovieTvMovieStar4</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>1290</posX>
+        <posY>632</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture>#ClickfinderPG.Movie4.TvMovieStar</texture>
+        <centered>no</centered>
+        <keepaspectratio>no</keepaspectratio>
+      </control>
+      <control>
+        <description>MovieTitle 4</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>544</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie4.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>MovieGenre 4</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>1470</posX>
+        <posY>602</posY>
+        <width>420</width>
+        <label>#ClickfinderPG.Movie4.Genre</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>MovieTime 4</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>1890</posX>
+        <posY>638</posY>
+        <align>right</align>
+        <width>382</width>
+        <scrollStartDelaySec>30</scrollStartDelaySec>
+        <label>#ClickfinderPG.Movie4.Channel - #ClickfinderPG.Movie4.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+    </control>
+
+    <!-- Series Overlay-->
+
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Series 1</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series1.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Series 1 BG</description>
+        <posX>0</posX>
+        <posY>105</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>SeriesImage 1</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>15</posX>
+        <posY>117</posY>
+        <width>90</width>
+        <height>117</height>
+        <texture>#ClickfinderPG.Series1.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>SeriesTitle 1</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>117</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series1.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>SeriesRatingStar Image 1</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>150</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Series1.RatingStar</percentage>
+      </control>
+      <control>
+        <description>CountNewEpisodes 1</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>174</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series1.CountNewEpisodes</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>NewEpisodesNumbers 1</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>600</posX>
+        <posY>213</posY>
+        <width>480</width>
+        <align>right</align>
+        <label>#ClickfinderPG.Series1.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>RecordingState 1</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>207</posY>
+        <width>30</width>
+        <height>30</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series1.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series1.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series1.RecordingState,ClickfinderPG_recOnce.png)</visible>
+      </control>
+      <control>
+        <description>RecordingState 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>210</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series3.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series1.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series1.RecordingState,ClickfinderPG_recSeries.png)</visible>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Series 2</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series2.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Series 2 BG</description>
+        <posX>0</posX>
+        <posY>248</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>SeriesImage 2</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>15</posX>
+        <posY>260</posY>
+        <width>90</width>
+        <height>117</height>
+        <texture>#ClickfinderPG.Series2.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>SeriesTitle 2</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>260</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series2.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>SeriesRatingStar Image 2</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>292</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Series2.RatingStar</percentage>
+      </control>
+      <control>
+        <description>CountNewEpisodes 2</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>316</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series2.CountNewEpisodes</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>NewEpisodesNumbers 2</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>600</posX>
+        <posY>352</posY>
+        <width>480</width>
+        <align>right</align>
+        <label>#ClickfinderPG.Series2.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>RecordingState 2</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>350</posY>
+        <width>30</width>
+        <height>30</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series2.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series2.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series2.RecordingState,ClickfinderPG_recOnce.png)</visible>
+      </control>
+      <control>
+        <description>RecordingState 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>352</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series3.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series2.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series2.RecordingState,ClickfinderPG_recSeries.png)</visible>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Series 3</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series3.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Series 3 BG</description>
+        <posX>0</posX>
+        <posY>390</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>SeriesImage 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>15</posX>
+        <posY>402</posY>
+        <width>90</width>
+        <height>117</height>
+        <texture>#ClickfinderPG.Series3.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>SeriesTitle 3</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>402</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series3.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>SeriesRatingStar Image 3</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>435</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Series3.RatingStar</percentage>
+      </control>
+      <control>
+        <description>CountNewEpisodes 3</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>459</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series3.CountNewEpisodes</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>NewEpisodesNumbers 3</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>600</posX>
+        <posY>495</posY>
+        <width>480</width>
+        <align>right</align>
+        <label>#ClickfinderPG.Series3.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>RecordingState 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>489</posY>
+        <width>30</width>
+        <height>30</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series3.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series3.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series3.RecordingState,ClickfinderPG_recOnce.png)</visible>
+      </control>
+      <control>
+        <description>RecordingState 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>492</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series3.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series3.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series3.RecordingState,ClickfinderPG_recSeries.png)</visible>
+      </control>
+    </control>
+    <control>
+      <description>GROUP: Clickfinder ProgramGuide: Series 4</description>
+      <type>group</type>
+      <dimColor>0xffffffff</dimColor>
+      <visible>[control.isvisible(1004)]+[!string.equals(#ClickfinderPG.Series4.Title,)]</visible>
+      <animation effect="fade" start="100" end="0" time="250" reversible="false">Hidden</animation>
+      <animation effect="fade" start="0" end="100" delay="700" time="500" reversible="false">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="4000" reversible="false">WindowOpen</animation>
+      <animation effect="slide" end="-300,0" time="1500" acceleration="-0.1" reversible="false">Hidden</animation>
+      <animation effect="slide" start="-300,0" end="0,0" time="1000" acceleration="-0.1" reversible="false">Visible</animation>
+      <animation effect="slide" start="-400,0" end="0,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowOpen</animation>
+      <animation effect="slide" end="-400,0" tween="quadratic" easing="in" time=" 400" delay="200">WindowClose</animation>
+      <control>
+        <description>Series 4 BG</description>
+        <posX>0</posX>
+        <posY>532</posY>
+        <type>image</type>
+        <id>0</id>
+        <width>630</width>
+        <height>144</height>
+        <texture>pic_preview_thumb_background.png</texture>
+        <colordiffuse>99FFFFFF</colordiffuse>
+      </control>
+      <control>
+        <description>SeriesImage 4</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>15</posX>
+        <posY>544</posY>
+        <width>90</width>
+        <height>117</height>
+        <texture>#ClickfinderPG.Series4.Image</texture>
+        <filtered>yes</filtered>
+        <centered>yes</centered>
+        <keepaspectratio>yes</keepaspectratio>
+      </control>
+      <control>
+        <description>SeriesTitle 4</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>544</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series4.Title</label>
+        <font>mediastream10tc</font>
+        <textcolor>White</textcolor>
+      </control>
+      <control>
+        <description>SeriesRatingStar Image 4</description>
+        <type>imagelist</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>578</posY>
+        <width>180</width>
+        <height>15</height>
+        <textureWidth>18</textureWidth>
+        <textureHeight>18</textureHeight>
+        <subitems>
+          <subitem>UserRatingStarOff.png</subitem>
+          <subitem>stargood.png</subitem>
+        </subitems>
+        <orientation>horizontal</orientation>
+        <align>left</align>
+        <imagesToDraw>10</imagesToDraw>
+        <percentage>#ClickfinderPG.Series4.RatingStar</percentage>
+      </control>
+      <control>
+        <description>CountNewEpisodes 4</description>
+        <type>fadelabel</type>
+        <id>0</id>
+        <posX>120</posX>
+        <posY>602</posY>
+        <width>480</width>
+        <label>#ClickfinderPG.Series4.CountNewEpisodes</label>
+        <font>mediastream10</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>NewEpisodesNumbers 4</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>600</posX>
+        <posY>638</posY>
+        <width>480</width>
+        <align>right</align>
+        <label>#ClickfinderPG.Series4.Time</label>
+        <font>mediastream10c</font>
+        <textcolor>ff909090</textcolor>
+      </control>
+      <control>
+        <description>RecordingState 4</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>628</posY>
+        <width>30</width>
+        <height>30</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series4.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series4.RecordingState,tvguide_record_button.png)|string.equals(#ClickfinderPG.Series4.RecordingState,ClickfinderPG_recOnce.png)</visible>
+      </control>
+      <control>
+        <description>RecordingState 3</description>
+        <type>image</type>
+        <id>1</id>
+        <posX>120</posX>
+        <posY>632</posY>
+        <width>48</width>
+        <height>48</height>
+        <texture></texture>
+        <colorkey>0</colorkey>
+        <filtered>yes</filtered>
+        <centered>no</centered>
+        <keepaspectratio>yes</keepaspectratio>
+        <texture>#ClickfinderPG.Series3.RecordingState</texture>
+        <visible>string.equals(#ClickfinderPG.Series4.RecordingState,tvguide_recordserie_button.png)|string.equals(#ClickfinderPG.Series4.RecordingState,ClickfinderPG_recSeries.png)</visible>
+      </control>
+    </control>
+  </controls>
+</window>
