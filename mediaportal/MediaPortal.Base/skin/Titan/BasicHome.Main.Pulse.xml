@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+<controls>
+
+<!-- :::::::::: TITAN PULSE :::::::::: -->
+<!-- Context-aware status strip inside the bottom bar. One line only:
+     playing media (left title/time, right progress) or a single idle card
+     (notifications, new recording, new music, weather). Hidden if no data. -->
+
+  <!-- State detectors for idle priority: notifier > TV recording > music > weather -->
+  <control>
+    <description>Pulse dummy: notifier has unread messages</description>
+    <type>label</type>
+    <id>20931</id>
+    <posX>2000</posX>
+    <posY>0</posY>
+    <width>1</width>
+    <label>x</label>
+    <visible>!player.hasmedia+plugin.isenabled('My Notifier')+!string.equals(#myNotifier.Messages.Count.Unread,0)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse dummy: new TV recordings</description>
+    <type>label</type>
+    <id>20932</id>
+    <posX>2000</posX>
+    <posY>0</posY>
+    <width>1</width>
+    <label>x</label>
+    <visible>string.equals(#latestMediaHandler.tvrecordings.hasnew,true)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse dummy: new music</description>
+    <type>label</type>
+    <id>20934</id>
+    <posX>2000</posX>
+    <posY>0</posY>
+    <width>1</width>
+    <label>x</label>
+    <visible>string.equals(#latestMediaHandler.music.hasnew,true)+!control.isvisible(20950)</visible>
+  </control>
+
+  <!-- ==================== PLAYING ==================== -->
+
+  <control>
+    <description>Pulse playing: play icon</description>
+    <type>image</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>999</posY>
+    <width>15</width>
+    <height>18</height>
+    <texture>now_playing_play.png</texture>
+    <keepaspectratio>yes</keepaspectratio>
+    <visible>player.hasmedia+!player.paused+!control.isvisible(20950)</visible>
+    <animation effect="fade" time="200">visible</animation>
+    <animation effect="fade" time="0">hidden</animation>
+  </control>
+
+  <control>
+    <description>Pulse playing: pause icon</description>
+    <type>image</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>999</posY>
+    <width>15</width>
+    <height>18</height>
+    <texture>now_playing_pause.png</texture>
+    <keepaspectratio>yes</keepaspectratio>
+    <visible>player.hasmedia+player.paused+!control.isvisible(20950)</visible>
+    <animation effect="fade" time="200">visible</animation>
+    <animation effect="fade" time="0">hidden</animation>
+  </control>
+
+  <control>
+    <description>Pulse playing: audio title</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>132</posX>
+    <posY>988</posY>
+    <width>745</width>
+    <height>28</height>
+    <label>#(iif(eq(#Play.Current.Artist,''),#Play.Current.Title,string.format('{0} - {1}',#Play.Current.Artist,#Play.Current.Title)))#(iif(eq(#Play.Current.Album,''),'',string.format(' - {0}',#Play.Current.Album)))</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>player.hasaudio+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse playing: video/TV title</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>132</posX>
+    <posY>988</posY>
+    <width>745</width>
+    <height>28</height>
+    <label>#(iif(neq(#TV.View.channel,''),#TV.View.channel,#Play.Current.Title))</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>player.hasvideo+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse playing: elapsed time</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1030</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>24</height>
+    <label>#currentplaytime</label>
+    <font>TitanLight14</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>player.hasmedia+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse playing: remaining time</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1790</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>24</height>
+    <label>#currentremaining</label>
+    <font>TitanLight14</font>
+    <textcolor>ffffff</textcolor>
+    <align>right</align>
+    <visible>player.hasmedia+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse playing: progress bar</description>
+    <type>progress</type>
+    <id>0</id>
+    <posX>1030</posX>
+    <posY>1018</posY>
+    <width>760</width>
+    <height>5</height>
+    <texturebg>now_playing_progress_bar.png</texturebg>
+    <lefttexture>now_playing_progress_left.png</lefttexture>
+    <midtexture>now_playing_progress_mid.png</midtexture>
+    <righttexture>now_playing_progress_right.png</righttexture>
+    <label>#percentage</label>
+    <visible>player.hasmedia+!control.isvisible(20950)</visible>
+  </control>
+
+  <!-- ==================== IDLE: NOTIFIER ==================== -->
+
+  <control>
+    <description>Pulse idle: unread notifications</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>988</posY>
+    <width>780</width>
+    <height>28</height>
+    <label>Notifications: #myNotifier.Messages.Count.Unread</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>!player.hasmedia+plugin.isenabled('My Notifier')+!string.equals(#myNotifier.Messages.Count.Unread,0)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse idle: notifier tag</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1820</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>28</height>
+    <label>My Notifier</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>right</align>
+    <visible>!player.hasmedia+plugin.isenabled('My Notifier')+!string.equals(#myNotifier.Messages.Count.Unread,0)+!control.isvisible(20950)</visible>
+  </control>
+
+  <!-- ==================== IDLE: NEW TV RECORDINGS ==================== -->
+
+  <control>
+    <description>Pulse idle: new TV recording</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>988</posY>
+    <width>780</width>
+    <height>28</height>
+    <label>New recording: #latestMediaHandler.tvrecordings.latest1.title</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>!player.hasmedia+string.equals(#latestMediaHandler.tvrecordings.hasnew,true)+!control.isvisible(20931)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse idle: TV tag</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1820</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>28</height>
+    <label>Latest Media</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>right</align>
+    <visible>!player.hasmedia+string.equals(#latestMediaHandler.tvrecordings.hasnew,true)+!control.isvisible(20931)+!control.isvisible(20950)</visible>
+  </control>
+
+  <!-- ==================== IDLE: NEW MUSIC ==================== -->
+
+  <control>
+    <description>Pulse idle: new music</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>988</posY>
+    <width>780</width>
+    <height>28</height>
+    <label>New music: #latestMediaHandler.music.latest1.artist#(iif(eq(#latestMediaHandler.music.latest1.album,''),'',string.format(' - {0}',#latestMediaHandler.music.latest1.album)))</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>!player.hasmedia+string.equals(#latestMediaHandler.music.hasnew,true)+!control.isvisible(20931)+!control.isvisible(20932)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse idle: music tag</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1820</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>28</height>
+    <label>Latest Media</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>right</align>
+    <visible>!player.hasmedia+string.equals(#latestMediaHandler.music.hasnew,true)+!control.isvisible(20931)+!control.isvisible(20932)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse dummy: weather thumbnail</description>
+    <type>image</type>
+    <id>20930</id>
+    <posX>2000</posX>
+    <posY>2000</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>#WorldWeather.TodayIconImage</texture>
+  </control>
+
+  <!-- ==================== IDLE: WEATHER ==================== -->
+
+  <control>
+    <description>Pulse idle: weather</description>
+    <type>fadelabel</type>
+    <id>0</id>
+    <posX>104</posX>
+    <posY>988</posY>
+    <width>780</width>
+    <height>28</height>
+    <label>#WorldWeather.TodayCondition - #WorldWeather.TodayTemperature</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>left</align>
+    <visible>!player.hasmedia+[plugin.isenabled(World Weather Lite)|plugin.isenabled(World Weather)]+control.hasthumb(20930)+!control.isvisible(20931)+!control.isvisible(20932)+!control.isvisible(20934)+!control.isvisible(20950)</visible>
+  </control>
+
+  <control>
+    <description>Pulse idle: weather tag</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1820</posX>
+    <posY>988</posY>
+    <width>330</width>
+    <height>28</height>
+    <label>Weather</label>
+    <font>TitanLight16</font>
+    <textcolor>ffffff</textcolor>
+    <align>right</align>
+    <visible>!player.hasmedia+[plugin.isenabled(World Weather Lite)|plugin.isenabled(World Weather)]+control.hasthumb(20930)+!control.isvisible(20931)+!control.isvisible(20932)+!control.isvisible(20934)+!control.isvisible(20950)</visible>
+  </control>
+
+</controls>
+</window>

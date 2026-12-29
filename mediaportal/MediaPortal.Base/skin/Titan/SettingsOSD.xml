@@ -9,15 +9,15 @@
 		<description>background image</description>
 		<type>image</type>
 		<id>1</id>
-		<width>1366</width>
-		<height>768</height>
+		<width>1920</width>
+		<height>1080</height>
 	</control>
 
 	<control>
 		<type>image</type>
 		<id>1</id>
-		<posX>106</posX>
-		<posY>25</posY>
+		<posX>149</posX>
+		<posY>35</posY>
 		<texture>settings_logo.png</texture>
 	</control>
 
@@ -25,8 +25,8 @@
 		<description>Settings text label</description>
 		<type>label</type>
 		<id>1</id>
-		<posX>444</posX>
-		<posY>87</posY>
+		<posX>624</posX>
+		<posY>122</posY>
 		<label>5</label>
 		<font>fontB16</font>
 		<align>right</align>
@@ -37,8 +37,8 @@
 		<description>OSD Timeout label</description>
 		<type>label</type>
 		<id>100</id>
-		<posX>512</posX>
-		<posY>187</posY>
+		<posX>720</posX>
+		<posY>263</posY>
 		<label>472</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -48,8 +48,8 @@
 		<description>OSD Timeout</description>
 		<type>spincontrol</type>
 		<id>2</id>
-		<posX>924</posX>
-		<posY>192</posY>
+		<posX>1299</posX>
+		<posY>270</posY>
 		<textcolor>FFFFFFFF</textcolor>
 		<onup>17</onup>
 		<ondown>2</ondown>

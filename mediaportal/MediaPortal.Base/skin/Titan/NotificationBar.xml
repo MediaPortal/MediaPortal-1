@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>99207</id>
+  <defaultcontrol>1</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>Notification thumbnail</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>30</posX>
+      <posY>80</posY>
+      <width>30</width>
+      <height>25</height>
+      <visible>no</visible>
+      <animation effect="fade" tween="cubic" time="1000">visiblechange</animation>
+    </control>
+    <control>
+      <description>Text</description>
+      <type>label</type>
+      <id>2</id>
+      <posX>80</posX>
+      <posY>80</posY>
+      <width>1150</width>
+      <label></label>
+      <visible>no</visible>
+      <animation effect="fade" tween="cubic" time="1000">visiblechange</animation>
+    </control>
+    <control>
+      <description>SubText</description>
+      <type>textbox</type>
+      <id>3</id>
+      <posX>80</posX>
+      <posY>100</posY>
+      <width>1150</width>
+      <height>100</height>
+      <label></label>
+      <visible>no</visible>
+      <animation effect="fade" tween="cubic" time="1000">visiblechange</animation>
+    </control>
+  </controls>
+</window>

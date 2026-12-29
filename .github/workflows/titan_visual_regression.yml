@@ -1,0 +1,25 @@
+name: Skin / Titan | Visual Regression
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mediaportal/MediaPortal.Base/skin/Titan/**'
+      - 'scripts/titan_visual_regression.py'
+      - 'scripts/titan_visual_baselines/**'
+      - '.github/workflows/titan_visual_regression.yml'
+
+jobs:
+  visual:
+    # Windows runner with a local portable MediaPortal 1.39 test client and an
+    # interactive desktop session; set repository variable MP_CLIENT_ROOT.
+    runs-on: [self-hosted, windows, mediaportal-test]
+    if: vars.MP_CLIENT_ROOT != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install pillow
+      - name: Run Titan visual regression
+        run: python scripts/titan_visual_regression.py --client "${{ vars.MP_CLIENT_ROOT }}"

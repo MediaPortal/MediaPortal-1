@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--version="1.0" encoding="utf-8"-->
+<window>
+  <id>87354</id>
+  <defaultcontrol>30</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <disabletopbar>no</disabletopbar>
+  <define>#header.label:#MySports.LeagueDetails.Name | #MySports.LeagueDetails.View View</define>
+  <define>#currentmodule:MySports League Details</define>
+  <controls>
+    <control>
+      <description>BG</description>
+      <type>image</type>
+      <id>1</id>
+      <texture>BH Sports.jpg</texture>
+      <width>1920</width>
+      <height>1080</height>
+      <colordiffuse>ffffffff</colordiffuse>
+    </control>
+    <control>
+      <description>background top overlay</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>405</height>
+      <texture>overlay_top.png</texture>
+      <colordiffuse>ccffffff</colordiffuse>
+    </control>
+    <control>
+      <description>background selecteditem</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>-20</posX>
+      <posY>97</posY>
+      <width>2025</width>
+      <height>90</height>
+      <texture>general_overlay_selecteditem.png</texture>
+      <colordiffuse>bbffffff</colordiffuse>
+    </control>
+    <control>
+      <description>General Overlay</description>
+      <id>0</id>
+      <type>image</type>
+      <posX>0</posX>
+      <posY>45</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>general_overlay.png</texture>
+    </control>
+    <control>
+      <type>label</type>
+      <id>1</id>
+      <posX>45</posX>
+      <posY>60</posY>
+      <label>#header.label</label>
+      <font>Label</font>
+      <align>left</align>
+      <textcolor>ff6FAFE1</textcolor>
+    </control>
+    <control>
+      <description>Overlay text right</description>
+      <id>0</id>
+      <type>image</type>
+      <posX>90</posX>
+      <posY>234</posY>
+      <width>825</width>
+      <height>699</height>
+      <texture mask="picturethumbmask.png">black.png</texture>
+      <colordiffuse>60ffffff</colordiffuse>
+    </control>
+    <!--control>
+    <description>Selected item Label</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>0</posX>
+    <posY>142</posY>
+    <width>1920</width>
+    <label>#MySports.LeagueDetails.Name</label>
+    <font>font14</font>
+    <align>center</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control-->
+  <control>
+    <description>Thumb</description>
+    <type>image</type>
+    <id>31</id>
+    <posX>120</posX>
+    <posY>225</posY>
+    <width>390</width>
+    <height>480</height>
+    <align>center</align>
+    <valign>middle</valign>
+    <keepaspectratio>yes</keepaspectratio>
+  </control>
+  <control>
+    <description>Description</description>
+    <type>textboxscrollup</type>
+    <id>32</id>
+    <posX>120</posX>
+    <posY>675</posY>
+    <width>795</width>
+    <height>220</height>
+    <font>font10</font>
+    <textcolor>ivory</textcolor>
+    <textalign>left</textalign>
+    <scrollStartDelaySec>10</scrollStartDelaySec>
+    <spaceBetweenItems>6</spaceBetweenItems>
+  </control>
+  <control>
+    <description>Sport label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>540</posX>
+    <posY>300</posY>
+    <width>150</width>
+    <height>30</height>
+    <label>Sport:</label>
+    <font>font10</font>
+    <align>left</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>Sport value</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>540</posX>
+    <posY>330</posY>
+    <width>270</width>
+    <label>#MySports.LeagueDetails.Sport</label>
+    <font>font12</font>
+    <textcolor>ivory</textcolor>
+  </control>
+  <control>
+    <description>country label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>540</posX>
+    <posY>375</posY>
+    <width>150</width>
+    <height>30</height>
+    <label>Country:</label>
+    <font>font10</font>
+    <align>left</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>country value</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>540</posX>
+    <posY>405</posY>
+    <width>270</width>
+    <label>#MySports.LeagueDetails.Country</label>
+    <font>font12</font>
+    <textcolor>ivory</textcolor>
+  </control>
+  <control>
+    <description>Formed label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>540</posX>
+    <posY>450</posY>
+    <width>150</width>
+    <height>30</height>
+    <label>Formed:</label>
+    <font>font10</font>
+    <align>left</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>Formed value</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>540</posX>
+    <posY>480</posY>
+    <width>270</width>
+    <label>#MySports.LeagueDetails.Formed</label>
+    <font>font12</font>
+    <textcolor>ivory</textcolor>
+  </control>
+  <control>
+    <description>Website label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>540</posX>
+    <posY>525</posY>
+    <width>150</width>
+    <height>30</height>
+    <label>Website:</label>
+    <font>font10</font>
+    <align>left</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>Website value</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>540</posX>
+    <posY>555</posY>
+    <width>270</width>
+    <label>#MySports.LeagueDetails.Website</label>
+    <font>font12</font>
+    <textcolor>ivory</textcolor>
+  </control>
+  <control>
+    <description>Twitter label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>540</posX>
+    <posY>600</posY>
+    <width>150</width>
+    <height>30</height>
+    <label>Twitter:</label>
+    <font>font10</font>
+    <align>left</align>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>Twitter value</description>
+    <type>fadelabel</type>
+    <id>1</id>
+    <posX>540</posX>
+    <posY>630</posY>
+    <width>270</width>
+    <label>#MySports.LeagueDetails.Twitter</label>
+    <font>font12</font>
+    <textcolor>ivory</textcolor>
+  </control>
+  <control>
+    <type>actiongroup</type>
+    <description>action menu</description>
+    <defaultcontrol>33</defaultcontrol>
+    <onexit>30</onexit>
+    <buttonX>0</buttonX>
+    <buttonY>-60</buttonY>
+    <buttonwidth>159</buttonwidth>
+    <buttonheight>1080</buttonheight>
+    <textureFocus>-</textureFocus>
+    <textureNoFocus>Action_nofocus.png</textureNoFocus>
+    <width>412</width>
+    <height>1080</height>
+    <dimColor>00ffffff</dimColor>
+    <control>
+      <type>image</type>
+      <id>0</id>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>white.png</texture>
+      <colordiffuse>50005eef</colordiffuse>
+    </control>
+    <control>
+      <type>image</type>
+      <posX>39</posX>
+      <posY>117</posY>
+      <width>480</width>
+      <height>886</height>
+      <texture>Backslide.png</texture>
+      <colorDiffuse>fffffffff</colorDiffuse>
+      <visible>!Control.HasFocus(30)</visible>
+      <animation effect="slide" time="70" start="-300,0" reversible="false">visible</animation>
+      <animation effect="slide" time="70" end="-300,0" reversible="false">hidden</animation>
+    </control>
+    <control>
+      <description>group element</description>
+      <type>group</type>
+      <animation effect="slide" time="70" start="-300,0" reversible="false">visible</animation>
+      <animation effect="slide" time="70" end="-300,0" reversible="false">hidden</animation>
+      <layout>StackLayout(0, Vertical, true)</layout>
+      <posX>75</posX>
+      <posY>181</posY>
+      <visible>!Control.HasFocus(30)</visible>
+      <control>
+        <description>Results button</description>
+        <type>button</type>
+        <id>33</id>
+        <label>Results</label>
+        <onup>35</onup>
+        <ondown>34</ondown>
+        <onleft>30</onleft>
+        <onright>30</onright>
+      </control>
+      <control>
+        <description>Schedules button</description>
+        <type>button</type>
+        <id>34</id>
+        <label>Schedules</label>
+        <onup>33</onup>
+        <ondown>35</ondown>
+        <onleft>30</onleft>
+        <onright>30</onright>
+      </control>
+      <control>
+        <description>Table button</description>
+        <type>button</type>
+        <id>35</id>
+        <label>Table</label>
+        <onup>34</onup>
+        <ondown>33</ondown>
+        <onleft>30</onleft>
+        <onright>30</onright>
+        <visible>string.equals(#MySports.LeagueDetails.Sport,Soccer)</visible>
+      </control>
+    </control>
+  </control>
+  <control>
+    <description>Header label</description>
+    <type>label</type>
+    <id>0</id>
+    <posX>1330</posX>
+    <posY>250</posY>
+    <width>600</width>
+    <height>30</height>
+    <label>P       W      D       L       F        A      GD     Pts</label>
+    <font>font10</font>
+    <align>left</align>
+    <visible>string.equals(#MySports.LeagueDetails.View,Table)</visible>
+    <textcolor>ff6FAFE1</textcolor>
+  </control>
+  <control>
+    <description>List</description>
+    <type>listcontrol</type>
+    <id>30</id>
+    <posX>900</posX>
+    <posY>290</posY>
+    <width>900</width>
+    <height>700</height>
+    <textXOff>0</textXOff>
+    <textXOff2>920</textXOff2>
+    <textXOff3>60</textXOff3>
+    <PinIconXOff>0</PinIconXOff>
+    <scrollOffset>2</scrollOffset>
+    <onup>30</onup>
+    <ondown>30</ondown>
+    <onleft>33</onleft>
+    <onright>33</onright></control>
+  <import>common.window.xml</import>
+  <import>common.time.xml</import>
+</controls>
+</window>
+<!--Checksum:5e07f09b7dd8095e1d56dd227d3fd170-->

@@ -1,0 +1,61 @@
+<window>
+  <!--Screen Control for DefaultWideHD (1920x1080)-->
+  <id>3359</id>
+  <defaultcontrol>3</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>ScreenControl_panel.png</texture>
+    </control>
+    <control>
+      <description>header</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>96</posX>
+      <posY>60</posY>
+      <width>1728</width>
+      <height>60</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Screen Control</label>
+    </control>
+    <control>
+      <description>display modes</description>
+      <type>listcontrol</type>
+      <id>3</id>
+      <posX>96</posX>
+      <posY>150</posY>
+      <width>1200</width>
+      <height>760</height>
+      <font>font12</font>
+      <itemHeight>52</itemHeight>
+      <textXOff>16</textXOff>
+      <textalign2>right</textalign2>
+      <textureFocus>ScreenControl_focus.png</textureFocus>
+      <textureNoFocus>-</textureNoFocus>
+      <scrollOffset>3</scrollOffset>
+      <unfocusedAlpha>190</unfocusedAlpha>
+    </control>
+    <control>
+      <description>status</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>96</posX>
+      <posY>940</posY>
+      <width>1728</width>
+      <height>60</height>
+      <font>font12</font>
+      <textcolor>ffcccccc</textcolor>
+      <align>left</align>
+      <label>-</label>
+    </control>
+  </controls>
+</window>

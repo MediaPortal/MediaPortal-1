@@ -1,0 +1,430 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>112013</id>
+  <defaultcontrol>14</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <define>#header.hover:-</define>
+  <define>#header.label:-</define>
+  <define>#usePlayFanart:Yes</define>
+  <define>#useRandomMusicScraperFanart:Yes</define>
+  <define>#shadow.dark:ff000000</define>
+  <controls>
+    <import>common.default.background.xml</import> 
+    <import>common.music.random.fanart.xml</import> 
+    <import>common.music.play.fanart.xml</import> 
+    <import>common.default.background.overlay.xml</import> 
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>10</posX>
+      <posY>152</posY>
+      <width>1903</width>
+      <height>790</height>
+      <texture>panel_list_noinfo.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <id>1</id>
+      <type>image</type>
+      <posX>66</posX>
+      <posY>39</posY>
+      <width>60</width>
+      <height>56</height>
+      <texture>icon_music.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>Main header</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>960</posX>
+      <posY>920</posY>
+      <align>center</align>
+      <font>fontB12</font>
+      <textcolor>black</textcolor>
+      <label>mvCentral - #mvCentral.Translation.DBInfo.Label</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Version</description>
+      <type>label</type>
+      <id>15</id>
+      <posX>1850</posX>
+      <posY>900</posY>
+      <font>TitanLight12</font>
+      <textcolor>black</textcolor>
+      <align>right</align>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Video Count</description>
+      <type>label</type>
+      <id>16</id>
+      <posX>1200</posX>
+      <posY>760</posY>
+      <font>font11</font>
+      <align>center</align>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <type>fadelabel</type>
+      <description>mvCentral Hierarchy</description>
+      <id>1</id>
+      <posX>144</posX>
+      <posY>38</posY>
+      <width>855</width>
+      <font>fontB20</font>
+      <textcolor>ffffff</textcolor>
+      <visible>yes</visible>
+      <label>#currentmodule | #mvCentral.Hierachy</label>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <type>image</type>
+      <id>1</id>
+      <posX>600</posX>
+      <posY>785</posY>
+      <width>1250</width>
+      <height>2</height>
+      <texture>hiddenmenu_separator.png</texture>
+      <animation effect="fade" time="50">visible</animation>
+      <animation effect="fade" time="0">hidden</animation>
+    </control>
+    <control>
+      <type>image</type>
+      <id>1</id>
+      <posX>600</posX>
+      <posY>240</posY>
+      <width>1250</width>
+      <height>2</height>
+      <texture>hiddenmenu_separator.png</texture>
+      <animation effect="fade" time="50">visible</animation>
+      <animation effect="fade" time="0">hidden</animation>
+    </control>
+    <!-- ******************************************** -->
+    <!--   Most Played Artist and Video Image/Info    -->
+    <!-- ******************************************** -->
+    <control>
+      <id>18</id>
+      <description>Favorite Vid Image</description>
+      <type>image</type>
+      <posX>190</posX>
+      <posY>230</posY>
+      <width>250</width>
+      <height>250</height>
+      <centered>yes</centered>
+      <texture>-</texture>
+      <keepaspectratio>yes</keepaspectratio>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <id>0</id>
+      <description>Favorite Video</description>
+      <type>label</type>
+      <posX>310</posX>
+      <posY>450</posY>
+      <label>Most Played Video</label>
+      <font>font11</font>
+      <align>center</align>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <id>0</id>
+      <type>label</type>
+      <description>Favorite Video</description>
+      <posX>310</posX>
+      <posY>480</posY>
+      <label>#mvCentral.MostPlayed</label>
+      <font>font11</font>
+      <align>center</align>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <id>20</id>
+      <description>Favorite Artist</description>
+      <type>image</type>
+      <posX>190</posX>
+      <posY>570</posY>
+      <width>250</width>
+      <height>250</height>
+      <centered>yes</centered>
+      <texture>-</texture>
+      <keepaspectratio>yes</keepaspectratio>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <id>1</id>
+      <description>Favorite Artist Static</description>
+      <type>label</type>
+      <label>Favorite Artist</label>
+      <font>font11</font>
+      <posX>310</posX>
+      <posY>840</posY>
+      <align>center</align>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <id>1</id>
+      <description>Favorite Artist Static</description>
+      <type>label</type>
+      <label>#mvCentral.FavArtist</label>
+      <font>font11</font>
+      <posX>310</posX>
+      <posY>870</posY>
+      <align>center</align>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <!-- ******************************************** -->
+    <!--             Top 10 Played Videos             -->
+    <!-- ******************************************** -->
+    <control>
+      <description>Top 10 Videos</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1000</posX>
+      <posY>192</posY>
+      <align>left</align>
+      <font>fontB16</font>
+      <textcolor>ff006698</textcolor>
+      <label>Top Ten Played Videos</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 1</description>
+      <type>fadelabel</type>
+      <id>30</id>
+      <posX>700</posX>
+      <posY>255</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 2</description>
+      <type>fadelabel</type>
+      <id>31</id>
+      <posX>700</posX>
+      <posY>300</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 3</description>
+      <type>fadelabel</type>
+      <id>32</id>
+      <posX>700</posX>
+      <posY>345</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 4</description>
+      <type>fadelabel</type>
+      <id>33</id>
+      <posX>700</posX>
+      <width>800</width>
+      <posY>390</posY>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 5</description>
+      <type>fadelabel</type>
+      <id>34</id>
+      <posX>700</posX>
+      <posY>435</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 6</description>
+      <type>fadelabel</type>
+      <id>35</id>
+      <posX>700</posX>
+      <posY>480</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 7</description>
+      <type>fadelabel</type>
+      <id>36</id>
+      <posX>700</posX>
+      <posY>525</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 8</description>
+      <type>fadelabel</type>
+      <id>37</id>
+      <posX>700</posX>
+      <posY>570</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 9</description>
+      <type>fadelabel</type>
+      <id>38</id>
+      <posX>700</posX>
+      <posY>615</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Top 10 Video - 10</description>
+      <type>fadelabel</type>
+      <id>39</id>
+      <posX>700</posX>
+      <posY>660</posY>
+      <width>800</width>
+      <font>fontB11</font>
+      <label>-</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <!-- Default Button -->
+    <control>
+      <description>Empty button</description>
+      <type>button</type>
+      <id>14</id>
+      <label>-</label>
+      <visible>false</visible>
+    </control>
+    <!-- ******************************************************* -->
+    <!--   Metadata and Artwork Background Refresh Progress Bars -->
+    <!-- ******************************************************* -->
+    <!--                                                         -->
+    <!-- Artwork Progress Bar and Text -->
+    <control>
+      <type>label</type>
+      <description>Artwork Background Refresh Lable</description>
+      <id>0</id>
+      <posX>990</posX>
+      <posY>800</posY>
+      <width>800</width>
+      <font>font10</font>
+      <align>right</align>
+      <label>Artwork Refresh: </label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <type>label</type>
+      <description>Artwork Progress Text Percentage (Format ##.#% Completed)</description>
+      <id>0</id>
+      <posX>1560</posX>
+8      <posY>800</posY><width>800</width><font>font10</font><label>#mvCentral.Artwork.Update.Progress</label><animation effect="fade" time="300" delay="300">WindowOpen</animation><animation effect="fade" time="300" delay="0">WindowClose</animation></control>
+    <control>
+      <description>Background Artwork Refresh Progress Bar</description>
+      <type>progress</type>
+      <id>12</id>
+      <posX>1000</posX>
+      <posY>800</posY>
+      <width>540</width>
+      <height>25</height>
+      <label>-</label>
+      <texturebg>osd_progress_bg.png</texturebg>
+      <onlymidtexture>yes</onlymidtexture>
+      <midwidth>528</midwidth>
+      <midheight>15</midheight>
+      <midoffsetX>6</midoffsetX>
+      <midoffsetY>6</midoffsetY>
+      <midtexture>osd_progress_mid.png</midtexture>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+      <visible>yes</visible>
+    </control>
+    <!-- Metadata Refresh Progress Bar and Text -->
+    <control>
+      <type>label</type>
+      <description>Metadata Background Refresh label</description>
+      <id>0</id>
+      <posX>990</posX>
+      <posY>845</posY>
+      <width>800</width>
+      <font>font10</font>
+      <label>Background Metadata Refresh: </label>
+      <align>right</align>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <type>label</type>
+      <description>Metadata Refresh Progress Text Percentage (Format ##.#% Completed)</description>
+      <id>0</id>
+      <posX>1560</posX>
+      <posY>845</posY>
+      <width>800</width>
+      <font>font10</font>
+      <label>#mvCentral.Metadata.Update.Progress</label>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Metadata Refresh Progress Bar</description>
+      <type>progress</type>
+      <id>13</id>
+      <posX>1000</posX>
+      <posY>845</posY>
+      <width>540</width>
+      <height>25</height>
+      <label>-</label>
+      <texturebg>osd_progress_bg.png</texturebg>
+      <onlymidtexture>yes</onlymidtexture>
+      <midwidth>528</midwidth>
+      <midheight>15</midheight>
+      <midoffsetX>6</midoffsetX>
+      <midoffsetY>6</midoffsetY>
+      <midtexture>osd_progress_mid.png</midtexture>
+      <animation effect="fade" time="300" delay="300">WindowOpen</animation>
+      <animation effect="fade" time="300" delay="0">WindowClose</animation>
+      <visible>yes</visible>
+    </control>
+    <!-- Time Import -->
+    <import>common.time.xml</import>
+    <import>common.overlay.xml</import>
+  </controls>
+</window>

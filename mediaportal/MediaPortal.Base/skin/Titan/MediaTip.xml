@@ -1,0 +1,252 @@
+<window>
+  <id>7980</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+    </control>
+    <control>
+      <description>header</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>80</posX>
+      <posY>26</posY>
+      <width>1200</width>
+      <height>50</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>MediaTip</label>
+    </control>
+    <control>
+      <description>action</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>1400</posX>
+      <posY>32</posY>
+      <width>440</width>
+      <height>30</height>
+      <font>font10</font>
+      <textcolor>ffd8963c</textcolor>
+      <align>right</align>
+      <label>#MediaTip.Action</label>
+    </control>
+    <control>
+      <description>refresh action</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>78</posY>
+      <width>1760</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.RefreshAction</label>
+    </control>
+
+    <control>
+      <description>music headline</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>124</posY>
+      <width>1760</width>
+      <height>32</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.MusicHeadline</label>
+    </control>
+    <control>
+      <description>music counts</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>162</posY>
+      <width>1760</width>
+      <height>28</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Titel: #MediaTip.MusicSongCount   Interpreten: #MediaTip.MusicArtistCount   Album-Interpreten: #MediaTip.MusicAlbumArtistCount   Genres: #MediaTip.MusicGenreCount</label>
+    </control>
+    <control>
+      <description>music directory</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>192</posY>
+      <width>1760</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>Verzeichnis: #MediaTip.MusicDirectory0Name   #MediaTip.MusicDirectorySize   #MediaTip.MusicDirectoryFileCount Dateien</label>
+    </control>
+
+    <control>
+      <description>video headline</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>248</posY>
+      <width>1760</width>
+      <height>32</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.VideoHeadline</label>
+    </control>
+    <control>
+      <description>video counts</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>286</posY>
+      <width>1760</width>
+      <height>28</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Videos: #MediaTip.VideoCount   Genres: #MediaTip.VideoGenreCount</label>
+    </control>
+    <control>
+      <description>video directory</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>316</posY>
+      <width>1760</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>Verzeichnis: #MediaTip.VideoDirectory0Name   #MediaTip.VideoDirectorySize   #MediaTip.VideoDirectoryFileCount Dateien</label>
+    </control>
+
+    <control>
+      <description>picture headline</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>372</posY>
+      <width>1760</width>
+      <height>32</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.PictureHeadline</label>
+    </control>
+    <control>
+      <description>picture directory</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>410</posY>
+      <width>1760</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>Verzeichnis: #MediaTip.PictureDirectory0Name   #MediaTip.PictureDirectorySize   #MediaTip.PictureDirectoryFileCount Dateien</label>
+    </control>
+
+    <control>
+      <description>integrity headline</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>466</posY>
+      <width>1760</width>
+      <height>32</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Integrität</label>
+    </control>
+    <control>
+      <description>integrity status</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>504</posY>
+      <width>1760</width>
+      <height>50</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.IntegrityStatus</label>
+    </control>
+
+    <control>
+      <description>report</description>
+      <type>textboxscrollup</type>
+      <id>3</id>
+      <posX>80</posX>
+      <posY>580</posY>
+      <width>1760</width>
+      <height>340</height>
+      <font>font10</font>
+      <textcolor>90ffffff</textcolor>
+      <align>left</align>
+      <scrollStartDelaySec>3600</scrollStartDelaySec>
+      <label>#MediaTip.ReportText</label>
+    </control>
+
+    <control>
+      <description>refresh button</description>
+      <type>button</type>
+      <id>2</id>
+      <posX>80</posX>
+      <posY>940</posY>
+      <width>260</width>
+      <height>44</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Aktualisieren</label>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>3</onright>
+    </control>
+    <control>
+      <description>reorganize button</description>
+      <type>button</type>
+      <id>3</id>
+      <posX>360</posX>
+      <posY>940</posY>
+      <width>320</width>
+      <height>44</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Musik reorganisieren</label>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onleft>2</onleft>
+    </control>
+
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>7</id>
+      <posX>80</posX>
+      <posY>1010</posY>
+      <width>1760</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.FooterText</label>
+    </control>
+  </controls>
+</window>

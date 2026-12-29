@@ -1846,5 +1846,93 @@
     </control>
     <!-- MyFilms Common Window is required to support unique itemcounts/skin properties etc.  -->
     <import>MyFilms.common.window.xml</import>
+  <control>
+    <description>compatibility stub: facadePersons</description>
+    <type>facadeview</type>
+    <id>50</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+    <control>
+      <description>compatibility stub view</description>
+      <type>listcontrol</type>
+      <id>50</id>
+      <onleft>50</onleft>
+      <onright>50</onright>
+      <onup>50</onup>
+      <ondown>50</ondown>
+    </control>
+  </control>
+  <control>
+    <description>compatibility stub: BtnTraktMenu</description>
+    <type>button</type>
+    <id>110</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <textureFocus>-</textureFocus>
+    <textureNoFocus>-</textureNoFocus>
+    <label></label>
+    <textcolor>ffffffff</textcolor>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgID2003</description>
+    <type>image</type>
+    <id>2003</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgID2012</description>
+    <type>image</type>
+    <id>2012</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgDetFilm2</description>
+    <type>image</type>
+    <id>2023</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgDetFilm</description>
+    <type>image</type>
+    <id>2024</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgDD</description>
+    <type>image</type>
+    <id>2072</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
   </controls>
 </window>

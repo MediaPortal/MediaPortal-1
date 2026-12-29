@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+  <id>9533</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control><description>background</description><type>image</type><id>1</id><posX>0</posX><posY>0</posY><width>1920</width><height>1080</height><texture>background.png</texture></control>
+    <control><description>title</description><type>label</type><id>201</id><posX>100</posX><posY>40</posY><width>900</width><height>60</height><label>#currentmodule</label><font>font13</font><align>left</align><textcolor>White</textcolor></control>
+    <control><description>Action group</description><type>group</type><posX>90</posX><posY>130</posY><width>340</width><height>620</height><layout>StackLayout</layout>
+      <control><description>ViewAs</description><type>button</type><id>2</id><width>320</width><height>55</height><label>View as</label><font>font13</font><onright>50</onright></control>
+      <control><description>SortBy</description><type>sortbutton</type><id>3</id><width>320</width><height>55</height><label>Sort by</label><font>font13</font><onright>50</onright></control>
+      <control><description>PlayStream</description><type>button</type><id>5</id><width>320</width><height>55</height><label>Play stream</label><font>font13</font><onright>50</onright></control>
+      <control><description>PlayDisc</description><type>button</type><id>6</id><width>320</width><height>55</height><label>Play disc</label><font>font13</font><onright>50</onright></control>
+      <control><description>Delete</description><type>button</type><id>7</id><width>320</width><height>55</height><label>Delete</label><font>font13</font><onright>50</onright></control>
+    </control>
+    <control><description>Facade</description><type>facadeview</type><id>50</id><posX>470</posX><posY>140</posY><width>1350</width><height>800</height><visible>yes</visible><onleft>2</onleft><onright>2</onright>
+      <control><description>List</description><type>listcontrol</type><id>50</id><visible>yes</visible><onleft>2</onleft><onright>2</onright></control>
+      <control><description>Thumbnail</description><type>thumbnailpanel</type><id>50</id><visible>no</visible><onleft>2</onleft><onright>2</onright></control>
+      <control><description>Filmstrip</description><type>filmstrip</type><id>50</id><visible>no</visible><onleft>2</onleft><onright>2</onright></control>
+      <control><description>Coverflow</description><type>coverflow</type><id>50</id><visible>no</visible><onleft>2</onleft><onright>2</onright></control>
+    </control>
+  </controls>
+</window>

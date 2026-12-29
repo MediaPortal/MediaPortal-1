@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>3</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>[facadeview.list|facadeview.filmstrip|facadeview.coverflow]</allowoverlay>
+  <define>#header.label:#currentmodule</define>
+  <define>#header.hover:hover_my plugins.png</define>
+  <controls>
+    <control>
+      <description>Background</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>background.png</texture>
+    </control>
+    <import>common.window.xml</import>
+    <import>common.time.xml</import>
+    <control>
+      <description>action menu</description>
+      <type>group</type>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="500">WindowClose</animation>
+      <animation effect="slide" time="250" start="-300,0">WindowOpen</animation>
+      <animation effect="slide" time="500" end="0,-300">WindowClose</animation>
+      <posX>60</posX>
+      <posY>181</posY>
+      <layout>StackLayout</layout>
+      <visible>!Control.HasFocus(50)</visible>
+      <control>
+        <description>View-As</description>
+        <type>menubutton</type>
+        <id>2</id>
+        <label />
+        <onleft>2</onleft>
+        <onright>50</onright>
+        <onup>4</onup>
+        <ondown>5</ondown>
+        <textureFocus>hiddenmenu_item_selected.png</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <textcolor>FFFFFFFF</textcolor>
+        <textcolorNoFocus>ff393939</textcolorNoFocus>
+        <width>499</width>
+        <height>64</height>
+        <textXOff>62</textXOff>
+        <textYOff>16</textYOff>
+        <mode>dialoglist</mode>
+        <dialogTitle>792</dialogTitle>
+        <valueTextInButton>yes</valueTextInButton>
+        <valuePrefixText>95</valuePrefixText>
+      </control>
+      <control>
+        <description>Switch View</description>
+        <type>menubutton</type>
+        <id>5</id>
+        <label />
+        <onleft>5</onleft>
+        <onright>50</onright>
+        <onup>2</onup>
+        <ondown>4</ondown>
+        <textureFocus>hiddenmenu_item_selected.png</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <textcolor>FFFFFFFF</textcolor>
+        <textcolorNoFocus>ff393939</textcolorNoFocus>
+        <width>499</width>
+        <height>64</height>
+        <textXOff>62</textXOff>
+        <textYOff>16</textYOff>
+        <mode>dialoglist</mode>
+        <dialogTitle>499</dialogTitle>
+        <valueTextInButton>yes</valueTextInButton>
+        <valuePrefixText>97</valuePrefixText>
+      </control>
+      <control>
+        <description>Refresh</description>
+        <type>button</type>
+        <id>4</id>
+        <label>184</label>
+        <onleft>4</onleft>
+        <onright>50</onright>
+        <onup>5</onup>
+        <ondown>2</ondown>
+        <textureFocus>hiddenmenu_item_selected.png</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <textcolor>FFFFFFFF</textcolor>
+        <textcolorNoFocus>ff393939</textcolorNoFocus>
+        <width>499</width>
+        <height>64</height>
+        <textXOff>62</textXOff>
+        <textYOff>16</textYOff>
+      </control>
+    </control>
+    <control>
+      <description>now playing</description>
+      <type>group</type>
+      <visible>!Control.HasFocus(50)+player.hasmedia</visible>
+      <control>
+        <description>Progress background</description>
+        <type>image</type>
+        <id>0</id>
+        <posX>80</posX>
+        <posY>860</posY>
+        <width>560</width>
+        <height>60</height>
+        <texture>common_osd_progress_bg.png</texture>
+      </control>
+      <control>
+        <description>progress bar</description>
+        <type>progress</type>
+        <id>0</id>
+        <posX>85</posX>
+        <posY>870</posY>
+        <width>550</width>
+        <height>30</height>
+        <offset>0</offset>
+        <innerheight>20</innerheight>
+        <texturebg>-</texturebg>
+        <lefttexture>-</lefttexture>
+        <midtexture>osd_progress_mid.png</midtexture>
+        <righttexture>-</righttexture>
+        <label>#percentage</label>
+      </control>
+      <control>
+        <description>caption of the selected item</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>80</posX>
+        <posY>710</posY>
+        <width>560</width>
+        <height>45</height>
+        <font>font11</font>
+        <label>#Play.Current.Title</label>
+      </control>
+      <control>
+        <description>caption of the selected item</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>80</posX>
+        <posY>755</posY>
+        <width>560</width>
+        <height>45</height>
+        <font>font11</font>
+        <label>#Play.Current.Artist</label>
+      </control>
+      <control>
+        <description>caption of the selected item</description>
+        <type>label</type>
+        <id>0</id>
+        <posX>80</posX>
+        <posY>800</posY>
+        <width>560</width>
+        <height>45</height>
+        <font>font11</font>
+        <label>#Play.Current.Album</label>
+      </control>
+    </control>
+    <control>
+      <description>Screenshot</description>
+      <type>image</type>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <id>6</id>
+      <posX>60</posX>
+      <posY>420</posY>
+      <width>620</width>
+      <height>420</height>
+      <texture>-</texture>
+      <align>center</align>
+      <keepaspectratio>yes</keepaspectratio>
+      <visible>facadeview.list+control.hasfocus(50)</visible>
+    </control>
+    <import>common.facade.pictures.xml</import>
+    <control>
+      <description>compat stub sort</description>
+      <type>sortbutton</type>
+      <id>3</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+  </controls>
+</window>

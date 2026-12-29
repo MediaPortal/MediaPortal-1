@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>87400</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <define>#header.hover:background.png</define>
+  <define>#header.label:#Trakt.Translation.UserProfile.Label</define>
+  <controls>
+    <control>
+      <id>1</id>
+      <description>Background Image</description>
+      <type>image</type>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>#header.hover</texture>
+    </control>
+    <control>
+      <description>background listview</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>fanart_overlay.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>Panel</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>10</posX>
+      <posY>145</posY>
+      <width>1903</width>
+      <height>897</height>
+      <texture>panel_trakt_profile.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <!--            :: Listview Lines ::            -->
+    <control>
+      <description>List Lines</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>1196</posX>
+      <posY>273</posY>
+      <width>633</width>
+      <height>618</height>
+      <texture>list_lines_trakt.png</texture>
+      <visible>facadeview.list + control.isvisible(50)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <id>0</id>
+      <type>image</type>
+      <posX>66</posX>
+      <posY>34</posY>
+      <width>68</width>
+      <height>60</height>
+      <texture>icon_plugin.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <import>common.time.xml</import>
+    <control>
+      <description>Current User</description>
+      <type>label</type>
+      <label>#Trakt.UserProfile.CurrentUser</label>
+      <id>0</id>
+      <posX>144</posX>
+      <posY>94</posY>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <font>TitanLight12</font>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control Style="smallTitle">
+      <description>Selected item Label</description>
+      <type>fadelabel</type>
+      <id>1</id>
+      <posX>395</posX>
+      <posY>1015</posY>
+      <label>#selecteditem</label>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>group element</description>
+      <type>group</type>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <control>
+        <type>facadeview</type>
+        <id>50</id>
+        <control>
+          <description>listcontrol</description>
+          <type>listcontrol</type>
+          <id>50</id>
+          <dimColor>ffffffff</dimColor>
+          <posX>1094</posX>
+          <posY>275</posY>
+          <height>700</height>
+          <width>780</width>
+          <textureFocus>listcontrol_item_selected_trakt.png</textureFocus>
+          <textureNoFocus>-</textureNoFocus>
+          <textureHeight>54</textureHeight>
+          <onleft>4</onleft>
+          <onright>4</onright>
+          <itemWidth>48</itemWidth>
+          <itemHeight>48</itemHeight>
+          <IconXOff>-2000</IconXOff>
+          <IconYOff>6</IconYOff>
+          <PinIconXOff>25</PinIconXOff>
+          <PinIconYOff>2</PinIconYOff>
+          <PinIconWidth>48</PinIconWidth>
+          <PinIconHeight>48</PinIconHeight>
+          <textXOff>42</textXOff>
+          <textYOff>8</textYOff>
+          <textXOff2>0</textXOff2>
+          <textYOff2>8</textYOff2>
+          <textXOff3>112</textXOff3>
+          <textYOff3>15</textYOff3>
+          <spinPosX>1762</spinPosX>
+          <spinPosY>1021</spinPosY>
+          <spinAlign>Right</spinAlign>
+        </control>
+      </control>
+    </control>
+    <!--            :: HIDDEN MENU ::           	 -->
+    <control>
+      <id>1</id>
+      <type>image</type>
+      <posX>0</posX>
+      <posY>440</posY>
+      <width>64</width>
+      <height>199</height>
+      <texture>hiddenmenu_tab.png</texture>
+      <visible>Control.HasFocus(50) + !string.contains(#Titan.HiddenMenu, false)</visible>
+      <animation effect="slide" start="-60,0" end="0,0" tween="quadratic" easing="in" time="250" delay="400">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-60,0" tween="quadratic" easing="in" time="250" delay="100">WindowClose</animation>
+    </control>
+    <control>
+      <type>actiongroup</type>
+      <description>action menu</description>
+      <defaultcontrol>4</defaultcontrol>
+      <onexit>50</onexit>
+      <dimColor>00ffffff</dimColor>
+      <buttonX>0</buttonX>
+      <buttonY>0</buttonY>
+      <buttonwidth>521</buttonwidth>
+      <buttonheight>1080</buttonheight>
+      <control>
+        <type>image</type>
+        <id>0</id>
+        <width>1920</width>
+        <height>1080</height>
+        <texture>semi_trans_back_hidden_menu.png</texture>
+        <visible>!Control.HasFocus(50)</visible>
+        <animation effect="fade" time="450">visible</animation>
+        <animation effect="fade" time="400">hidden</animation>
+      </control>
+      <control>
+        <type>image</type>
+        <id>0</id>
+        <posY>0</posY>
+        <posX>0</posX>
+        <width>612</width>
+        <height>1074</height>
+        <texture>menu_bg.png</texture>
+        <visible>!Control.HasFocus(50)</visible>
+        <animation effect="fade" time="0">WindowClose</animation>
+        <animation effect="slide" start="-150,0" time="100">visible</animation>
+        <animation effect="fade" time="50">visible</animation>
+        <animation effect="fade" time="0">hidden</animation>
+      </control>
+      <control>
+        <description>Menu label</description>
+        <type>label</type>
+        <id>1</id>
+        <posX>116</posX>
+        <posY>100</posY>
+        <label>924</label>
+        <font>fontB16</font>
+        <textcolor>393939</textcolor>
+        <visible>!Control.HasFocus(50)</visible>
+        <animation effect="fade" time="0">WindowClose</animation>
+        <animation effect="slide" start="-150,0" time="100">visible</animation>
+        <animation effect="fade" time="50">visible</animation>
+        <animation effect="fade" time="0">hidden</animation>
+      </control>
+      <control>
+        <type>group</type>
+        <description>group element</description>
+        <visible>!Control.HasFocus(50)</visible>
+        <animation effect="fade" time="0">WindowClose</animation>
+        <animation effect="slide" start="-150,0" time="100">visible</animation>
+        <animation effect="fade" time="50">visible</animation>
+        <animation effect="fade" time="0">hidden</animation>
+        <posX>53</posX>
+        <posY>155</posY>
+        <layout>StackLayout(0, Vertical, true)</layout>
+        <control>
+          <description>Refresh</description>
+          <type>button</type>
+          <id>4</id>
+          <textureFocus>hiddenmenu_item_selected.png</textureFocus>
+          <textureNoFocus>-</textureNoFocus>
+          <width>499</width>
+          <height>64</height>
+          <textXOff>62</textXOff>
+          <textYOff>16</textYOff>
+          <label>#Trakt.Translation.Refresh.Label</label>
+          <onup>4</onup>
+          <onleft>50</onleft>
+          <ondown>4</ondown>
+        </control>
+      </control>
+    </control>
+    <control>
+      <description>Avatar</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>121</posX>
+      <posY>256</posY>
+      <height>380</height>
+      <width>380</width>
+      <keepaspectratio>yes</keepaspectratio>
+      <zoom>yes</zoom>
+      <texture>#selectedthumb</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control Style="InfoLabel">
+      <description>Username</description>
+      <type>label</type>
+      <label>#Trakt.User.Username</label>
+      <id>0</id>
+      <posX>566</posX>
+      <posY>252</posY>
+      <width>480</width>
+      <font>font14</font>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Username,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>FullName label</description>
+      <type>label</type>
+      <label>#Trakt.Translation.FullName.Label</label>
+      <id>0</id>
+      <width>260</width>
+      <posX>566</posX>
+      <posY>308</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.FullName,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>FullName value</description>
+      <type>fadelabel</type>
+      <label>#Trakt.User.FullName</label>
+      <id>0</id>
+      <width>250</width>
+      <posX>838</posX>
+      <posY>308</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.FullName,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Gender label</description>
+      <type>label</type>
+      <label>#Trakt.Translation.Gender.Label</label>
+      <id>0</id>
+      <width>260</width>
+      <posX>566</posX>
+      <posY>346</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Gender,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Gender value</description>
+      <type>fadelabel</type>
+      <label>#Trakt.User.Gender, #Trakt.User.Age</label>
+      <id>0</id>
+      <width>250</width>
+      <posX>838</posX>
+      <posY>346</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Gender,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Location label</description>
+      <type>label</type>
+      <label>#Trakt.Translation.Location.Label</label>
+      <id>0</id>
+      <width>260</width>
+      <posX>566</posX>
+      <posY>384</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Location,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Location value</description>
+      <type>fadelabel</type>
+      <label>#Trakt.User.Location</label>
+      <id>0</id>
+      <width>250</width>
+      <posX>838</posX>
+      <posY>384</posY>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Location,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Protected</description>
+      <id>0</id>
+      <label>#Trakt.Translation.Protected.Label</label>
+      <type>label</type>
+      <posX>566</posX>
+      <posY>422</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Protected,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Protected Value</description>
+      <id>0</id>
+      <label>#(iif(eq(#Trakt.User.Protected,'false'),'#Trakt.Translation.No.Label','#Trakt.Translation.Yes.Label'))</label>
+      <type>label</type>
+      <posX>838</posX>
+      <posY>422</posY>
+      <width>345</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.User.Protected,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Friends</description>
+      <id>0</id>
+      <label>#Trakt.Translation.Friends.Label</label>
+      <type>label</type>
+      <posX>566</posX>
+      <posY>460</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Friends,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Friends Value</description>
+      <id>0</id>
+      <label>#Trakt.Statistics.Friends</label>
+      <type>label</type>
+      <posX>838</posX>
+      <posY>460</posY>
+      <width>345</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Friends,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Followers</description>
+      <id>0</id>
+      <label>#Trakt.Translation.Followers.Label</label>
+      <type>label</type>
+      <posX>566</posX>
+      <posY>498</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Followers,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Followers Value</description>
+      <id>0</id>
+      <label>#Trakt.Statistics.Followers</label>
+      <type>label</type>
+      <posX>838</posX>
+      <posY>498</posY>
+      <width>345</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Followers,)</visible>
+    </control>
+    <control Style="InfoLabel">
+      <description>Following</description>
+      <id>0</id>
+      <label>#Trakt.Translation.Following.Label</label>
+      <type>label</type>
+      <posX>566</posX>
+      <posY>536</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Following,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Following Value</description>
+      <id>0</id>
+      <label>#Trakt.Statistics.Following</label>
+      <type>label</type>
+      <posX>838</posX>
+      <posY>536</posY>
+      <width>345</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Following,)</visible>
+    </control>
+    <control Style="InfoValueSmall">
+      <description>Vip</description>
+      <id>0</id>
+      <type>image</type>
+      <posX>566</posX>
+      <posY>574</posY>
+      <width>108</width>
+      <height>63</height>
+      <texture>traktVIP.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>string.equals(#Trakt.User.VIP,true)</visible>
+    </control>
+    <!-- Episodes Statistics -->
+    <control>
+      <description>Episodes Label</description>
+      <id>0</id>
+      <font>TitanLight16</font>
+      <label>#Trakt.Translation.Episodes.Label</label>
+      <type>label</type>
+      <posX>126</posX>
+      <posY>782</posY>
+      <width>500</width>
+      <textcolor>FF00b7ff</textcolor>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Episodes Watched Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>324</posX>
+      <posY>784</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktWatchedIcon.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Episode Watch Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Episodes.WatchedUnique)))</label>
+      <type>label</type>
+      <posX>395</posX>
+      <posY>792</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Episodes Collected Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>530</posX>
+      <posY>784</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktCollectionIcon.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Collection,)</visible>
+    </control>
+    <control>
+      <description>Episode Collected Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Episodes.Collection)))</label>
+      <type>label</type>
+      <posX>600</posX>
+      <posY>792</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Collection,)</visible>
+    </control>
+    <control>
+      <description>Episodes Ratings Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>721</posX>
+      <posY>782</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityLove.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Episode Ratings Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Episodes.Ratings)))</label>
+      <type>label</type>
+      <posX>790</posX>
+      <posY>792</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Episode Shouts Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>911</posX>
+      <posY>782</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityShout.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Shouts,)</visible>
+    </control>
+    <control>
+      <description>Episode Shouts Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Episodes.Shouts)))</label>
+      <type>label</type>
+      <posX>982</posX>
+      <posY>792</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Episodes.Shouts,)</visible>
+    </control>
+    <!-- Shows Statistics -->
+    <control>
+      <description>Shows Label</description>
+      <id>0</id>
+      <font>TitanLight16</font>
+      <label>#Trakt.Translation.SeriesPlural.Label</label>
+      <type>label</type>
+      <posX>126</posX>
+      <posY>720</posY>
+      <width>500</width>
+      <textcolor>FF00b7ff</textcolor>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Watched,)</visible>
+    </control>
+    <control>
+      <description>Shows Watched Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>324</posX>
+      <posY>722</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktWatchedIcon.png</texture>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Watched,)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>Show Watch Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Shows.Watched)))</label>
+      <type>label</type>
+      <posX>395</posX>
+      <posY>728</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Watched,)</visible>
+    </control>
+    <control>
+      <description>Shows Collected Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>530</posX>
+      <posY>719</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktCollectionIcon.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Collection,)</visible>
+    </control>
+    <control>
+      <description>Shows Collected Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Shows.Collection)))</label>
+      <type>label</type>
+      <posX>600</posX>
+      <posY>728</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Collection,)</visible>
+    </control>
+    <control>
+      <description>Shows Ratings Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>721</posX>
+      <posY>719</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityLove.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Shows Ratings Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Shows.Ratings)))</label>
+      <type>label</type>
+      <posX>790</posX>
+      <posY>728</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Shows Shouts Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>911</posX>
+      <posY>719</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityShout.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Shouts,)</visible>
+    </control>
+    <control>
+      <description>Shows Shouts Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Shows.Shouts)))</label>
+      <type>label</type>
+      <posX>982</posX>
+      <posY>728</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Shows.Shouts,)</visible>
+    </control>
+    <!-- Movie Section -->
+    <control>
+      <description>Movies Label</description>
+      <id>0</id>
+      <font>TitanLight16</font>
+      <label>#Trakt.Translation.Movies.Label</label>
+      <type>label</type>
+      <posX>126</posX>
+      <posY>846</posY>
+      <width>500</width>
+      <textcolor>FF00b7ff</textcolor>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Movie Watched Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>324</posX>
+      <posY>848</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktWatchedIcon.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Movie Watch Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Movies.WatchedUnique)))</label>
+      <type>label</type>
+      <posX>395</posX>
+      <posY>854</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.WatchedUnique,)</visible>
+    </control>
+    <control>
+      <description>Movies Collected Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>530</posX>
+      <posY>845</posY>
+      <width>52</width>
+      <height>52</height>
+      <texture>traktCollectionIcon.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Collection,)</visible>
+    </control>
+    <control>
+      <description>Movies Collected Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Movies.Collection)))</label>
+      <type>label</type>
+      <posX>600</posX>
+      <posY>854</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Collection,)</visible>
+    </control>
+    <control>
+      <description>Movies Ratings Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>721</posX>
+      <posY>845</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityLove.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Movies Ratings Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Movies.Ratings)))</label>
+      <type>label</type>
+      <posX>790</posX>
+      <posY>854</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Ratings,)</visible>
+    </control>
+    <control>
+      <description>Movies Shouts Icon</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>911</posX>
+      <posY>845</posY>
+      <width>60</width>
+      <height>60</height>
+      <texture>traktActivityShout.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Shouts,)</visible>
+    </control>
+    <control>
+      <description>Movies Shouts Count</description>
+      <id>0</id>
+      <font>font14</font>
+      <label>#(string.format('{0:#,0}', cint(#Trakt.Statistics.Movies.Shouts)))</label>
+      <type>label</type>
+      <posX>982</posX>
+      <posY>854</posY>
+      <width>225</width>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+      <visible>!string.equals(#Trakt.Statistics.Movies.Shouts,)</visible>
+    </control>
+    <import>common.overlay.xml</import>
+  </controls>
+</window>

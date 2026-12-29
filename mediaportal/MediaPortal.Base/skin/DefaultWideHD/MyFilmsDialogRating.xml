@@ -126,5 +126,15 @@
       <animation effect="fade" time="250">WindowOpen</animation>
       <animation effect="fade" time="250">WindowClose</animation>
     </control>
+  <control>
+    <description>compatibility stub: LblRating</description>
+    <type>label</type>
+    <id>5</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+  </control>
   </controls>
 </window>

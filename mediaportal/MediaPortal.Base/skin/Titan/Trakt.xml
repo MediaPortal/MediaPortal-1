@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>87258</id>
+  <defaultcontrol>9</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <define>#header.label:#Trakt.Translation.Dashboard.Label</define>
+  <define>#activityOnLeft:9</define>
+  <rememberLastFocusedControl>yes</rememberLastFocusedControl>
+  <controls>
+    <import>Trakt.Common.Background.xml</import>
+    <import>common.time.xml</import>
+    <control>
+      <id>0</id>
+      <type>image</type>
+      <posX>66</posX>
+      <posY>34</posY>
+      <width>68</width>
+      <height>60</height>
+      <texture>icon_plugin.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>Current View</description>
+      <type>label</type>
+      <label>Trakt</label>
+      <id>0</id>
+      <posX>144</posX>
+      <posY>94</posY>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <font>TitanLight12</font>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>panel</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>10</posX>
+      <posY>145</posY>
+      <width>1903</width>
+      <height>897</height>
+      <texture>panel_trakt.png</texture>
+    </control>
+    <control>
+      <description>buttons</description>
+      <type>group</type>
+      <posX>122</posX>
+      <posY>246</posY>
+      <layout>StackLayout(7, Vertical, true)</layout>
+      <control Style="SettingsButton">
+        <description>User Profile</description>
+        <type>button</type>
+        <id>9</id>
+        <label>#Trakt.Translation.Profile.Label</label>
+        <hyperlink>87400</hyperlink>
+        <onup>15</onup>
+      </control>
+      <control Style="SettingsButton">
+        <description>Calendar</description>
+        <type>button</type>
+        <id>10</id>
+        <label>#Trakt.Translation.Calendar.Label</label>
+        <hyperlink>87259</hyperlink>
+        <onup>9</onup>
+      </control>
+      <control Style="SettingsButton">
+        <description>Network</description>
+        <type>button</type>
+        <id>11</id>
+        <hyperlink>87283</hyperlink>
+        <label>#Trakt.Translation.Network.Label</label>
+      </control>
+      <control Style="SettingsButton">
+        <description>TV</description>
+        <type>button</type>
+        <id>12</id>
+        <hyperlink>87500</hyperlink>
+        <label>#Trakt.Translation.TV.Label</label>
+      </control>
+      <control Style="SettingsButton">
+        <description>Movies</description>
+        <type>button</type>
+        <id>13</id>
+        <hyperlink>87501</hyperlink>
+        <label>#Trakt.Translation.Movies.Label</label>
+      </control>
+      <control Style="SettingsButton">
+        <description>Lists</description>
+        <type>button</type>
+        <id>14</id>
+        <label>#Trakt.Translation.Lists.Label</label>
+        <hyperlink>87502</hyperlink>
+      </control>
+      <control Style="SettingsButton">
+        <description>Search</description>
+        <type>button</type>
+        <id>17</id>
+        <label>#Trakt.Translation.Search.Label</label>
+        <hyperlink>874001</hyperlink>
+        <ondown>15</ondown>
+      </control>
+      <control Style="SettingsButton">
+        <description>Settings</description>
+        <type>button</type>
+        <id>15</id>
+        <label>#Trakt.Translation.Settings.Label</label>
+        <hyperlink>87271</hyperlink>
+        <ondown>9</ondown>
+      </control>
+    </control>
+
+    <control>
+      <id>0</id>
+      <type>image</type>
+      <posX>180</posX>
+      <posY>825</posY>
+      <width>275</width>
+      <texture>logos/trakt.png</texture>
+      <keepaspectratio>yes</keepaspectratio>
+      <visible>!control.isvisible(101)+!control.isvisible(202)+!control.isvisible(300)+!control.isvisible(301)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+
+    <!-- ClearArt Dummy -->
+    <control>
+      <description>ClearArt</description>
+      <type>label</type>
+      <label>#Trakt.Show.TvdbId</label>
+      <id>0</id>
+      <posX>-555</posX>
+      <posY>-555</posY>
+      <align>left</align>
+    </control>
+    <control>
+      <description>ClearArt</description>
+      <type>label</type>
+      <label>#Trakt.Movie.ImdbId</label>
+      <id>0</id>
+      <posX>-555</posX>
+      <posY>-555</posY>
+      <align>left</align>
+    </control>
+
+    <!-- ClearArt -->
+    <control>
+      <description>ClearArt</description>
+      <type>image</type>
+      <id>101</id>
+      <posX>180</posX>
+      <posY>825</posY>
+      <width>275</width>
+      <height>140</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#fanarthandler.tvseries.clearart.selected</texture>
+      <visible>control.hasfocus(98301)+control.hasthumb(101)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>  
+
+    <!-- ClearArt -->
+    <control>
+      <description>ClearArt</description>
+      <type>image</type>
+      <id>202</id>
+      <posX>180</posX>
+      <posY>825</posY>
+      <width>275</width>
+      <height>140</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#fanarthandler.movie.clearart.selected</texture>
+      <visible>control.hasfocus(98302)+control.hasthumb(202)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>  
+
+    <!-- ClearArt -->
+    <control>
+      <description>ClearArt</description>
+      <type>image</type>
+      <id>300</id>
+      <posX>180</posX>
+      <posY>825</posY>
+      <width>275</width>
+      <height>140</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#fanarthandler.tvseries.clearart.selected</texture>
+      <visible>control.hasfocus(98300)+control.hasthumb(300)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>  
+
+    <!-- ClearArt -->
+    <control>
+      <description>ClearArt</description>
+      <type>image</type>
+      <id>301</id>
+      <posX>180</posX>
+      <posY>825</posY>
+      <width>275</width>
+      <height>140</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#fanarthandler.movie.clearart.selected</texture>
+      <visible>control.hasfocus(98300)+control.hasthumb(301)</visible>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>  
+
+    <import>Trakt.Dashboard.xml</import>
+    <import>common.overlay.xml</import>
+  </controls>
+</window>

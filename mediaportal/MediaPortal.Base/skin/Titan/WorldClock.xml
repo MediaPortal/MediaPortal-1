@@ -1,0 +1,508 @@
+<window>
+  <id>7978</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+    </control>
+    <control>
+      <description>hidden focus anchor</description>
+      <type>button</type>
+      <id>50</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1</width>
+      <height>1</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>-</label>
+    </control>
+    <control>
+      <description>header</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>80</posX>
+      <posY>34</posY>
+      <width>1000</width>
+      <height>52</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>World Clock</label>
+    </control>
+    <control>
+      <description>profile</description>
+      <type>label</type>
+      <id>6</id>
+      <posX>1240</posX>
+      <posY>40</posY>
+      <width>600</width>
+      <height>40</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>right</align>
+      <label>-</label>
+    </control>
+
+    <control>
+      <description>main clock</description>
+      <type>image</type>
+      <id>100</id>
+      <posX>80</posX>
+      <posY>120</posY>
+      <width>560</width>
+      <height>560</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>main location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>694</posY>
+      <width>560</width>
+      <height>40</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.MainClockLocation</label>
+    </control>
+    <control>
+      <description>main date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>736</posY>
+      <width>560</width>
+      <height>32</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.MainClockDate</label>
+    </control>
+    <control>
+      <description>main week</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>770</posY>
+      <width>560</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>90ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.TranslationWeek #WorldClock.MainClockWeekNumber</label>
+      <visible>!string.equals(#WorldClock.MainClockWeekNumber, )</visible>
+    </control>
+    <control>
+      <description>main coordinates</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>798</posY>
+      <width>560</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.MainClockCoordinatesDegree</label>
+      <visible>!string.equals(#WorldClock.MainClockCoordinatesDegree, )</visible>
+    </control>
+    <control>
+      <description>main sunrise</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>826</posY>
+      <width>560</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.TranslationSunrise: #WorldClock.MainClockSunriseTime</label>
+      <visible>!string.equals(#WorldClock.MainClockSunriseTime, )</visible>
+    </control>
+    <control>
+      <description>main sunset</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>850</posY>
+      <width>560</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.TranslationSunset: #WorldClock.MainClockSunsetTime</label>
+      <visible>!string.equals(#WorldClock.MainClockSunsetTime, )</visible>
+    </control>
+    <control>
+      <description>main moon</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>874</posY>
+      <width>560</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.TranslationMoonPhase: #WorldClock.MainClockMoonPhase (#WorldClock.MainClockMoonIllumination)</label>
+      <visible>!string.equals(#WorldClock.MainClockMoonPhase, )</visible>
+    </control>
+    <control>
+      <description>main daylight</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>902</posY>
+      <width>560</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>DST: #WorldClock.MainClockDaylightStartDateTime - #WorldClock.MainClockDaylightEndDateTime</label>
+      <visible>!string.equals(#WorldClock.MainClockDaylightStartDateTime, )</visible>
+    </control>
+
+    <control>
+      <description>additional clock 1</description>
+      <type>image</type>
+      <id>101</id>
+      <posX>700</posX>
+      <posY>120</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 1 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>466</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock1Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock1Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 1 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>498</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock1Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock1Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 1 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>524</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock1TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock1Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>additional clock 2</description>
+      <type>image</type>
+      <id>102</id>
+      <posX>1080</posX>
+      <posY>120</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 2 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>466</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock2Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock2Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 2 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>498</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock2Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock2Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 2 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>524</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock2TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock2Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>additional clock 3</description>
+      <type>image</type>
+      <id>103</id>
+      <posX>1460</posX>
+      <posY>120</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 3 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>466</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock3Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock3Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 3 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>498</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock3Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock3Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 3 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>524</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock3TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock3Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>additional clock 4</description>
+      <type>image</type>
+      <id>104</id>
+      <posX>700</posX>
+      <posY>560</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 4 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>906</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock4Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock4Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 4 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>938</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock4Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock4Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 4 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>690</posX>
+      <posY>964</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock4TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock4Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>additional clock 5</description>
+      <type>image</type>
+      <id>105</id>
+      <posX>1080</posX>
+      <posY>560</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 5 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>906</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock5Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock5Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 5 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>938</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock5Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock5Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 5 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1070</posX>
+      <posY>964</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock5TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock5Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>additional clock 6</description>
+      <type>image</type>
+      <id>106</id>
+      <posX>1460</posX>
+      <posY>560</posY>
+      <width>340</width>
+      <height>340</height>
+      <texture>-</texture>
+    </control>
+    <control>
+      <description>additional clock 6 location</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>906</posY>
+      <width>360</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock6Location</label>
+      <visible>string.equals(#WorldClock.AdditionalClock6Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 6 date</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>938</posY>
+      <width>360</width>
+      <height>26</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock6Date</label>
+      <visible>string.equals(#WorldClock.AdditionalClock6Enabled,true)</visible>
+    </control>
+    <control>
+      <description>additional clock 6 zone</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1450</posX>
+      <posY>964</posY>
+      <width>360</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#WorldClock.AdditionalClock6TimezoneDescription</label>
+      <visible>string.equals(#WorldClock.AdditionalClock6Enabled,true)</visible>
+    </control>
+
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>80</posX>
+      <posY>1024</posY>
+      <width>1760</width>
+      <height>36</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>-</label>
+    </control>
+  </controls>
+</window>

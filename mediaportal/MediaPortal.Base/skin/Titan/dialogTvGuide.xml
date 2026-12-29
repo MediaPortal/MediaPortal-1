@@ -166,7 +166,7 @@
 		<posY>548</posY>
 		<width>850</width>
 		<label>#TV.Guide.CompositeTitle</label>
-		<font>Segoe Light18</font>
+		<font>TitanLight20</font>
 		<animation effect="fade" time="800">WindowOpen</animation>
 		<animation effect="fade" time="300">WindowClose</animation>
 	</control>
@@ -309,7 +309,7 @@
 		<posY>488</posY>
 		<valign>middle</valign>
 		<label>#TV.Guide.ChangeGroup</label>
-		<font>Segoe Light16</font>
+		<font>TitanLight16</font>
 		<textcolor>6aa5cb</textcolor>
 		<animation effect="rotate" end="90" time="0">WindowOpen</animation>
 	</control>

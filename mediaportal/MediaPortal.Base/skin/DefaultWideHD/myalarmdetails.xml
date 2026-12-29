@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>50901</id>
+  <defaultcontrol>3</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <define>#header.label:#MyAlarm.Translation.AlarmDetails.Label</define>
+  <define>#header.image:alarm_logo.png</define>
+  <controls>
+    <control>
+      <description>BG</description>
+      <type>image</type>
+      <id>0</id>
+      <width>720</width>
+      <height>576</height>
+      <texture>background.png</texture>
+      <colorkey>0</colorkey>
+      <colordiffuse>ffffffff</colordiffuse>
+    </control>
+    <control>
+      <description>logo</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>250</posX>
+      <posY>20</posY>
+      <texture>#header.image</texture>
+      <colorkey>0</colorkey>
+      <colordiffuse>ffffffff</colordiffuse>
+    </control>
+    <control>
+      <description>Title of window</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>20</posX>
+      <posY>20</posY>
+      <label>#header.label</label>
+      <font>font12</font>
+      <textcolor>77ffffff</textcolor>
+    </control>
+
+    <import>common.time.xml</import>
+
+
+    <!--Dummy Labels for conditional visibility-->
+    <control>
+      <description>CurrentAlarm.Enabled</description>
+      <type>label</type>
+      <id>61</id>
+      <label> </label>
+      <visible>string.equals(#MyAlarm.SelectedAlarm.Enabled,True)</visible>
+    </control>
+    <control>
+      <description>CurrentAlarm.Recurring</description>
+      <type>label</type>
+      <id>62</id>
+      <label> </label>
+      <visible>string.equals(#MyAlarm.SelectedAlarm.Recurring,True)</visible>
+    </control>
+    <control>
+      <description>CurrentAlarm.Selected</description>
+      <type>label</type>
+      <id>63</id>
+      <label> </label>
+      <visible>!String.Contains(#MyAlarm.SelectedAlarm.Time.shorttime,MyAlarm.SelectedAlarm.Time.shorttime)+!String.Equals(#MyAlarm.SelectedAlarm.Time.shorttime,)+!String.Equals(#MyAlarm.SelectedAlarm.Time.shorttime, )+!String.Equals(#MyAlarm.SelectedAlarm.Time.shorttime,  )</visible>
+    </control>
+    <control>
+      <description>CurrentAlarm.Snoozed</description>
+      <type>label</type>
+      <id>64</id>
+      <label> </label>
+      <visible>!String.Contains(#MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime,MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime)+!String.Equals(#MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime,)+!String.Equals(#MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime, )+!String.Equals(#MyAlarm.SelectedAlarm.SnoozeAlarmTime.shorttime,  )</visible>
+    </control>
+
+    <control>
+      <description>Rename Button</description>
+      <type>button</type>
+      <id>3</id>
+      <label>#MyAlarm.SelectedAlarm.Name</label>
+      <posX>40</posX>
+      <posY>97</posY>
+      <onleft>3</onleft>
+      <onright>31</onright>
+      <onup>3</onup>
+      <ondown>21</ondown>
+    </control>
+
+    <control>
+      <description>enable / disabled alarm</description>
+      <type>checkmark</type>
+      <id>21</id>
+      <label>852</label>
+      <!--
+      <label>#MyAlarm.Translation.Enabled.Label</label>
+      -->
+      <posX>60</posX>
+      <posY>137</posY>
+      <onleft>21</onleft>
+      <!--<onright>21</onright>-->
+      <onup>3</onup>
+      <ondown>22</ondown>
+    </control>
+
+    <control>
+      <description>once / recurring alarm</description>
+      <type>checkmark</type>
+      <id>22</id>
+      <label>870</label>
+      <!--
+      <label>#MyAlarm.Translation.Recurring.Label</label>
+      -->
+      <posX>60</posX>
+      <posY>177</posY>
+      <onleft>22</onleft>
+      <!--<onright>21</onright>-->
+      <onup>21</onup>
+      <ondown>24</ondown>
+    </control>
+    <control>
+      <description>fade in volume</description>
+      <type>checkmark</type>
+      <id>24</id>
+      <label>860</label>
+      <!--
+      <label>#MyAlarm.Translation.FadeInVolume.Label</label>
+      -->
+      <posX>60</posX>
+      <posY>217</posY>
+      <onleft>24</onleft>
+      <!--<onright>21</onright>-->
+      <onup>22</onup>
+      <ondown>23</ondown>
+    </control>
+    <control>
+      <description>wake up pc</description>
+      <type>checkmark</type>
+      <id>23</id>
+      <label>871</label>
+      <!--
+      <label>#MyAlarm.Translation.FadeInVolume.Label</label>
+      -->
+      <posX>60</posX>
+      <posY>257</posY>
+      <onleft>23</onleft>
+      <!--<onright>21</onright>-->
+      <onup>24</onup>
+      <ondown>25</ondown>
+    </control>
+
+    <control>
+      <description>Media Type</description>
+      <type>button</type>
+      <id>25</id>
+      <label>#MyAlarm.SelectedAlarm.MediaType.localized</label>
+      <posX>40</posX>
+      <posY>297</posY>
+      <onleft>25</onleft>
+      <!--<onright>21</onright>-->
+      <onup>23</onup>
+      <ondown>5</ondown>
+    </control>
+    <control>
+      <description>Media Type</description>
+      <type>label</type>
+      <id>0</id>
+      <label>#MyAlarm.SelectedAlarm.Sound</label>
+      <posX>270</posX>
+      <posY>297</posY>
+      <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,File)</visible>
+    </control>
+    <control>
+      <description>Media Type</description>
+      <type>label</type>
+      <id>0</id>
+      <label>#MyAlarm.SelectedAlarm.Playlist</label>
+      <posX>270</posX>
+      <posY>297</posY>
+      <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Playlist)</visible>
+    </control>
+    <control>
+      <description>Media Type</description>
+      <type>label</type>
+      <id>0</id>
+      <label>#MyAlarm.SelectedAlarm.Message</label>
+      <posX>270</posX>
+      <posY>297</posY>
+      <visible>string.equals(#MyAlarm.SelectedAlarm.MediaType.id,Message)</visible>
+    </control>
+
+
+    <!--Time Controls-->
+    <control>
+      <description>Time</description>
+      <type>label</type>
+      <posX>270</posX>
+      <posY>137</posY>
+      <label>#MyAlarm.Translation.AlarmTime.Label</label>
+    </control>
+    <control>
+      <description>alarm time hours</description>
+      <type>spincontrol</type>
+      <spintype>int</spintype>
+      <orientation>vertical</orientation>
+      <digits>2</digits>
+      <id>31</id>
+      <posX>400</posX>
+      <posY>140</posY>
+      <onleft>3</onleft>
+      <onright>32</onright>
+      <onup>31</onup>
+      <!--<ondown>8</ondown>-->
+      <showrange>no</showrange>
+      <textureUp>arrow_round_up_nofocus.png</textureUp>
+      <textureDown>arrow_round_down_nofocus.png</textureDown>
+      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+    </control>
+    <control>
+      <description>alarm time minutes</description>
+      <type>spincontrol</type>
+      <spintype>int</spintype>
+      <orientation>vertical</orientation>
+      <digits>2</digits>
+      <id>32</id>
+      <posX>450</posX>
+      <posY>140</posY>
+      <onleft>31</onleft>
+      <onright>32</onright>
+      <onup>32</onup>
+      <!--<ondown>16</ondown>-->
+      <showrange>no</showrange>
+      <textureUp>arrow_round_up_nofocus.png</textureUp>
+      <textureDown>arrow_round_down_nofocus.png</textureDown>
+      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+    </control>
+
+
+    <!--Date controls for OnceAlarm-->
+    <control>
+      <description>Date</description>
+      <type>label</type>
+      <posX>270</posX>
+      <posY>177</posY>
+      <label>#MyAlarm.Translation.AlarmDate.Label</label>
+      <visible>!Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>DD</description>
+      <type>spincontrol</type>
+      <spintype>int</spintype>
+      <orientation>vertical</orientation>
+      <digits>2</digits>
+      <id>33</id>
+      <posX>400</posX>
+      <posY>180</posY>
+      <onleft>3</onleft>
+      <onright>34</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <showrange>no</showrange>
+      <textureUp>arrow_round_up_nofocus.png</textureUp>
+      <textureDown>arrow_round_down_nofocus.png</textureDown>
+      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+      <visible>!Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>MM</description>
+      <type>spincontrol</type>
+      <spintype>int</spintype>
+      <orientation>vertical</orientation>
+      <digits>2</digits>
+      <id>34</id>
+      <posX>450</posX>
+      <posY>180</posY>
+      <onleft>33</onleft>
+      <onright>35</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <showrange>no</showrange>
+      <textureUp>arrow_round_up_nofocus.png</textureUp>
+      <textureDown>arrow_round_down_nofocus.png</textureDown>
+      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+      <visible>!Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>YYYY</description>
+      <type>spincontrol</type>
+      <spintype>int</spintype>
+      <orientation>vertical</orientation>
+      <digits>4</digits>
+      <id>35</id>
+      <posX>500</posX>
+      <posY>180</posY>
+      <onleft>34</onleft>
+      <onright>35</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <showrange>no</showrange>
+      <textureUp>arrow_round_up_nofocus.png</textureUp>
+      <textureDown>arrow_round_down_nofocus.png</textureDown>
+      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+      <visible>!Control.IsVisible(62)</visible>
+    </control>
+
+
+    <!--Day controls for RecurringAlarm-->
+    <control>
+      <description>Enabled Days</description>
+      <type>label</type>
+      <posX>270</posX>
+      <posY>180</posY>
+      <label>#MyAlarm.Translation.EnabledOnTheseDays.Label</label>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Monday checkbox</description>
+      <type>checkmark</type>
+      <id>10</id>
+      <posX>270</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>657</label>
+      <onleft>3</onleft>
+      <onright>11</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Tuesday checkbox</description>
+      <type>checkmark</type>
+      <id>11</id>
+      <posX>335</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>658</label>
+      <onleft>10</onleft>
+      <onright>12</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Wednesday checkbox</description>
+      <type>checkmark</type>
+      <id>12</id>
+      <posX>400</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>659</label>
+      <onleft>11</onleft>
+      <onright>13</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Thursday checkbox</description>
+      <type>checkmark</type>
+      <id>13</id>
+      <posX>465</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>660</label>
+      <onleft>12</onleft>
+      <onright>14</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Friday checkbox</description>
+      <type>checkmark</type>
+      <id>14</id>
+      <posX>530</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>661</label>
+      <onleft>13</onleft>
+      <onright>15</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Saturday checkbox</description>
+      <type>checkmark</type>
+      <id>15</id>
+      <posX>585</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>662</label>
+      <onleft>14</onleft>
+      <onright>16</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+    <control>
+      <description>Sunday checkbox</description>
+      <type>checkmark</type>
+      <id>16</id>
+      <posX>645</posX>
+      <posY>210</posY>
+      <width>50</width>
+      <height>20</height>
+      <label>663</label>
+      <onleft>15</onleft>
+      <onright>16</onright>
+      <onup>31</onup>
+      <ondown>20</ondown>
+      <visible>Control.IsVisible(62)</visible>
+    </control>
+
+    <control>
+      <description>Save Button</description>
+      <type>button</type>
+      <id>5</id>
+      <label>#MyAlarm.Translation.SaveAlarm.Label</label>
+      <posX>40</posX>
+      <posY>347</posY>
+      <width>250</width>
+      <onleft>4</onleft>
+      <onright>6</onright>
+      <onup>25</onup>
+      <ondown>5</ondown>
+    </control>
+    <control>
+      <description>Cancel Button</description>
+      <type>button</type>
+      <id>6</id>
+      <label>#MyAlarm.Translation.CancelAlarm.Label</label>
+      <posX>310</posX>
+      <posY>347</posY>
+      <width>250</width>
+      <onleft>5</onleft>
+      <onright>4</onright>
+      <onup>25</onup>
+      <ondown>6</ondown>
+    </control>
+    <control>
+      <description>Delete Button</description>
+      <type>button</type>
+      <id>4</id>
+      <label>#MyAlarm.Translation.DeleteAlarm.Label</label>
+      <posX>570</posX>
+      <posY>347</posY>
+      <width>250</width>
+      <onleft>6</onleft>
+      <onright>5</onright>
+      <onup>25</onup>
+      <ondown>4</ondown>
+    </control>
+
+  </controls>
+</window>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--version="1.0" encoding="utf-8"-->
+<window>
+  <id>87359</id>
+  <defaultcontrol>71</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <disabletopbar>no</disabletopbar>
+  <define>#header.label:Importer</define>
+  <define>#currentmodule:MySports Importer</define>
+  <controls>
+    <control>
+      <description>BG</description>
+      <type>image</type>
+      <id>1</id>
+      <texture>BH Sports.jpg</texture>
+      <width>1920</width>
+      <height>1080</height>
+      <visible>!string.equals(#MySports.Fanart,'')</visible>
+      <colordiffuse>ffffffff</colordiffuse>
+    </control>
+    <control>
+      <description>Fanart</description>
+      <type>image</type>
+      <id>1</id>
+      <texture>#MySports.Fanart</texture>
+      <width>1920</width>
+      <height>1080</height>
+    </control>
+    <control>
+      <description>background top overlay</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>405</height>
+      <texture>overlay_top.png</texture>
+      <colordiffuse>ccffffff</colordiffuse>
+    </control>
+    <control>
+      <description>background selecteditem</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>-20</posX>
+      <posY>97</posY>
+      <width>2025</width>
+      <height>90</height>
+      <texture>general_overlay_selecteditem.png</texture>
+      <colordiffuse>bbffffff</colordiffuse>
+    </control>
+    <control>
+      <description>General Overlay</description>
+      <id>0</id>
+      <type>image</type>
+      <posX>0</posX>
+      <posY>45</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>general_overlay.png</texture>
+    </control>
+    <control>
+      <type>label</type>
+      <id>1</id>
+      <posX>45</posX>
+      <posY>60</posY>
+      <label>#header.label</label>
+      <font>Label</font>
+      <align>left</align>
+      <textcolor>ff6FAFE1</textcolor>
+    </control>
+    <control>
+      <description>Overlay text right</description>
+      <id>0</id>
+      <type>image</type>
+      <posX>90</posX>
+      <posY>234</posY>
+      <width>825</width>
+      <height>699</height>
+      <texture mask="picturethumbmask.png">black.png</texture>
+      <colordiffuse>60ffffff</colordiffuse>
+    </control>
+    <!--control>
+      <description>Selected item Label</description>
+      <type>fadelabel</type>
+      <id>1</id>
+      <posX>0</posX>
+      <posY>143</posY>
+      <width>1920</width>
+      <label>#MySports.Importer.Name</label>
+      <font>font14</font>
+      <align>center</align>
+      <textcolor>ff6FAFE1</textcolor>
+    </control-->
+    
+    <control>
+      <type>actiongroup</type>
+      <description>action menu</description>
+      <defaultcontrol>74</defaultcontrol>
+      <onexit>71</onexit>
+      <buttonX>0</buttonX>
+      <buttonY>-60</buttonY>
+      <buttonwidth>159</buttonwidth>
+      <buttonheight>1080</buttonheight>
+      <textureFocus>-</textureFocus>
+      <textureNoFocus>Action_nofocus.png</textureNoFocus>
+      <width>412</width>
+      <height>1080</height>
+      <dimColor>00ffffff</dimColor>
+      <control>
+        <type>image</type>
+        <id>0</id>
+        <width>1920</width>
+        <height>1080</height>
+        <texture>white.png</texture>
+        <colordiffuse>50005eef</colordiffuse>
+      </control>
+      <control>
+        <type>image</type>
+        <posX>39</posX>
+        <posY>117</posY>
+        <width>480</width>
+        <height>886</height>
+        <texture>Backslide.png</texture>
+        <colorDiffuse>fffffffff</colorDiffuse>
+        <visible>!Control.HasFocus(71)</visible>
+        <animation effect="slide" time="70" start="-300,0" reversible="false">visible</animation>
+        <animation effect="slide" time="70" end="-300,0" reversible="false">hidden</animation>
+      </control>
+      <control>
+        <description>group element</description>
+        <type>group</type>
+        <animation effect="slide" time="70" start="-300,0" reversible="false">visible</animation>
+        <animation effect="slide" time="70" end="-300,0" reversible="false">hidden</animation>
+        <layout>StackLayout(0, Vertical, true)</layout>
+        <posX>75</posX>
+        <posY>181</posY>
+        <visible>!Control.HasFocus(71)</visible>
+        <control>
+          <description>Local view</description>
+          <type>button</type>
+          <id>74</id>
+          <label>Local view</label>
+          <hyperlink>87358</hyperlink>
+          <onup>73</onup>
+          <ondown>72</ondown>
+          <onleft>71</onleft>
+          <onright>71</onright>
+        </control>
+        <control>
+          <description>Add Folders button</description>
+          <type>button</type>
+          <id>72</id>
+          <label>Add folder</label>
+          <onup>74</onup>
+          <ondown>73</ondown>
+          <onleft>71</onleft>
+          <onright>71</onright>
+        </control>
+        <control>
+          <description>Remove Folders button</description>
+          <type>button</type>
+          <id>73</id>
+          <label>Remove Folder</label>
+          <onup>72</onup>
+          <ondown>74</ondown>
+          <onleft>71</onleft>
+          <onright>71</onright>
+        </control>
+      </control>
+    </control>
+    <control>
+      <description>List</description>
+      <type>listcontrol</type>
+      <id>71</id>
+      <posX>120</posX>
+      <posY>375</posY>
+      <width>1350</width>
+      <height>525</height>
+      <textXOff>0</textXOff>
+      <textXOff2>1575</textXOff2>
+      <textXOff3>90</textXOff3>
+      <PinIconXOff>0</PinIconXOff>
+      <scrollOffset>2</scrollOffset>
+      <onup>71</onup>
+      <ondown>71</ondown>
+      <onleft>74</onleft>
+      <onright>74</onright>
+    </control>
+    <import>common.window.xml</import>
+    <import>common.time.xml</import>
+  </controls>
+</window>
+<!--Checksum:5e07f09b7dd8095e1d56dd227d3fd170-->

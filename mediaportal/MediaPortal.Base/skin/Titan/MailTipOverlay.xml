@@ -1,0 +1,111 @@
+﻿<window>
+  <id>79700</id>
+  <defaultcontrol>0</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+      <colordiffuse>e0000000</colordiffuse>
+    </control>
+    <control>
+      <description>subject</description>
+      <type>fadelabel</type>
+      <id>10</id>
+      <posX>80</posX>
+      <posY>50</posY>
+      <width>1660</width>
+      <height>50</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailSubject</label>
+    </control>
+    <control>
+      <description>provider image</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>1760</posX>
+      <posY>50</posY>
+      <width>48</width>
+      <height>48</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#MailTip.MailboxProviderImage</texture>
+    </control>
+    <control>
+      <description>mail meta</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>104</posY>
+      <width>1720</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailSender, #MailTip.MailDate #MailTip.MailTime, #MailTip.TranslationPriority: #MailTip.MailPriority (#MailTip.MailSize)</label>
+    </control>
+    <control>
+      <description>mail text</description>
+      <type>textboxscrollup</type>
+      <id>10</id>
+      <posX>80</posX>
+      <posY>144</posY>
+      <width>1720</width>
+      <height>790</height>
+      <font>font11</font>
+      <textcolor>e0ffffff</textcolor>
+      <align>left</align>
+      <scrollStartDelaySec>3600</scrollStartDelaySec>
+      <label>#MailTip.MailText</label>
+    </control>
+    <control>
+      <description>attachments</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>948</posY>
+      <width>1720</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>ffd8963c</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailAttachment #MailTip.TranslationAttachment</label>
+      <visible>!string.equals(#MailTip.MailAttachment,0)</visible>
+    </control>
+    <control>
+      <description>no attachments</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>948</posY>
+      <width>1720</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.TranslationNoAttachment</label>
+      <visible>string.equals(#MailTip.MailAttachment,0)</visible>
+    </control>
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>1010</posY>
+      <width>1720</width>
+      <height>36</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>BACK: zurück</label>
+    </control>
+  </controls>
+</window>
+

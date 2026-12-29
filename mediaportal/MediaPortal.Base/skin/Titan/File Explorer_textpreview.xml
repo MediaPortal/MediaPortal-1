@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<window>
+  <id>557312</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <controls>
+	<control>
+		<description>BG</description>
+		<type>image</type>
+		<id>1</id>
+		<width>1920</width>
+		<height>1080</height>
+	</control>
+    
+		<!--            :: Overlays ::            -->	
+
+    
+    <import>common.time.xml</import>
+    
+    <control>
+      <type>textbox</type>
+      <id>2</id>
+      <posX>264</posX>
+      <posY>156</posY>
+      <width>1600</width>
+      <height>800</height>
+      <font>TitanLight12</font>
+      <spinPosX>1690</spinPosX>
+      <spinPosY>950</spinPosY>
+      <spinWidth>36</spinWidth>
+      <spinHeight>37</spinHeight>
+      <spinAlign>right</spinAlign>
+      <spinColor>FF6aa5cb</spinColor>
+      <animation effect="fade" time="250" delay="0">WindowOpen</animation>
+      <animation effect="fade" time="250" delay="0">WindowClose</animation>
+    </control>
+  </controls>
+</window>

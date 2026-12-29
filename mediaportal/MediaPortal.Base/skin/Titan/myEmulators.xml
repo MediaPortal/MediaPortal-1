@@ -1,0 +1,236 @@
+﻿<!-- Titan skin layout for My Emulators -->
+
+<window>
+  <id>50910</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <define>#header.label:</define>
+  <define>#header.hover:hover_myEmulators.png</define>
+  <define>#header.image:</define>
+  <controls>
+    <import>common.window.xml</import>
+    <import>common.time.xml</import>
+
+    <!-- Plugin header (set by My Emulators to its configured menu name) -->
+    <control>
+      <description>Header</description>
+      <type>label</type>
+      <id>9</id>
+      <posX>144</posX>
+      <posY>40</posY>
+      <font>font16</font>
+      <align>left</align>
+      <textcolor>White</textcolor>
+    </control>
+
+    <!-- Side buttons -->
+    <control>
+      <description>Side menu</description>
+      <type>group</type>
+      <posX>80</posX>
+      <posY>250</posY>
+      <width>420</width>
+      <height>430</height>
+      <layout>StackLayout</layout>
+      <control Style="SettingsButton">
+        <description>View-As button</description>
+        <type>button</type>
+        <id>10</id>
+        <label>100</label>
+        <onleft>10</onleft>
+        <onright>50</onright>
+        <onup>10</onup>
+        <ondown>11</ondown>
+      </control>
+      <control Style="SettingsButton">
+        <description>Most played</description>
+        <type>button</type>
+        <id>11</id>
+        <label>Most played</label>
+        <onleft>11</onleft>
+        <onright>50</onright>
+        <onup>10</onup>
+        <ondown>12</ondown>
+      </control>
+      <control Style="SettingsButton">
+        <description>Recently played</description>
+        <type>button</type>
+        <id>12</id>
+        <label>Recently played</label>
+        <onleft>12</onleft>
+        <onright>50</onright>
+        <onup>11</onup>
+        <ondown>13</ondown>
+      </control>
+      <control Style="SettingsButton">
+        <description>Top graded</description>
+        <type>button</type>
+        <id>13</id>
+        <label>Top graded</label>
+        <onleft>13</onleft>
+        <onright>50</onright>
+        <onup>12</onup>
+        <ondown>13</ondown>
+      </control>
+    </control>
+
+    <!-- Emulator / ROM list -->
+    <control>
+      <description>Emulator and ROM list</description>
+      <type>facadeview</type>
+      <id>50</id>
+      <posX>540</posX>
+      <posY>170</posY>
+      <width>1320</width>
+      <height>760</height>
+      <control>
+        <description>listcontrol</description>
+        <type>listcontrol</type>
+        <id>50</id>
+        <scrollOffset>2</scrollOffset>
+        <onleft>10</onleft>
+        <onright>50</onright>
+      </control>
+      <control>
+        <description>Thumbnail Panel</description>
+        <type>thumbnailpanel</type>
+        <id>50</id>
+        <scrollOffset>1</scrollOffset>
+        <onleft>10</onleft>
+        <onright>50</onright>
+      </control>
+      <control>
+        <description>Filmstrip view</description>
+        <type>filmstrip</type>
+        <id>50</id>
+        <onleft>10</onleft>
+        <onright>50</onright>
+        <onup>50</onup>
+        <ondown>50</ondown>
+      </control>
+      <control>
+        <description>playlist listcontrol</description>
+        <type>playlistcontrol</type>
+        <id>50</id>
+        <scrollOffset>1</scrollOffset>
+        <onleft>10</onleft>
+        <onright>50</onright>
+      </control>
+    </control>
+
+    <!-- Description of selected game -->
+    <control>
+      <description>Description</description>
+      <type>textboxscrollup</type>
+      <id>40</id>
+      <posX>80</posX>
+      <posY>710</posY>
+      <width>420</width>
+      <height>250</height>
+      <font>font11</font>
+      <textcolor>White</textcolor>
+    </control>
+
+    <!-- Grade stars (plugin assigns Media\stargood.png) -->
+    <control>
+      <description>star image 1</description>
+      <type>image</type>
+      <id>101</id>
+      <posX>1380</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 2</description>
+      <type>image</type>
+      <id>102</id>
+      <posX>1418</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 3</description>
+      <type>image</type>
+      <id>103</id>
+      <posX>1456</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 4</description>
+      <type>image</type>
+      <id>104</id>
+      <posX>1494</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 5</description>
+      <type>image</type>
+      <id>105</id>
+      <posX>1532</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 6</description>
+      <type>image</type>
+      <id>106</id>
+      <posX>1570</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 7</description>
+      <type>image</type>
+      <id>107</id>
+      <posX>1608</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 8</description>
+      <type>image</type>
+      <id>108</id>
+      <posX>1646</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 9</description>
+      <type>image</type>
+      <id>109</id>
+      <posX>1684</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+    <control>
+      <description>star image 10</description>
+      <type>image</type>
+      <id>110</id>
+      <posX>1722</posX>
+      <posY>50</posY>
+      <width>32</width>
+      <height>32</height>
+      <texture></texture>
+    </control>
+  </controls>
+</window>

@@ -39,7 +39,7 @@
     <posY>225</posY>
     <width>923</width>
     <height>778</height>
-    <texture>tetris\border.png</texture>
+    <texture>black.png</texture>
 		<animation effect="fade" time="250">WindowOpen</animation>
 		<animation effect="fade" time="250">WindowClose</animation>
 	</control>

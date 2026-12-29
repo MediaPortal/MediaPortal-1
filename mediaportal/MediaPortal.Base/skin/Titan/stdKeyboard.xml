@@ -79,5 +79,15 @@
 			<keySelFontColor>FFffffff</keySelFontColor>
 			<keyDisabledFontColor>FF808080</keyDisabledFontColor>
 		</control>
+    <control>
+      <description>keyboard background (compatibility control; hidden by default)</description>
+      <type>image</type>
+      <id>2</id>
+      <posX>-2000</posX>
+      <posY>-2000</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
 	</controls>
 </window>

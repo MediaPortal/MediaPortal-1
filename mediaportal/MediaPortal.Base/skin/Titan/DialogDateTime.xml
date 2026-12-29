@@ -8,8 +8,8 @@
 	<control>
 		<type>image</type>
 		<id>0</id>
-		<width>1366</width>
-		<height>768</height>
+		<width>1920</width>
+		<height>1080</height>
 		<texture>black.bmp</texture>
 		<colordiffuse>60ffffff</colordiffuse>
 	</control>
@@ -18,10 +18,10 @@
 		<description>background image</description>
 		<type>image</type>
 		<id>0</id>
-		<posX>186</posX>
-		<width>970</width>
-		<height>345</height>
-		<posY>193</posY>
+		<posX>261</posX>
+		<width>1363</width>
+		<height>485</height>
+		<posY>271</posY>
 		<texture>dialog_schedule_rec.png</texture>
 		<animation effect="fade" time="250">WindowOpen</animation>
 		<animation effect="fade" time="250">WindowClose</animation>
@@ -31,8 +31,8 @@
 		<description>Channel</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>266</posX>
-		<posY>283</posY>
+		<posX>374</posX>
+		<posY>398</posY>
 		<label>602</label>
 		<font>font12</font>
 		<textcolor>FFB2D4F5</textcolor>
@@ -44,8 +44,8 @@
 		<description>Channel Select</description>
 		<type>spincontrol</type>
 		<id>1</id>
-		<posX>426</posX>
-		<posY>287</posY>
+		<posX>599</posX>
+		<posY>404</posY>
 		<showrange>no</showrange>
 		<digits>3</digits>
 		<onup>12</onup>
@@ -61,8 +61,8 @@
 		<description>Start Date/Time</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>266</posX>
-		<posY>325</posY>
+		<posX>374</posX>
+		<posY>457</posY>
 		<label>633</label>
 		<font>font12</font>
 		<textcolor>FFB2D4F5</textcolor>
@@ -74,8 +74,8 @@
 		<description>Time</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>266</posX>
-		<posY>350</posY>
+		<posX>374</posX>
+		<posY>492</posY>
 		<label>635</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -90,8 +90,8 @@
 		<orientation>vertical</orientation>
 		<digits>2</digits>
 		<id>2</id>
-		<posX>302</posX>
-		<posY>381</posY>
+		<posX>424</posX>
+		<posY>536</posY>
 		<showrange>no</showrange>
 		<onup>1</onup>
 		<ondown>4</ondown>
@@ -113,8 +113,8 @@
 		<orientation>vertical</orientation>
 		<digits>2</digits>
 		<id>3</id>
-		<posX>391</posX>
-		<posY>381</posY>
+		<posX>550</posX>
+		<posY>536</posY>
 		<showrange>no</showrange>
 		<onup>2</onup>
 		<ondown>4</ondown>
@@ -133,8 +133,8 @@
 		<description>Date</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>266</posX>
-		<posY>412</posY>
+		<posX>374</posX>
+		<posY>579</posY>
 		<label>636</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -148,8 +148,8 @@
 		<spintype>int</spintype>
 		<orientation>vertical</orientation>
 		<id>4</id>
-		<posX>302</posX>
-		<posY>450</posY>
+		<posX>424</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>2</onup>
 		<ondown>7</ondown>
@@ -170,8 +170,8 @@
 		<spintype>int</spintype>
 		<orientation>vertical</orientation>
 		<id>5</id>
-		<posX>391</posX>
-		<posY>450</posY>
+		<posX>550</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>2</onup>
 		<ondown>7</ondown>
@@ -193,8 +193,8 @@
 		<digits>4</digits>
 		<orientation>vertical</orientation>
 		<id>6</id>
-		<posX>480</posX>
-		<posY>450</posY>
+		<posX>675</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>2</onup>
 		<ondown>7</ondown>
@@ -213,8 +213,8 @@
 		<description>End Date/Time</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>640</posX>
-		<posY>325</posY>
+		<posX>900</posX>
+		<posY>457</posY>
 		<label>634</label>
 		<font>font12</font>
 		<textcolor>FFB2D4F5</textcolor>
@@ -226,8 +226,8 @@
 		<description>Time</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>640</posX>
-		<posY>350</posY>
+		<posX>900</posX>
+		<posY>492</posY>
 		<label>635</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -242,8 +242,8 @@
 		<orientation>vertical</orientation>
 		<digits>2</digits>
 		<id>7</id>
-		<posX>675</posX>
-		<posY>381</posY>
+		<posX>949</posX>
+		<posY>536</posY>
 		<showrange>no</showrange>
 		<onup>4</onup>
 		<ondown>9</ondown>
@@ -265,8 +265,8 @@
 		<orientation>vertical</orientation>
 		<digits>2</digits>
 		<id>8</id>
-		<posX>764</posX>
-		<posY>381</posY>
+		<posX>1074</posX>
+		<posY>536</posY>
 		<showrange>no</showrange>
 		<onup>4</onup>
 		<ondown>9</ondown>
@@ -285,8 +285,8 @@
 		<description>Date</description>
 		<type>label</type>
 		<id>0</id>
-		<posX>640</posX>
-		<posY>412</posY>
+		<posX>900</posX>
+		<posY>579</posY>
 		<label>636</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>
@@ -300,8 +300,8 @@
 		<spintype>int</spintype>
 		<orientation>vertical</orientation>
 		<id>9</id>
-		<posX>675</posX>
-		<posY>450</posY>
+		<posX>949</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>7</onup>
 		<ondown>12</ondown>
@@ -322,8 +322,8 @@
 		<spintype>int</spintype>
 		<orientation>vertical</orientation>
 		<id>10</id>
-		<posX>764</posX>
-		<posY>450</posY>
+		<posX>1074</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>7</onup>
 		<ondown>12</ondown>
@@ -345,8 +345,8 @@
 		<digits>4</digits>
 		<orientation>vertical</orientation>
 		<id>11</id>
-		<posX>853</posX>
-		<posY>450</posY>
+		<posX>1199</posX>
+		<posY>633</posY>
 		<showrange>no</showrange>
 		<onup>7</onup>
 		<ondown>12</ondown>
@@ -365,10 +365,10 @@
 		<description>OK button</description>
 		<type>button</type>
 		<id>12</id>
-		<posX>1018</posX>
-		<posY>229</posY>
-		<width>73</width>
-		<height>63</height>
+		<posX>1431</posX>
+		<posY>322</posY>
+		<width>103</width>
+		<height>89</height>
 		<textureFocus>dialogue_ok_focus.png</textureFocus>
 		<textureNoFocus>dialogue_ok_nofocus.png</textureNoFocus>
 		<label>-</label>
@@ -384,8 +384,8 @@
 		<description>dialog Heading</description>
 		<type>label</type>
 		<id>13</id>
-		<posX>266</posX>
-		<posY>237</posY>
+		<posX>374</posX>
+		<posY>333</posY>
 		<label>0</label>
 		<font>font12</font>
 		<textcolor>FFFFFFFF</textcolor>

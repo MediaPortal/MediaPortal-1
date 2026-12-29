@@ -879,5 +879,45 @@
       <visible>no</visible>
       <keepaspectratio>yes</keepaspectratio>
     </control>
+      <control>
+      <description>compat stub 22</description>
+      <type>image</type>
+      <id>22</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>compat stub 2002</description>
+      <type>image</type>
+      <id>2002</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>compat stub 2003</description>
+      <type>image</type>
+      <id>2003</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>compat stub 2012</description>
+      <type>image</type>
+      <id>2012</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
   </controls>
 </window>

@@ -50,6 +50,18 @@
 
   <import>common.default.background.xml</import>
 
+  <control>
+    <description>basichome backdrop dim</description>
+    <type>image</type>
+    <id>0</id>
+    <posX>0</posX>
+    <posY>0</posY>
+    <width>1920</width>
+    <height>1080</height>
+    <texture>semi_trans_back_general_menu.png</texture>
+    <colordiffuse>66ffffff</colordiffuse>
+  </control>
+
   <!-- :::::::::: DUMMY ::::::::::  -->
 
   <include>BasicHome.Fanart\P0.L00.Fanart.xml</include>   
@@ -323,6 +335,10 @@
     <animation effect="fade" time="250">WindowOpen</animation>
     <animation effect="fade" time="250">WindowClose</animation>
   </control>      
+
+  <!--            :: TITAN PULSE ::            -->
+
+  <include>BasicHome.Main.Pulse.xml</include>
 
   <!--            :: RSS ::            -->
 

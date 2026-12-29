@@ -25,7 +25,7 @@
 			<posX>-2000</posX>
 			<type>button</type>
 			<id>998</id>
-			<label>-</label>
+			<label></label>
 			<textureFocus>osd_info_button_focus.png</textureFocus>
 			<textureNoFocus>osd_info_button_nofocus.png</textureNoFocus>
 			<onup>998</onup>
@@ -630,8 +630,8 @@
       <textureNoFocus>osd_sub_button_nofocus.png</textureNoFocus>
       <textureCheckmark>osd_sub_button_focus.png</textureCheckmark>
       <textureCheckmarkNoFocus>osd_sub_button_nofocus.png</textureCheckmarkNoFocus> 
-			<label>-</label>
-			<font>-</font>
+			<label></label>
+			<font>font12</font>
 			<onleft>995</onleft>
 			<onright>221</onright>
 			<onup>218</onup>
@@ -659,8 +659,8 @@
       <textureNoFocus>osd_audio_button_nofocus.png</textureNoFocus>
       <textureCheckmark>osd_audio_button_focus.png</textureCheckmark>
       <textureCheckmarkNoFocus>osd_audio_button_nofocus.png</textureCheckmarkNoFocus> 
-			<label>-</label>
-			<font>-</font>
+			<label></label>
+			<font>font12</font>
 	  </control>
 	   
 		<control>
@@ -680,8 +680,8 @@
       <textureNoFocus>osd_video_button_nofocus.png</textureNoFocus>
       <textureCheckmark>osd_video_button_focus.png</textureCheckmark>
       <textureCheckmarkNoFocus>osd_video_button_nofocus.png</textureCheckmarkNoFocus> 
-	    <label>-</label>
-	    <font>-</font>
+	    <label></label>
+	    <font>font12</font>
 	    <onleft>995</onleft>
 	    <onright>221</onright>
 	    <onup>220</onup>
@@ -694,7 +694,7 @@
 			<posX>1498</posX>
 			<type>button</type>
 			<id>995</id>
-			<label>-</label>
+			<label></label>
 			<textureFocus>osd_info_button_focus.png</textureFocus>
 			<textureNoFocus>osd_info_button_nofocus.png</textureNoFocus>
 			<onup>995</onup>
@@ -742,8 +742,8 @@
       <textureNoFocus>-</textureNoFocus>
       <textureCheckmark>-</textureCheckmark>
       <textureCheckmarkNoFocus>-</textureCheckmarkNoFocus>
-	    <label>-</label>
-	    <font>-</font>
+	    <label></label>
+	    <font>font12</font>
 	    <onleft>213</onleft>
 	    <onright>218</onright>
 	    <onup>215</onup>

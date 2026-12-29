@@ -1109,5 +1109,38 @@
       <label>DST End: #WorldClock.AdditionalClock5DaylightEndDateTime</label>
       <visible>!string.equals(#WorldClock.AdditionalClock5DaylightEndDateTime, )</visible>
     </control>
+    <control>
+      <description>compatibility stub: headerLabel</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+      <label></label>
+    </control>
+    <control>
+      <description>compatibility stub: footerLabel</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+      <label></label>
+    </control>
+    <control>
+      <description>compatibility stub: profileLabel</description>
+      <type>label</type>
+      <id>6</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+      <label></label>
+    </control>
   </controls>
 </window>

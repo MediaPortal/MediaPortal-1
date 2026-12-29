@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+This file should contain the hidden menu
+-->
+<window>
+  <controls>
+       <control>
+         <type>actiongroup</type>
+         <description>action menu</description>
+         <defaultcontrol>202</defaultcontrol>
+         <onexit>50</onexit>
+         <buttonX>0</buttonX>
+         <buttonY>0</buttonY>
+         <buttonwidth>106</buttonwidth>
+         <buttonheight>720</buttonheight>
+         <textureFocus>-</textureFocus>
+         <textureNoFocus>-</textureNoFocus>
+         <width>568</width>
+         <height>900</height>
+         <dimColor>00ffffff</dimColor>
+         <control>
+            <type>image</type>
+            <posX>26</posX>
+            <posY>49</posY>
+            <width>367</width>
+            <height>591</height>
+            <texture>Backslide.png</texture>
+            <colorDiffuse>fffffffff</colorDiffuse>
+            <visible>!control.hasfocus(50)+!control.hasfocus(912)</visible>
+            <animation effect="slide" time="250" start="-300,0" reversible="false">visible</animation>
+            <animation effect="slide" time="250" end="-300,0" reversible="false">hidden</animation>
+         </control>
+         <control>
+            <description>group element</description>
+            <type>group</type>
+            <animation effect="slide" time="250" start="-300,0" reversible="false">visible</animation>
+            <animation effect="slide" time="250" end="-300,0" reversible="false">hidden</animation>
+            <visible>!control.hasfocus(50)+!control.hasfocus(912)</visible>            
+            <control>
+               <description>button group</description>
+               <type>group</type>
+               <animation effect="slide" time="250" start="-300,0" reversible="false">visible</animation>
+               <animation effect="slide" time="250" end="-300,0" reversible="false">hidden</animation>
+               <posX>71</posX>
+               <posY>121</posY>
+               <layout>StackLayout</layout>
+               <visible>!control.hasfocus(50)+!control.hasfocus(912)</visible>
+               <control>
+                  <description>Cancel Button</description>
+                  <type>button</type>
+                  <id>202</id>
+                  <label>Cancel</label>
+                  <onup>201</onup>
+                  <ondown>203</ondown>
+                  <onleft>202</onleft>
+                  <onright>912</onright>
+               </control>
+               <control>
+                  <description>Sort</description>
+                  <type>sortbutton</type>
+                  <id>203</id>
+                  <label>Sort</label>
+                  <onup>202</onup>
+                  <ondown>204</ondown>
+                  <onleft>205</onleft>
+                  <onright>912</onright>
+               </control>
+	       <control>
+       		  <description>Status</description>
+          	  <type>button</type>
+          	  <id>204</id>
+          	  <label>Status</label>
+          	  <onup>203</onup>
+          	  <ondown>205</ondown>
+          	  <onleft>50</onleft>
+          	  <onright>912</onright>
+              </control>
+              <control>
+                  <description>About</description>
+                  <type>button</type>
+                  <id>205</id>
+                  <label>About</label>
+                  <onup>204</onup>
+                  <ondown>2</ondown>
+                  <onleft>50</onleft>
+                  <onright>912</onright>
+              </control>
+            </control>         
+         </control>
+      </control>
+  </controls>
+</window>

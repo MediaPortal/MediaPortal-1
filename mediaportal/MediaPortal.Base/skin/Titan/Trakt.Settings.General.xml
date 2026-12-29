@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>87274</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <define>#header.label:#Trakt.Translation.GeneralSettings.Label</define>
+  <define>#header.hover:hover_trakt.png</define>
+  <define>#defaultcontrol:2</define>
+  <define>#defaultcontrol.onleft:9997</define>
+  <controls>
+    <import>Trakt.Common.Background.xml</import>
+    <import>Trakt.Common.xml</import>
+    <import>common.time.xml</import>
+    <control>
+      <description>Current View</description>
+      <type>label</type>
+      <label>Trakt</label>
+      <id>0</id>
+      <posX>144</posX>
+      <posY>94</posY>
+      <align>left</align>
+      <textcolor>FFFFFFFF</textcolor>
+      <font>TitanLight12</font>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>buttons</description>
+      <type>group</type>
+      <posX>655</posX>
+      <posY>246</posY>
+      <layout>StackLayout(7, Vertical, true)</layout>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Download Fanart</description>
+        <type>checkbutton</type>
+        <id>2</id>
+        <label>#Trakt.Translation.DownloadFanart.Label</label>
+        <onright>2</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+        <onup>20</onup>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Download FullSize Fanart</description>
+        <type>checkbutton</type>
+        <id>3</id>
+        <label>#Trakt.Translation.DownloadFullSizeFanart.Label</label>
+        <onright>3</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Get Follower Requests on Startup</description>
+        <type>checkbutton</type>
+        <id>4</id>
+        <label>#Trakt.Translation.GetFollowerRequestsOnStartup.Label</label>
+        <onright>4</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Create Moving Pictures Categories</description>
+        <type>checkbutton</type>
+        <id>5</id>
+        <label>#Trakt.Translation.CreateMovingPicturesCategories.Label</label>
+        <onright>5</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Create Moving Pictures Filters</description>
+        <type>checkbutton</type>
+        <id>6</id>
+        <label>#Trakt.Translation.CreateMovingPicturesFilters.Label</label>
+        <onright>6</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Create My Films Categories</description>
+        <type>checkbutton</type>
+        <id>9</id>
+        <label>#Trakt.Translation.CreateMyFilmsCategories.Label</label>
+        <onright>9</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Show Rate Dialog On Watched</description>
+        <type>checkbutton</type>
+        <id>7</id>
+        <label>#Trakt.Translation.ShowRateDialogOnWatched.Label</label>
+        <onright>7</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Sync Ratings</description>
+        <type>checkbutton</type>
+        <id>8</id>
+        <label>#Trakt.Translation.SettingSyncRatingsName.Label</label>
+        <onright>8</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+      </control>
+      <control Style="SettingsCheckButtonLarge">
+        <description>Sync Playback/Resume Data</description>
+        <type>checkbutton</type>
+        <id>10</id>
+        <label>#Trakt.Translation.SettingSyncPlaybackName.Label</label>
+        <onright>10</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+        <ondown>20</ondown>
+      </control>
+    </control>
+
+    <control>
+      <description>buttons</description>
+      <type>group</type>
+      <posX>655</posX>
+      <posY>900</posY>
+      <dimColor>ffffffff</dimColor>
+      <layout>StackLayout(7, Vertical, true)</layout>
+      <control Style="SettingsButtonLarge">
+        <description>Start Library and Playback Sync</description>
+        <type>button</type>
+        <id>20</id>
+        <textalign>center</textalign>
+        <textYOff>0</textYOff>
+        <label>#Trakt.Translation.StartLibraryAndPlaybackSync.Label</label>
+        <onright>2</onright>
+        <onleft>#defaultcontrol.onleft</onleft>
+        <onup>10</onup>
+      </control>
+    </control>
+  </controls>
+</window>
+<!--Checksum:4f0ddfdac415b324cfb2f9e63043ed2e-->

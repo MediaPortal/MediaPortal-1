@@ -4,6 +4,7 @@
     <control>
         <description>notifier</description>
         <type>notifier</type>
+        <id>20950</id>
         <posX>30</posX>
         <posY>985</posY>
         <width>1920</width>
@@ -13,6 +14,10 @@
         <messageFont>font11</messageFont>
         <messageHeight>30</messageHeight>
         <messageOffsetY>17</messageOffsetY>
+        <messageIconOffsetX>56</messageIconOffsetX>
+        <messageIconOffsetY>12</messageIconOffsetY>
+        <messageIconWidth>38</messageIconWidth>
+        <messageIconHeight>38</messageIconHeight>
         <messageColorInformation>FF000000</messageColorInformation>
         <visualStyle>VerticalFlip</visualStyle>
         <animation effect="fade" time="250">WindowOpen</animation>

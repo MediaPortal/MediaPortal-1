@@ -1,0 +1,160 @@
+<window>
+  <id>79800</id>
+  <defaultcontrol>0</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+      <colordiffuse>e0000000</colordiffuse>
+    </control>
+    <control>
+      <description>headline image</description>
+      <type>image</type>
+      <id>11</id>
+      <posX>80</posX>
+      <posY>60</posY>
+      <width>64</width>
+      <height>64</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#MediaTip.HeadlineImage</texture>
+    </control>
+    <control>
+      <description>headline</description>
+      <type>fadelabel</type>
+      <id>10</id>
+      <posX>160</posX>
+      <posY>60</posY>
+      <width>1280</width>
+      <height>64</height>
+      <font>font16</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.Headline</label>
+    </control>
+    <control>
+      <description>file info</description>
+      <type>label</type>
+      <id>20</id>
+      <posX>160</posX>
+      <posY>132</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.FileName (#MediaTip.FileSize), #MediaTip.Date</label>
+    </control>
+
+    <control>
+      <description>track/title/album</description>
+      <type>label</type>
+      <id>21</id>
+      <posX>160</posX>
+      <posY>176</posY>
+      <width>1280</width>
+      <height>32</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.DescriptionTrack #MediaTip.Track - #MediaTip.DescriptionTitle: #MediaTip.Title, #MediaTip.DescriptionAlbum: #MediaTip.Album</label>
+    </control>
+    <control>
+      <description>artist/year</description>
+      <type>label</type>
+      <id>22</id>
+      <posX>160</posX>
+      <posY>212</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.DescriptionArtist: #MediaTip.Artist, #MediaTip.DescriptionYear: #MediaTip.Year</label>
+    </control>
+    <control>
+      <description>genre</description>
+      <type>label</type>
+      <id>23</id>
+      <posX>160</posX>
+      <posY>244</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.DescriptionGenre: #MediaTip.Genre</label>
+    </control>
+    <control>
+      <description>audio</description>
+      <type>label</type>
+      <id>24</id>
+      <posX>160</posX>
+      <posY>286</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Audio: #MediaTip.AudioCodec, #MediaTip.AudioType, #MediaTip.AudioBitRate, #MediaTip.AudioSamplingRate</label>
+    </control>
+    <control>
+      <description>video</description>
+      <type>label</type>
+      <id>26</id>
+      <posX>160</posX>
+      <posY>318</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Video: #MediaTip.VideoCodec, #MediaTip.VideoBitRate, #MediaTip.Dimension, #MediaTip.AspectRatio, #MediaTip.FrameRate</label>
+    </control>
+    <control>
+      <description>picture metadata</description>
+      <type>label</type>
+      <id>27</id>
+      <posX>160</posX>
+      <posY>350</posY>
+      <width>1280</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MediaTip.DescriptionCameraModel: #MediaTip.CameraModel, #MediaTip.DescriptionDimension: #MediaTip.Dimension, #MediaTip.DescriptionOrientation: #MediaTip.Orientation</label>
+    </control>
+
+    <control>
+      <description>cover</description>
+      <type>image</type>
+      <id>25</id>
+      <posX>1500</posX>
+      <posY>60</posY>
+      <width>340</width>
+      <height>340</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#MediaTip.Cover</texture>
+    </control>
+
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>1010</posY>
+      <width>1760</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>BACK: zurück</label>
+    </control>
+  </controls>
+</window>

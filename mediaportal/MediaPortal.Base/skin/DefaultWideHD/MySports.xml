@@ -103,12 +103,22 @@
         <posY>181</posY>
         <visible>!Control.HasFocus(50)</visible>
         <control>
+          <description>Views button</description>
+          <type>button</type>
+          <id>18</id>
+          <label>Views</label>
+          <onup>19</onup>
+          <ondown>19</ondown>
+          <onright>50</onright>
+          <onleft>50</onleft>
+        </control>
+        <control>
           <description>Schedules button</description>
           <type>button</type>
           <id>19</id>
           <label>LiveScores</label>
           <hyperlink>87354</hyperlink>
-          <onup>124</onup>
+          <onup>18</onup>
           <ondown>50</ondown>
           <onright>50</onright>
           <onleft>50</onleft>

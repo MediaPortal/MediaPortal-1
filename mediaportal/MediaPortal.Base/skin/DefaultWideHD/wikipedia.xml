@@ -123,5 +123,27 @@
       <centered>yes</centered>
       <keepaspectratio>yes</keepaspectratio>
     </control>
+    <control>
+      <description>compatibility stub: searchtermLabel</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+      <label></label>
+    </control>
+    <control>
+      <description>compatibility stub: imagedescLabel</description>
+      <type>fadelabel</type>
+      <id>5</id>
+      <posX>-10</posX>
+      <posY>-10</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+      <label></label>
+    </control>
   </controls>
 </window>

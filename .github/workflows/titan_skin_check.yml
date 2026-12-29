@@ -1,0 +1,29 @@
+name: Skin / Titan | Check
+
+on:
+  pull_request:
+    paths:
+      - 'mediaportal/MediaPortal.Base/skin/Titan/**'
+      - 'scripts/check_titan_skin.py'
+      - '.github/workflows/titan_skin_check.yml'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check Titan skin contract
+        run: python scripts/check_titan_skin.py
+      - name: Checkout TitanExtended port
+        uses: actions/checkout@v4
+        with:
+          repository: gheitmann/TitanExtended
+          # Pinned overlay so upstream changes cannot break the skin contract check
+          ref: 42a6273e4f764c03496c29b97fa67356f3a3141b
+          path: titan-extended
+      - name: Check Titan skin with TitanExtended additional parts
+        run: python scripts/check_titan_skin.py --extended titan-extended

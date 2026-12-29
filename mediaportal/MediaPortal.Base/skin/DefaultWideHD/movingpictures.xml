@@ -189,5 +189,69 @@
       <keepaspectratio>yes</keepaspectratio>
     </control>
     <include>movingpictures.technicaldetails.xml</include>
+  <control>
+        <description>compatibility stub: settingsButton</description>
+        <type>button</type>
+        <id>5</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <visible>no</visible>
+        <textureFocus>-</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <label></label>
+        <textcolor>ffffffff</textcolor>
+      </control>
+  <control>
+        <description>compatibility stub: loadingImage</description>
+        <type>image</type>
+        <id>12</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <visible>no</visible>
+        <texture>-</texture>
+      </control>
+  <control>
+        <description>compatibility stub: searchButton</description>
+        <type>button</type>
+        <id>19</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <visible>no</visible>
+        <textureFocus>-</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <label></label>
+        <textcolor>ffffffff</textcolor>
+      </control>
+  <control>
+        <description>compatibility stub: scanNewMoviesButton</description>
+        <type>button</type>
+        <id>20</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <visible>no</visible>
+        <textureFocus>-</textureFocus>
+        <textureNoFocus>-</textureNoFocus>
+        <label></label>
+        <textcolor>ffffffff</textcolor>
+      </control>
+  <control>
+        <description>compatibility stub: parentalControlsIndicator</description>
+        <type>image</type>
+        <id>16</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <visible>no</visible>
+        <texture>-</texture>
+      </control>
   </controls>
 </window>

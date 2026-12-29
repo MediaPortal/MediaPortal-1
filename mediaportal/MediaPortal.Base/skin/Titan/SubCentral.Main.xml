@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <controls>
+
+    <control>
+      <description>About text</description>
+      <type>textbox</type>
+      <id>912</id>
+      <posX>530</posX>
+      <posY>270</posY>
+      <width>1270</width>
+      <height>640</height>
+      <label>#SubCentral.About</label>
+      <font>TitanLight14</font>
+      <textcolor>ffffffff</textcolor>
+      <onup>912</onup>
+      <ondown>912</ondown>
+      <onleft>202</onleft>
+      <onright>50</onright>
+      <spinWidth>42</spinWidth>
+      <spinHeight>42</spinHeight>
+      <spinPosX>1600</spinPosX>
+      <spinPosY>950</spinPosY>
+      <spinAlign>left</spinAlign>
+      <spinCanFocus>yes</spinCanFocus>
+      <visible>Control.IsVisible(101)</visible>
+      <animation effect="fade" time="250">visiblechange</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+
+    <control>
+      <description>Dummy Button</description>
+      <type>button</type>
+      <id>500</id>
+      <label>-</label>
+      <onup>500</onup>
+      <ondown>500</ondown>
+      <onleft>202</onleft>
+      <onright>50</onright>
+      <textureFocus>-</textureFocus>
+      <textureNoFocus>-</textureNoFocus>
+      <visible>no</visible>
+    </control>
+
+  </controls>
+</window>

@@ -1,0 +1,292 @@
+﻿<window>
+  <id>7970</id>
+  <defaultcontrol>2</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+    </control>
+
+    <control>
+      <description>header</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>80</posX>
+      <posY>26</posY>
+      <width>1200</width>
+      <height>50</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>MailTip  #MailTip.MailboxDescription</label>
+    </control>
+    <control>
+      <description>provider image</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>84</posY>
+      <width>40</width>
+      <height>40</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <texture>#MailTip.MailboxProviderImage</texture>
+    </control>
+    <control>
+      <description>status</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>132</posX>
+      <posY>88</posY>
+      <width>1700</width>
+      <height>32</height>
+      <font>font10</font>
+      <textcolor>ffd8963c</textcolor>
+      <align>left</align>
+      <label>#MailTip.TranslationAction #MailTip.ReceiveProgress...</label>
+    </control>
+
+    <control>
+      <description>message list</description>
+      <type>listcontrol</type>
+      <id>50</id>
+      <posX>80</posX>
+      <posY>140</posY>
+      <width>900</width>
+      <height>700</height>
+      <font>font12</font>
+      <font2>font10</font2>
+      <font3>font10</font3>
+      <textXOff>8</textXOff>
+      <textYOff>4</textYOff>
+      <textXOff2>8</textXOff2>
+      <textYOff2>34</textYOff2>
+      <textXOff3>700</textXOff3>
+      <textYOff3>4</textYOff3>
+      <itemWidth>48</itemWidth>
+      <itemHeight>58</itemHeight>
+      <IconXOff>4</IconXOff>
+      <IconYOff>8</IconYOff>
+      <keepaspectratio>yes</keepaspectratio>
+      <textureHeight>58</textureHeight>
+      <textcolor>ffffffff</textcolor>
+      <textcolor2>b0ffffff</textcolor2>
+      <textcolor3>b0ffffff</textcolor3>
+      <selectedColor>ffffffff</selectedColor>
+      <dimColor>80ffffff</dimColor>
+      <unfocusedAlpha>240</unfocusedAlpha>
+      <showScrollbar>yes</showScrollbar>
+      <scrollbarHeight>680</scrollbarHeight>
+      <scrollbarWidth>18</scrollbarWidth>
+      <onleft>2</onleft>
+    </control>
+
+    <control>
+      <description>mail meta</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1020</posX>
+      <posY>140</posY>
+      <width>820</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailSender, #MailTip.MailDate #MailTip.MailTime, #MailTip.TranslationPriority: #MailTip.MailPriority (#MailTip.MailSize)</label>
+      <visible>!string.equals(#MailTip.MailSender, )</visible>
+    </control>
+    <control>
+      <description>mail subject</description>
+      <type>fadelabel</type>
+      <id>0</id>
+      <posX>1020</posX>
+      <posY>172</posY>
+      <width>820</width>
+      <height>40</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailSubject</label>
+      <visible>!string.equals(#MailTip.MailSender, )</visible>
+    </control>
+    <control>
+      <description>mail text</description>
+      <type>textboxscrollup</type>
+      <id>6</id>
+      <posX>1020</posX>
+      <posY>222</posY>
+      <width>820</width>
+      <height>600</height>
+      <font>font11</font>
+      <textcolor>e0ffffff</textcolor>
+      <align>left</align>
+      <scrollStartDelaySec>3600</scrollStartDelaySec>
+      <label>#MailTip.MailText</label>
+      <visible>!string.equals(#MailTip.MailSender, )</visible>
+    </control>
+    <control>
+      <description>attachments</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1020</posX>
+      <posY>830</posY>
+      <width>820</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>ffd8963c</textcolor>
+      <align>left</align>
+      <label>#MailTip.MailAttachment #MailTip.TranslationAttachment</label>
+      <visible>!string.equals(#MailTip.MailAttachment,0)</visible>
+    </control>
+    <control>
+      <description>no attachments</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1020</posX>
+      <posY>830</posY>
+      <width>820</width>
+      <height>28</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.TranslationNoAttachment</label>
+      <visible>string.equals(#MailTip.MailAttachment,0)+!string.equals(#MailTip.MailSender, )</visible>
+    </control>
+
+    <control>
+      <description>mailbox button</description>
+      <type>button</type>
+      <id>2</id>
+      <posX>80</posX>
+      <posY>880</posY>
+      <width>190</width>
+      <height>40</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Postfach...</label>
+      <font>font11</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>3</onright>
+      <onleft>9</onleft>
+    </control>
+    <control>
+      <description>delete button</description>
+      <type>button</type>
+      <id>3</id>
+      <posX>275</posX>
+      <posY>880</posY>
+      <width>330</width>
+      <height>40</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Löschen/Papierkorb</label>
+      <font>font11</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>4</onright>
+      <onleft>2</onleft>
+    </control>
+    <control>
+      <description>delete all button</description>
+      <type>button</type>
+      <id>4</id>
+      <posX>610</posX>
+      <posY>880</posY>
+      <width>220</width>
+      <height>40</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Alle löschen</label>
+      <font>font11</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>5</onright>
+      <onleft>3</onleft>
+    </control>
+    <control>
+      <description>save attachments button</description>
+      <type>button</type>
+      <id>5</id>
+      <posX>835</posX>
+      <posY>880</posY>
+      <width>300</width>
+      <height>40</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Anhänge speichern</label>
+      <font>font11</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>9</onright>
+      <onleft>4</onleft>
+    </control>
+    <control>
+      <description>sync button</description>
+      <type>button</type>
+      <id>9</id>
+      <posX>1140</posX>
+      <posY>880</posY>
+      <width>260</width>
+      <height>40</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>Synchronisieren</label>
+      <font>font11</font>
+      <textcolor>ffffffff</textcolor>
+      <textcolorNoFocus>b0ffffff</textcolorNoFocus>
+      <onright>2</onright>
+      <onleft>5</onleft>
+    </control>
+
+    <control>
+      <description>empty mailbox</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>430</posY>
+      <width>900</width>
+      <height>40</height>
+      <font>font16</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#MailTip.TranslationMailboxEmpty</label>
+      <visible>string.equals(#MailTip.MailCount,0)+!string.equals(#MailTip.MailboxIncomingHost, )</visible>
+    </control>
+    <control>
+      <description>undefined mailbox</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>430</posY>
+      <width>900</width>
+      <height>40</height>
+      <font>font16</font>
+      <textcolor>80ffffff</textcolor>
+      <align>center</align>
+      <label>#MailTip.TranslationMailboxUndefined</label>
+      <visible>string.equals(#MailTip.MailboxIncomingHost, )</visible>
+    </control>
+
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>7</id>
+      <posX>80</posX>
+      <posY>1000</posY>
+      <width>1760</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#MailTip.FooterText</label>
+    </control>
+  </controls>
+</window>
+

@@ -73,7 +73,7 @@
         <posY>481</posY>
         <width>50</width>
         <height>50</height>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>New.png</texture>
         <visible>control.isvisible(60091)+string.equals(#latestMediaHandler.myfilms.latest1.new,true)</visible>
         <animation effect="fade" start="100" end="0" time="0">Hidden</animation>
         <animation effect="zoom" start="50,50" end="100,100" time="1500">Visible</animation>
@@ -144,7 +144,7 @@
         <posY>481</posY>
         <width>50</width>
         <height>50</height>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>New.png</texture>
         <visible>control.isvisible(60091)+string.equals(#latestMediaHandler.myfilms.latest2.new,true)</visible>
         <animation effect="fade" start="100" end="0" time="0">Hidden</animation>
         <animation effect="zoom" start="50,50" end="100,100" time="1500">Visible</animation>
@@ -215,7 +215,7 @@
         <posY>481</posY>
         <width>50</width>
         <height>50</height>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>New.png</texture>
         <visible>control.isvisible(60091)+string.equals(#latestMediaHandler.myfilms.latest3.new,true)</visible>
         <animation effect="fade" start="100" end="0" time="0">Hidden</animation>
         <animation effect="zoom" start="50,50" end="100,100" time="1500">Visible</animation>

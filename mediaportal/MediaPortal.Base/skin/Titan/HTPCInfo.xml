@@ -1,0 +1,633 @@
+<window>
+  <id>7972</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+    </control>
+    <control>
+      <description>hidden focus anchor</description>
+      <type>button</type>
+      <id>50</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1</width>
+      <height>1</height>
+      <textureFocus>black.png</textureFocus>
+      <textureNoFocus>black.png</textureNoFocus>
+      <label>-</label>
+    </control>
+
+    <control>
+      <description>header</description>
+      <type>label</type>
+      <id>4</id>
+      <posX>80</posX>
+      <posY>26</posY>
+      <width>1200</width>
+      <height>50</height>
+      <font>font14</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>HTPC Info   #HTPCInfo.SectionName</label>
+    </control>
+    <control>
+      <description>section</description>
+      <type>label</type>
+      <id>6</id>
+      <posX>1500</posX>
+      <posY>32</posY>
+      <width>340</width>
+      <height>40</height>
+      <font>font11</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>right</align>
+      <label>#HTPCInfo.SectionName</label>
+    </control>
+    <control>
+      <description>status</description>
+      <type>label</type>
+      <id>7</id>
+      <posX>80</posX>
+      <posY>76</posY>
+      <width>1760</width>
+      <height>30</height>
+      <font>font10</font>
+      <textcolor>ffd8963c</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.Status</label>
+    </control>
+
+    <control>
+      <description>machine</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>128</posY>
+      <width>820</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Rechner: #HTPCInfo.MachineName</label>
+    </control>
+    <control>
+      <description>model</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>160</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Modell: #HTPCInfo.Model</label>
+    </control>
+    <control>
+      <description>system type</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>184</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>System: #HTPCInfo.SystemType</label>
+    </control>
+    <control>
+      <description>bios</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>208</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>BIOS: #HTPCInfo.BIOSManufacturer #HTPCInfo.BIOSDescription</label>
+    </control>
+    <control>
+      <description>mainboard</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>232</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Mainboard: #HTPCInfo.MotherboardManufacturer</label>
+    </control>
+
+    <control>
+      <description>os</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>272</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>OS: #HTPCInfo.OSDescription (#HTPCInfo.OSVersionName)</label>
+    </control>
+    <control>
+      <description>os version</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>296</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Version: #HTPCInfo.OSVersion   #HTPCInfo.OSArchitecture</label>
+    </control>
+    <control>
+      <description>uptime</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>320</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Laufzeit: #HTPCInfo.Uptime</label>
+    </control>
+
+    <control>
+      <description>cpu</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>366</posY>
+      <width>820</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>CPU: #HTPCInfo.ProcessorName</label>
+    </control>
+    <control>
+      <description>cpu usage</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>400</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Kerne: #HTPCInfo.ProcessorCoresx   Auslastung: #HTPCInfo.ProcessorUsage%</label>
+    </control>
+    <control>
+      <description>memory</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>424</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>RAM: #HTPCInfo.MemoryPhysical   frei: #HTPCInfo.MemoryAvailable   belegt: #HTPCInfo.MemoryPercentUsed%</label>
+    </control>
+    <control>
+      <description>pagefile</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>448</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Auslagerung: #HTPCInfo.PagefileUsed%</label>
+    </control>
+
+    <control>
+      <description>network</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>492</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Netzwerk: #HTPCInfo.NetworkIPv4Address1   extern: #HTPCInfo.NetworkExternalIPAddress</label>
+    </control>
+    <control>
+      <description>network traffic</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>516</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Gesendet: #HTPCInfo.NetworkTotalSent   Empfangen: #HTPCInfo.NetworkTotalReceived</label>
+    </control>
+    <control>
+      <description>network group</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>540</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Arbeitsgruppe: #HTPCInfo.NetworkWorkgroup   IPv6: #HTPCInfo.NetworkIPv6Enabled   Server: #HTPCInfo.NetworkServerModeIsEnabled</label>
+    </control>
+    <control>
+      <description>disk io</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>80</posX>
+      <posY>576</posY>
+      <width>820</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Disk: Lesen #HTPCInfo.DiskRead   Schreiben #HTPCInfo.DiskWrite</label>
+    </control>
+
+    <control>
+      <description>drives header</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>128</posY>
+      <width>900</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Laufwerke</label>
+    </control>
+    <control>
+      <description>drive 1</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>160</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.Drive1Name: #HTPCInfo.Drive1Size - #HTPCInfo.Drive1FreeSpace frei (#HTPCInfo.Drive1PercentUsedSpace% belegt)</label>
+    </control>
+    <control>
+      <description>drive 2</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>184</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.Drive2Name: #HTPCInfo.Drive2Size - #HTPCInfo.Drive2FreeSpace frei (#HTPCInfo.Drive2PercentUsedSpace% belegt)</label>
+    </control>
+    <control>
+      <description>drive 3</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>208</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.Drive3Name: #HTPCInfo.Drive3Size - #HTPCInfo.Drive3FreeSpace frei (#HTPCInfo.Drive3PercentUsedSpace% belegt)</label>
+    </control>
+    <control>
+      <description>drive 4</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>232</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.Drive4Name: #HTPCInfo.Drive4Size - #HTPCInfo.Drive4FreeSpace frei (#HTPCInfo.Drive4PercentUsedSpace% belegt)</label>
+    </control>
+
+    <control>
+      <description>sensors header</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>278</posY>
+      <width>900</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Sensoren</label>
+    </control>
+    <control>
+      <description>sensor temperatures</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>310</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>CPU: #HTPCInfo.SensorTemperatureCPUPackage   GPU: #HTPCInfo.SensorTemperatureGPU   System: #HTPCInfo.SensorTemperatureSystem   HDD: #HTPCInfo.SensorTemperatureHD0</label>
+    </control>
+    <control>
+      <description>sensor fans</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>334</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Lüfter: CPU #HTPCInfo.SensorFanCPU   Case #HTPCInfo.SensorFanCase   GPU #HTPCInfo.SensorFanGPUFan</label>
+    </control>
+    <control>
+      <description>sensor voltages</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>358</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Spannung: VCC3 #HTPCInfo.SensorVoltageVCC3V   VSB3 #HTPCInfo.SensorVoltageVSB3V   Battery #HTPCInfo.SensorVoltageBattery</label>
+    </control>
+
+    <control>
+      <description>tv server</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>404</posY>
+      <width>900</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>TV-Server: #HTPCInfo.TVServerConnectionState   #HTPCInfo.TVServerDescription   #HTPCInfo.TVServerIPAddress</label>
+    </control>
+    <control>
+      <description>tv cards</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>436</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>TV-Karten: #HTPCInfo.TVDeviceCount</label>
+    </control>
+    <control>
+      <description>tv device 1</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>460</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVDevice1Name (#HTPCInfo.TVDevice1Type)   Signal: #HTPCInfo.TVDevice1SignalLevel/#HTPCInfo.TVDevice1SignalQuality   #HTPCInfo.TVDevice1Channel</label>
+      <visible>!string.equals(#HTPCInfo.TVDevice1Name,)</visible>
+    </control>
+    <control>
+      <description>tv device 2</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>482</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVDevice2Name (#HTPCInfo.TVDevice2Type)   Signal: #HTPCInfo.TVDevice2SignalLevel/#HTPCInfo.TVDevice2SignalQuality   #HTPCInfo.TVDevice2Channel</label>
+      <visible>!string.equals(#HTPCInfo.TVDevice2Name,)</visible>
+    </control>
+    <control>
+      <description>tv device 3</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>504</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVDevice3Name (#HTPCInfo.TVDevice3Type)   Signal: #HTPCInfo.TVDevice3SignalLevel/#HTPCInfo.TVDevice3SignalQuality   #HTPCInfo.TVDevice3Channel</label>
+      <visible>!string.equals(#HTPCInfo.TVDevice3Name,)</visible>
+    </control>
+    <control>
+      <description>tv device 4</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>526</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVDevice4Name (#HTPCInfo.TVDevice4Type)   Signal: #HTPCInfo.TVDevice4SignalLevel/#HTPCInfo.TVDevice4SignalQuality   #HTPCInfo.TVDevice4Channel</label>
+      <visible>!string.equals(#HTPCInfo.TVDevice4Name,)</visible>
+    </control>
+    <control>
+      <description>tv clients</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>550</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>TV-Clients: #HTPCInfo.TVClientConnectionState (#HTPCInfo.TVActiveStreams)</label>
+    </control>
+    <control>
+      <description>tv client 1</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>574</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVClient1Name (#HTPCInfo.TVClient1IPAddress) #HTPCInfo.TVClient1Stream</label>
+      <visible>!string.equals(#HTPCInfo.TVClient1Name,)</visible>
+    </control>
+    <control>
+      <description>tv client 2</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>598</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVClient2Name (#HTPCInfo.TVClient2IPAddress) #HTPCInfo.TVClient2Stream</label>
+      <visible>!string.equals(#HTPCInfo.TVClient2Name,)</visible>
+    </control>
+    <control>
+      <description>tv client 3</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>622</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.TVClient3Name (#HTPCInfo.TVClient3IPAddress) #HTPCInfo.TVClient3Stream</label>
+      <visible>!string.equals(#HTPCInfo.TVClient3Name,)</visible>
+    </control>
+
+    <control>
+      <description>devices header</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>664</posY>
+      <width>900</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <label>Geräte</label>
+    </control>
+    <control>
+      <description>display device</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>696</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Grafikkarte: #HTPCInfo.DisplayDevice1Description (#HTPCInfo.DisplayDevice1DriverVersion)</label>
+    </control>
+    <control>
+      <description>sound device</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>720</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Sound: #HTPCInfo.SoundDevice1Name</label>
+    </control>
+    <control>
+      <description>input devices</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>744</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Tastatur: #HTPCInfo.KeyboardDevice1Name   Zeigegerät: #HTPCInfo.PointingDevice1Name</label>
+    </control>
+    <control>
+      <description>optical drive</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>940</posX>
+      <posY>768</posY>
+      <width>900</width>
+      <height>24</height>
+      <font>font10</font>
+      <textcolor>b0ffffff</textcolor>
+      <align>left</align>
+      <label>Optisch: #HTPCInfo.OpticalDrive1Description #HTPCInfo.OpticalDrive1Type</label>
+    </control>
+
+    <control>
+      <description>details report</description>
+      <type>textboxscrollup</type>
+      <id>3</id>
+      <posX>80</posX>
+      <posY>820</posY>
+      <width>1760</width>
+      <height>170</height>
+      <font>font10</font>
+      <textcolor>90ffffff</textcolor>
+      <align>left</align>
+      <scrollStartDelaySec>3600</scrollStartDelaySec>
+      <label>#HTPCInfo.ReportText</label>
+    </control>
+
+    <control>
+      <description>footer</description>
+      <type>label</type>
+      <id>5</id>
+      <posX>80</posX>
+      <posY>1010</posY>
+      <width>1760</width>
+      <height>40</height>
+      <font>font10</font>
+      <textcolor>80ffffff</textcolor>
+      <align>left</align>
+      <label>#HTPCInfo.FooterText</label>
+    </control>
+  </controls>
+</window>

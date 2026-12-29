@@ -52,7 +52,7 @@
     		<posY>888</posY>
     		<width>184</width>
     		<height>49</height>
-    		<texture>xxxosd_clock_pause_bg.png</texture>
+    		<texture>osd_clock_pause_bg.png</texture>
 			<visible>!window.isosdvisible+window.ispauseosdvisible+player.paused|player.rewinding|player.forwarding|control.isVisible(10)|control.isVisible(11)|control.isVisible(12)</visible>
     	</control>
     	
@@ -394,7 +394,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -407,7 +407,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -420,7 +420,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -433,7 +433,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>

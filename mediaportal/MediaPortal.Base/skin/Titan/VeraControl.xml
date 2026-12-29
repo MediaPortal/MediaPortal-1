@@ -1,0 +1,408 @@
+<window>
+  <id>1972</id>
+  <defaultcontrol>40</defaultcontrol>
+  <define>#header.label:Vera Control</define>    
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>BackGround</description>
+      <type>image</type>
+      <id>1</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>background.png</texture>
+    </control>
+
+<import>common.time.xml</import> 
+<import>common.overlay.xml</import>
+
+    <control>
+      <description>an Image</description>
+      <type>image</type>
+      <id>2</id>
+      <posX>120</posX>
+      <posY>850</posY>
+      <width>300</width>
+      <height>200</height>
+      <texture>vera\IR_Transmitter.png</texture>
+    </control>
+    <control>
+      <description>an Image</description>
+      <type>image</type>
+      <id>3</id>
+      <posX>1780</posX>
+      <posY>950</posY>
+      <texture>vera\Zwave.png</texture>
+    </control>
+
+   <control>
+      <type>image</type>
+      <id>30</id>
+      <posX>700</posX>
+      <posY>980</posY>
+      <width>30</width>
+      <height>30</height>
+      <texture></texture>
+      <visible>no</visible>
+    </control>
+ 
+    <control>
+      <description>commment label</description>
+      <type>label</type>
+      <id>31</id>
+      <posX>740</posX>
+      <posY>980</posY>
+      <label></label>
+      <textcolor>90FFFFFF</textcolor>
+    </control>
+   
+    <control>
+      <type>image</type>
+      <id>32</id>
+      <posX>700</posX>
+      <posY>940</posY>
+      <width>30</width>
+      <height>30</height>
+      <texture></texture>
+      <visible>no</visible>
+    </control>
+ 
+    <control>
+      <description>commment label</description>
+      <type>label</type>
+      <id>33</id>
+      <posX>740</posX>
+      <posY>940</posY>
+      <label></label>
+      <textcolor>90FFFFFF</textcolor>
+    </control>
+
+   <control>
+	<description>action menu</description>
+	<type>actiongroup</type>
+	<visible>!Control.HasFocus(200)</visible>
+	<dimColor>00ffffff</dimColor>
+	<width>568</width>
+	<height>900</height>
+	<buttonX>-460</buttonX>
+	<buttonY>155</buttonY>
+	<buttonwidth>499</buttonwidth>
+	<buttonheight>1080</buttonheight>
+	<onexit>40</onexit>
+	<defaultcontrol>500</defaultcontrol>
+	<textureFocus>-</textureFocus>
+	<textureNoFocus>Action_nofocus.png</textureNoFocus>
+	<control>
+	    <type>image</type>
+	    <width>1920</width>
+	    <height>1080</height>
+	    <texture>semi_trans_back_hidden_menu.png</texture>
+	    <colorDiffuse>fffffffff</colorDiffuse>
+	    <visible>!Control.HasFocus(20)+!Control.HasFocus(40)+!Control.HasFocus(50)</visible>
+	    <animation effect="fade" time="450">visible</animation>
+	    <animation effect="fade" time="400">hidden</animation>
+	</control>
+	<control>
+		<type>image</type>
+		<id>0</id>
+		<posY>0</posY>
+		<posX>0</posX>
+		<width>612</width>
+		<height>1074</height>
+		<texture>menu_bg.png</texture>
+		<visible>!Control.HasFocus(50)</visible>
+	    	<animation effect="fade" time="0">WindowClose</animation>
+	    	<animation effect="slide" start="-150,0" time="100">visible</animation>
+	    	<animation effect="fade" time="50">visible</animation>
+	    	<animation effect="fade" time="0">hidden</animation>
+	  </control>
+	<control>
+		<description>Menu label</description>
+		<type>label</type>
+		<id>1</id>
+		<posX>116</posX>
+		<posY>100</posY>
+		<label>924</label>
+		<font>fontB16</font>
+		<textcolor>393939</textcolor>
+		<visible>!Control.HasFocus(50)</visible>
+	    	<animation effect="fade" time="0">WindowClose</animation>
+	    	<animation effect="slide" start="-150,0" time="100">visible</animation>
+	    	<animation effect="fade" time="50">visible</animation>
+	    	<animation effect="fade" time="0">hidden</animation>
+	</control>
+	<control>
+	    <description>group element</description>
+	    <type>group</type>
+	    <visible>!Control.HasFocus(20)+!Control.HasFocus(40)+!Control.HasFocus(50)</visible>
+	    <posX>110</posX>
+	    <posY>160</posY>
+	    <layout>StackLayout</layout>
+	    <animation effect="slide" time="150" start="-300,0" reversible="false">visible</animation>
+	    <animation effect="slide" time="150" end="-300,0" reversible="false">hidden</animation>
+	    <control>
+		<id>500</id>
+		<description>Box Selector</description>
+		<type>button</type>
+		<onup>506</onup>
+		<ondown>501</ondown>
+		<onright>40</onright>
+		<label>Box:</label>
+	    </control>
+	    <control>
+		<id>501</id>
+		<description>Enable disable scene triggers</description>
+		<type>checkbutton</type>
+		<onup>500</onup>
+		<ondown>502</ondown>
+		<onright>40</onright>
+		<label>Scene Triggers</label>
+		<textcolorNoFocus>FF444444</textcolorNoFocus>
+	    </control>
+	    <control>
+		<id>502</id>
+		<description>Edit Scene triggers</description>
+		<type>button</type>
+		<onup>501</onup>
+		<ondown>503</ondown>
+		<onright>40</onright>
+		<label>Edit Scene Triggers</label>
+	    </control>
+	    <control>
+		<id>503</id>
+		<description>Device filter</description>
+		<type>button</type>
+		<onup>502</onup>
+		<ondown>504</ondown>
+		<onright>40</onright>
+		<label>Filter:</label>
+	    </control>
+	    <control>
+		<id>504</id>
+		<description>Sort mode</description>
+		<type>button</type>
+		<onup>503</onup>
+		<ondown>505</ondown>
+		<onright>40</onright>
+		<label>Sort:</label>
+	    </control>
+	    <control>
+		<id>505</id>
+		<description>Instant Update Room List</description>
+		<type>checkbutton</type>
+		<onup>504</onup>
+		<ondown>506</ondown>
+		<onright>40</onright>
+		<label>Show list on focus</label>
+		<textcolorNoFocus>FF444444</textcolorNoFocus>
+	    </control>
+    	    <control>
+		<id>506</id>
+		<description>Viewing mode</description>
+		<type>button</type>
+		<onup>505</onup>
+		<ondown>500</ondown>
+		<onright>40</onright>
+		<label>View:</label>
+	    </control>
+	</control>
+    </control>
+
+    <control>
+	   <description>group element</description>
+	   <type>group</type>
+	    <control>
+		<type>image</type>
+		<posX>70</posX>
+		<posY>110</posY>
+		<width>560</width>
+		<height>80</height>
+		<texture>panel_settings_main.png</texture>
+		<visible>Control.isvisible(20)</visible>
+	    </control>
+	    <control>
+	      <description>category</description>
+	      <type>spinbutton</type>
+	      <id>20</id>
+	      <label>Section:</label>
+	      <posX>110</posX>
+	      <posY>130</posY>
+	      <onleft>500</onleft>
+	      <onright>50</onright>
+	      <onup>40</onup>
+	      <textureUp>arrow_round_up_nofocus.png</textureUp>
+	      <textureDown>arrow_round_down_nofocus.png</textureDown>
+	      <textureUpFocus>arrow_round_up_focus.png</textureUpFocus>
+	      <textureDownFocus>arrow_round_down_focus.png</textureDownFocus>
+	      <spinWidth>30</spinWidth>
+	      <spinHeight>30</spinHeight>
+	      <spinXOff>20</spinXOff>
+	      <spinTextXOff>7</spinTextXOff>
+	      <spinalign>right</spinalign>
+	      <spinvalign>middle</spinvalign>
+	      <spintype>text</spintype>
+	      <orientation>horizontal</orientation>
+	      <showrange>no</showrange>
+	      <reverse>no</reverse>
+	      <cycleItems>yes</cycleItems>
+	      <height>34</height>
+	      <width>460</width>
+	      <font>font10</font>
+	      <shadowAngle>45</shadowAngle>
+	      <shadowDistance>1</shadowDistance>
+	      <shadowColor>FF000000</shadowColor>
+	      <textcolorFocus>0xffa0d0ff</textcolorFocus>
+	      <textcolorNoFocus>0x60ffffff</textcolorNoFocus>
+	      <textalign>left</textalign>
+	      <textvalign>middle</textvalign>
+	      <textXOff>10</textXOff>
+	      <textureFocus>button_focus.png</textureFocus>
+	      <textureNoFocus>button_nofocus.png</textureNoFocus>
+	  </control>
+    </control>
+
+	  
+
+    <control>
+	    <description>group element</description>
+	    <type>group</type>
+	    <animation effect="fade" time="150">WindowOpen</animation>
+	    <animation effect="fade" time="250">WindowClose</animation>
+	    <animation effect="slide" time="150" start="1900,0">WindowOpen</animation>
+	    <animation effect="slide" time="250" end="1900,0">WindowClose</animation>
+	    <control>
+		<type>image</type>
+		<posX>60</posX>
+		<posY>185</posY>
+		<width>860</width>
+		<height>700</height>
+		<texture>panel_settings_main.png</texture>
+		<visible>Control.isvisible(40)</visible>
+	    </control>
+	    <control>
+		    <description>left control</description>
+		    <type>listcontrol</type>
+		    <id>40</id>
+		    <posX>110</posX>
+		    <posY>235</posY>
+		    <height>680</height>
+		    <width>760</width>
+		    <onup>20</onup>
+		    <ondown>20</ondown>
+		    <onleft>500</onleft>
+		    <onright>50</onright>
+		    <scrollOffset>5</scrollOffset>
+		    <itemWidth>33</itemWidth>
+		    <itemHeight>33</itemHeight>
+		    <IconXOff>20</IconXOff>
+		    <IconYOff>3</IconYOff>
+		    <textXOff>25</textXOff>
+		    <textYOff>3</textYOff>
+		    <textXOff2>0</textXOff2>
+		    <textYOff2>5</textYOff2>
+		    <textXOff3>75</textXOff3>
+		    <textYOff3>10</textYOff3>
+		    <font>font10</font>
+		    <font2>font10</font2>
+		    <font3>font10</font3>
+		    <keepaspectratio>yes</keepaspectratio>
+		    <spinPosX>1650</spinPosX>
+		    <spinPosY>1250</spinPosY>
+		    <spinCanFocus>no</spinCanFocus>
+		    <spinColor>00ffffff</spinColor>
+		    <suffix>|</suffix>
+		    <unfocusedAlpha applyToAll="true">ff</unfocusedAlpha>
+	    </control>
+	</control>
+     <control>
+	  <description>Cover Flow view</description>
+	  <animation effect="fade" time="150">WindowOpen</animation>
+	  <animation effect="fade" time="250">WindowClose</animation>
+	  <animation effect="slide" time="550" start="1960,0">WindowOpen</animation>
+	  <animation effect="slide" time="250" end="1960,0">WindowClose</animation>
+
+          <type>coverflow</type>
+          <id>41</id>
+          <posX>0</posX>
+          <posY>200</posY>
+          <width>1920</width>
+	  <height>1080</height>
+          <onup>20</onup>
+	  <onleft>500</onleft>
+	  <cardWidth>360</cardWidth>
+	  <cardHeight>360</cardHeight>
+          <sideShift>380</sideShift>
+          <sideGap>90</sideGap>
+	  <sideDepth>550</sideDepth>
+	  <angle>65</angle>
+	  <selectedOffsetY>120</selectedOffsetY>
+	  <offsetY>160</offsetY>
+	  <label1YOff>60</label1YOff>
+	  <font1>font14</font1>
+	  <showScrollbar>no</showScrollbar>
+	  <showFrame>no</showFrame>
+      </control>
+    <control>
+	    <description>group element</description>
+	    <type>group</type>
+	    <id>30</id>
+	    <animation effect="fade" time="150">WindowOpen</animation>
+	    <animation effect="fade" time="250">WindowClose</animation>
+	    <animation effect="slide" time="750" start="1900,0">WindowOpen</animation>
+	    <animation effect="slide" time="250" end="1900,0">WindowClose</animation>
+    	    <control>
+		<type>image</type>
+		<posX>980</posX>
+		<posY>185</posY>
+		<width>860</width>
+		<height>700</height>
+		<texture>panel_settings_main.png</texture>
+		<visible>Control.isvisible(40)</visible>
+	    </control>
+	    <control>
+		    <description>right control</description>
+		    <type>listcontrol</type>
+		    <id>50</id>
+		    <posX>1035</posX>
+		    <posY>235</posY>
+		    <height>680</height>
+		    <width>760</width>
+		    <onleft>40</onleft>
+		    <onright>500</onright>
+		    <scrollOffset>5</scrollOffset>
+		    <itemWidth>33</itemWidth>
+		    <itemHeight>33</itemHeight>
+		    <IconXOff>20</IconXOff>
+		    <IconYOff>3</IconYOff>
+		    <textXOff>50</textXOff>
+		    <textYOff>3</textYOff>
+		    <textXOff2>0</textXOff2>
+		    <textYOff2>5</textYOff2>
+		    <textXOff3>75</textXOff3>
+		    <textYOff3>10</textYOff3>
+		    <font>font10</font>
+		    <font2>font10</font2>
+		    <font3>font10</font3>
+		    <keepaspectratio>yes</keepaspectratio>
+		    <PinIconXOff>65</PinIconXOff>
+		    <PinIconYOff>8</PinIconYOff>
+		    <PinIconHeight>25</PinIconHeight>
+		    <PinIconWidth>25</PinIconWidth>
+		    <unfocusedAlpha applyToAll="true">ff</unfocusedAlpha>			
+	    </control>
+     </control>
+
+     <control>
+        <type>label</type>
+        <posX>700</posX>
+	<posY>120</posY>
+	<font>TitanLight14</font>
+	<label>Micasa Verde :</label>
+	<visible>!Player.HasVideo+!Player.HasAudio</visible>
+	<id>10</id>
+     </control>
+  </controls>
+</window>
+

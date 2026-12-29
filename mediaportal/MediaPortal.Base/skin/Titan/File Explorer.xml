@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<profile>
+  <section name="explorer">
+    <entry name="Extensions">yes</entry>
+    <entry name="Trashbin">yes</entry>
+    <entry name="AllFiles">yes</entry>
+    <entry name="SystemFiles">no</entry>
+    <entry name="SystemDirs">no</entry>
+    <entry name="Default folder for left menu :"></entry>
+    <entry name="Default folder for right menu :"></entry>
+    <entry name="Prullenbak">yes</entry>
+    <entry name="Alle bestanden">yes</entry>
+    <entry name="Systeem bestanden">no</entry>
+    <entry name="Systeemstations">no</entry>
+    <entry name="Standaard map voor linkder menu :"></entry>
+    <entry name="Standaard map voor rechter menu :"></entry>
+  </section>
+</profile>

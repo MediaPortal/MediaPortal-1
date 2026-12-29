@@ -1,0 +1,93 @@
+<window>
+  <!--Bing Image for DefaultWideHD (1920x1080)-->
+  <id>3356</id>
+  <defaultcontrol>3</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <controls>
+    <control>
+      <description>black background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+    </control>
+    <control>
+      <description>Bing image</description>
+      <type>image</type>
+      <id>3</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <keepaspectratio>yes</keepaspectratio>
+    </control>
+    <control>
+      <description>info background</description>
+      <type>image</type>
+      <id>6</id>
+      <posX>45</posX>
+      <posY>750</posY>
+      <width>1830</width>
+      <height>300</height>
+      <texture>black.png</texture>
+      <colordiffuse>90ffffff</colordiffuse>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>title</description>
+      <type>textbox</type>
+      <id>4</id>
+      <posX>75</posX>
+      <posY>770</posY>
+      <width>1770</width>
+      <height>70</height>
+      <font>TitanLight20</font>
+      <textcolor>ffffffff</textcolor>
+      <align>left</align>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>copyright and hint</description>
+      <type>textboxscrollup</type>
+      <id>5</id>
+      <posX>75</posX>
+      <posY>845</posY>
+      <width>1770</width>
+      <height>180</height>
+      <font>font14</font>
+      <textcolor>ffdddddd</textcolor>
+      <align>left</align>
+      <scrollStartDelaySec>10</scrollStartDelaySec>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>status</description>
+      <type>label</type>
+      <id>7</id>
+      <posX>75</posX>
+      <posY>700</posY>
+      <width>1770</width>
+      <height>36</height>
+      <font>font12</font>
+      <textcolor>ffcccccc</textcolor>
+      <align>left</align>
+      <label>-</label>
+    </control>
+    <control>
+      <description>key hint</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>75</posX>
+      <posY>1030</posY>
+      <width>1770</width>
+      <height>34</height>
+      <font>font11</font>
+      <textcolor>90ffffff</textcolor>
+      <align>left</align>
+      <label>INFO: title/copyright   REC: archive   MENU: region   LEFT/RIGHT: day</label>
+    </control>
+  </controls>
+</window>

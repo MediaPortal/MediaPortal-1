@@ -27,5 +27,47 @@
       <posY>1</posY>
       <visible>no</visible>
     </control>
+    <control>
+      <description>VU meter left (compatibility dummy; hidden by default)</description>
+      <type>image</type>
+      <id>999</id>
+      <posX>-2000</posX>
+      <posY>-2000</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>VU meter right (compatibility dummy; hidden by default)</description>
+      <type>image</type>
+      <id>998</id>
+      <posX>-2000</posX>
+      <posY>-2000</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>Last.fm love button (compatibility dummy; hidden by default)</description>
+      <type>button</type>
+      <id>30</id>
+      <posX>-2000</posX>
+      <posY>-2000</posY>
+      <width>1</width>
+      <height>1</height>
+      <label></label>
+      <visible>no</visible>
+    </control>
+    <control>
+      <description>Last.fm ban button (compatibility dummy; hidden by default)</description>
+      <type>button</type>
+      <id>31</id>
+      <posX>-2000</posX>
+      <posY>-2000</posY>
+      <width>1</width>
+      <height>1</height>
+      <label></label>
+      <visible>no</visible>
+    </control>
   </controls>
 </window>

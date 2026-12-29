@@ -8,7 +8,7 @@
         <description>MyEmulator Selected Fanart</description>
         <type>image</type>
         <id>0</id>
-        <texture>hover_MyEmulator.png</texture>
+        <texture>hover_myEmulators.png</texture>
         <visible>control.hasfocus(550)</visible>
     </control> 
 

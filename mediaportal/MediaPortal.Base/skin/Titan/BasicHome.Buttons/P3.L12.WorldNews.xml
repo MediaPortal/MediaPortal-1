@@ -8,7 +8,7 @@
  	    <id>0</id>
   		<posX>#L12left</posX>
        	<posY>#L12top</posY>
- 	    <texture>basichome_button_WorldNews.png</texture>
+ 	    <texture>basichome_button_plugins.png</texture>
        	<animation effect="zoom" start="100,100" end="102,102" time="200" condition="control.hasfocus(450)">conditional</animation>
  		<visible>control.IsVisible(10301)</visible>  
  	</control>

@@ -8,7 +8,7 @@
         <description>Trakt Selected Fanart</description>
         <type>image</type>
         <id>0</id>
-        <texture>hover_trakt.png</texture>
+        <texture>hover_my plugins.png</texture>
         <visible>control.hasfocus(500)</visible>
     </control> 
 

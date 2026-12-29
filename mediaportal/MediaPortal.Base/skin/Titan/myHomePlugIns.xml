@@ -6,6 +6,21 @@
 	<disabletopbar>no</disabletopbar>
 	<define>#header.label:Home Plugins</define>		
 <controls>	
+    <control>
+        <description>Date label (hidden compatibility control)</description>
+        <type>label</type>
+        <id>200</id>
+        <label>-</label>
+        <visible>false</visible>
+    </control>
+    <control>
+        <description>Time label (hidden compatibility control)</description>
+        <type>label</type>
+        <id>201</id>
+        <label>-</label>
+        <visible>false</visible>
+    </control>
+
 
     <include condition="#(eq(#skin.basichome.background,'FanartHandler'))">myHome.fanart.define.xml</include> 
     <include condition="#(eq(#skin.basichome.background,'FanartHandler'))">myHome.fanart.dummy.xml</include> 

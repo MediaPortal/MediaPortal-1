@@ -1,0 +1,1575 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<window>
+  <id>1974</id>
+  <defaultcontrol>100</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <controls>
+    <control>
+      <type>image</type>
+      <id>0</id>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>black.png</texture>
+      <colordiffuse>40ffffff</colordiffuse>
+    </control>
+    <control>
+      <type>image</type>
+      <id>0</id>
+      <posX>400</posX>
+      <posY>50</posY>
+      <width>1200</width>
+      <height>1050</height>
+      <texture>context_background.png</texture>
+    </control>
+    <control>
+        <type>label</type>
+        <id>4</id>
+        <description>Heading text label</description>
+        <type>label</type>
+        <posX>520</posX>
+        <posY>150</posY>
+	<width>820</width>
+        <font>font22</font>
+        <textcolor>ff393939</textcolor>
+    </control>
+    <control>
+      <description>Exit button</description>
+      <type>button</type>
+      <id>2</id>
+      <posX>1390</posX>
+      <posY>130</posY>
+      <width>140</width>
+      <height>100</height>
+      <textureFocus>topbar_exit_focus.png</textureFocus>
+      <textureNoFocus>topbar_exit.png</textureNoFocus>
+      <label>-</label>
+      <onleft>10</onleft>
+      <onright>15</onright>
+      <onup>100</onup>
+      <ondown>23</ondown>
+    </control>
+
+
+
+
+    <control>
+      <description>Play label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>780</posX>
+      <posY>230</posY>
+      <label>2553</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Paused label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>960</posX>
+      <posY>230</posY>
+      <label>19011</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Resume label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1140</posX>
+      <posY>230</posY>
+      <label>732</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+   </control>
+   <control>
+      <description>Stop label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1330</posX>
+      <posY>230</posY>
+      <label>2552</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+
+
+    <control>
+      <description>Music label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>280</posY>
+      <label>249</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+    <control>
+      <description>Music started</description>
+      <id>20</id>
+      <posX>780</posX>
+      <posY>280</posY>
+      <onleft>23</onleft>
+      <onright>21</onright>
+      <onup>66</onup>
+      <ondown>25</ondown>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Music paused</description>
+      <id>21</id>
+      <posX>960</posX>
+      <posY>280</posY>
+      <onup>67</onup>
+      <ondown>26</ondown>
+      <onleft>20</onleft>
+      <onright>22</onright>
+      <type>spinbutton</type>
+      		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Music resumed</description>
+      <id>22</id>
+      <posX>1140</posX>
+      <posY>280</posY>
+      <onup>68</onup>
+      <ondown>27</ondown>
+      <onleft>21</onleft>
+      <onright>23</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Music stopped</description>
+      <id>23</id>
+      <posX>1330</posX>
+      <posY>280</posY>
+      <onup>2</onup>
+      <ondown>28</ondown>
+      <onleft>22</onleft>
+      <onright>20</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Video label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>330</posY>
+      <label>291</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+    <control>
+      <description>Video start</description>
+      <id>25</id>
+      <posX>780</posX>
+      <posY>330</posY>
+      <onup>20</onup>
+      <ondown>30</ondown>
+      <onleft>28</onleft>
+      <onright>26</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Video paused</description>
+      <id>26</id>
+      <posX>960</posX>
+      <posY>330</posY>
+      <onup>21</onup>
+      <ondown>31</ondown>
+      <onleft>25</onleft>
+      <onright>27</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Video resumed</description>
+      <id>27</id>
+      <posX>1140</posX>
+      <posY>330</posY>
+      <onup>22</onup>
+      <ondown>32</ondown>
+      <onleft>26</onleft>
+      <onright>28</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Video stopped</description>
+      <id>28</id>
+      <posX>1330</posX>
+      <posY>330</posY>
+      <onup>23</onup>
+      <ondown>33</ondown>
+      <onleft>27</onleft>
+      <onright>25</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>TV label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>380</posY>
+      <label>605</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>TV start</description>
+      <id>30</id>
+      <posX>780</posX>
+      <posY>380</posY>
+      <onup>25</onup>
+      <ondown>35</ondown>
+      <onleft>33</onleft>
+      <onright>31</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>TV paused</description>
+      <id>31</id>
+      <posX>960</posX>
+      <posY>380</posY>
+      <onup>26</onup>
+      <ondown>36</ondown>
+      <onleft>30</onleft>
+      <onright>32</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>TV resumed</description>
+      <id>32</id>
+      <posX>1140</posX>
+      <posY>380</posY>
+      <onup>27</onup>
+      <ondown>37</ondown>
+      <onleft>31</onleft>
+      <onright>33</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>TV stopped</description>
+      <id>33</id>
+      <posX>1330</posX>
+      <posY>380</posY>
+      <onup>28</onup>
+      <ondown>38</ondown>
+      <onleft>32</onleft>
+      <onright>30</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Recordings label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>430</posY>
+      <label>652</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Recordings start</description>
+      <id>35</id>
+      <posX>780</posX>
+      <posY>430</posY>
+      <onup>30</onup>
+      <ondown>40</ondown>
+      <onleft>38</onleft>
+      <onright>36</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Recordings paused</description>
+      <id>36</id>
+      <posX>960</posX>
+      <posY>430</posY>
+      <onup>31</onup>
+      <ondown>41</ondown>
+      <onleft>35</onleft>
+      <onright>37</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Recordings resumed</description>
+      <id>37</id>
+      <posX>1140</posX>
+      <posY>430</posY>
+      <onup>32</onup>
+      <ondown>42</ondown>
+      <onleft>36</onleft>
+      <onright>38</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Recordings stopped</description>
+      <id>38</id>
+      <posX>1330</posX>
+      <posY>430</posY>
+      <onup>33</onup>
+      <ondown>43</ondown>
+      <onleft>37</onleft>
+      <onright>35</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Radio label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>480</posY>
+      <label>862</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Radio start</description>
+      <id>40</id>
+      <posX>780</posX>
+      <posY>480</posY>
+      <onup>35</onup>
+      <ondown>45</ondown>
+      <onleft>43</onleft>
+      <onright>41</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Radio paused</description>
+      <id>41</id>
+      <posX>960</posX>
+      <posY>480</posY>
+      <onup>36</onup>
+      <ondown>46</ondown>
+      <onleft>40</onleft>
+      <onright>42</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Radio resumed</description>
+      <id>42</id>
+      <posX>1140</posX>
+      <posY>480</posY>
+      <onup>37</onup>
+      <ondown>47</ondown>
+      <onleft>41</onleft>
+      <onright>43</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Radio stopped</description>
+      <id>43</id>
+      <posX>1330</posX>
+      <posY>480</posY>
+      <onup>38</onup>
+      <ondown>48</ondown>
+      <onleft>42</onleft>
+      <onright>40</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Unknown label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>530</posY>
+      <label>2014</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Unknown start</description>
+      <id>45</id>
+      <posX>780</posX>
+      <posY>530</posY>
+      <onup>40</onup>
+      <ondown>50</ondown>
+      <onleft>48</onleft>
+      <onright>46</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Unknown paused</description>
+      <id>46</id>
+      <posX>960</posX>
+      <posY>530</posY>
+      <onup>41</onup>
+      <ondown>51</ondown>
+      <onleft>45</onleft>
+      <onright>47</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Unknown resumed</description>
+      <id>47</id>
+      <posX>1140</posX>
+      <posY>530</posY>
+      <onup>42</onup>
+      <ondown>52</ondown>
+      <onleft>46</onleft>
+      <onright>48</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Unknown stopped</description>
+      <id>48</id>
+      <posX>1330</posX>
+      <posY>530</posY>
+      <onup>43</onup>
+      <ondown>64</ondown>
+      <onleft>47</onleft>
+      <onright>45</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Startup label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>780</posX>
+      <posY>580</posY>
+      <label>3017</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Sleep label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>960</posX>
+      <posY>580</posY>
+      <label>1032</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Exit label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1140</posX>
+      <posY>580</posY>
+      <label>1030</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+   </control>
+
+   <control>
+      <description>MediaPortal label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>630</posY>
+      <label>MediaPortal</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>MediaPortal start</description>
+      <id>50</id>
+      <posX>780</posX>
+      <posY>630</posY>
+      <onup>45</onup>
+      <ondown>61</ondown>
+      <onleft>100</onleft>
+      <onright>51</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>MediaPortal Sleep</description>
+      <id>51</id>
+      <posX>960</posX>
+      <posY>630</posY>
+      <onup>46</onup>
+      <ondown>62</ondown>
+      <onleft>50</onleft>
+      <onright>52</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>MediaPortal Exit</description>
+      <id>52</id>
+      <posX>1140</posX>
+      <posY>630</posY>
+      <onup>47</onup>
+      <ondown>63</ondown>
+      <onleft>51</onleft>
+      <onright>50</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+
+
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>570</posX>
+      <posY>680</posY>
+      <label>Key 0</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>780</posX>
+      <posY>680</posY>
+      <label>Key 1</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>960</posX>
+      <posY>680</posY>
+      <label>Key 2</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1140</posX>
+      <posY>680</posY>
+      <label>Key 3</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1330</posX>
+      <posY>680</posY>
+      <label>Key 4</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+    <control>
+      <description>Key 0</description>
+      <id>60</id>
+      <posX>570</posX>
+      <posY>720</posY>
+      <onup>65</onup>
+      <ondown>65</ondown>
+      <onleft>64</onleft>
+      <onright>61</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 1</description>
+      <id>61</id>
+      <posX>780</posX>
+      <posY>720</posY>
+      <onup>50</onup>
+      <ondown>66</ondown>
+      <onleft>60</onleft>
+      <onright>62</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 2</description>
+      <id>62</id>
+      <posX>960</posX>
+      <posY>720</posY>
+      <onup>51</onup>
+      <ondown>67</ondown>
+      <onleft>61</onleft>
+      <onright>63</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 3</description>
+      <id>63</id>
+      <posX>1140</posX>
+      <posY>720</posY>
+      <onup>52</onup>
+      <ondown>68</ondown>
+      <onleft>62</onleft>
+      <onright>64</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Key 4</description>
+      <id>64</id>
+      <posX>1330</posX>
+      <posY>720</posY>
+      <onup>48</onup>
+      <ondown>69</ondown>
+      <onleft>63</onleft>
+      <onright>60</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+
+
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>570</posX>
+      <posY>780</posY>
+      <label>Key 5</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>780</posX>
+      <posY>780</posY>
+      <label>Key 6</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>960</posX>
+      <posY>780</posY>
+      <label>Key 7</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1140</posX>
+      <posY>780</posY>
+      <label>Key 8</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>1330</posX>
+      <posY>780</posY>
+      <label>Key 9</label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+    <control>
+      <description>Key 5</description>
+      <id>65</id>
+      <posX>570</posX>
+      <posY>820</posY>
+      <onup>60</onup>
+      <ondown>60</ondown>
+      <onleft>69</onleft>
+      <onright>66</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 6</description>
+      <id>66</id>
+      <posX>780</posX>
+      <posY>820</posY>
+      <onup>61</onup>
+      <ondown>20</ondown>
+      <onleft>65</onleft>
+      <onright>67</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="450" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 7</description>
+      <id>67</id>
+      <posX>960</posX>
+      <posY>820</posY>
+      <onup>62</onup>
+      <ondown>21</ondown>
+      <onleft>66</onleft>
+      <onright>68</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="550" start="1200,0">WindowOpen</animation>
+    </control>
+    <control>
+      <description>Key 8</description>
+      <id>68</id>
+      <posX>1140</posX>
+      <posY>820</posY>
+      <onup>63</onup>
+      <ondown>22</ondown>
+      <onleft>67</onleft>
+      <onright>69</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="650" start="1200,0">WindowOpen</animation>
+    </control>
+   <control>
+      <description>Key 9</description>
+      <id>69</id>
+      <posX>1330</posX>
+      <posY>820</posY>
+      <onup>64</onup>
+      <ondown>100</ondown>
+      <onleft>68</onleft>
+      <onright>65</onright>
+      <type>spinbutton</type>
+		<textureUp>page_up_nofocus.png</textureUp>
+		<textureDown>page_down_nofocus.png</textureDown>
+		<textureUpFocus>page_up_focus.png</textureUpFocus>
+		<textureDownFocus>page_down_focus.png</textureDownFocus>
+		<textcolor>ff000000</textcolor>
+		<textcolorNofocus>ff393939</textcolorNofocus>
+      <spinWidth>25</spinWidth>
+      <spinHeight>15</spinHeight>
+      <spinalign>left</spinalign>
+      <spinvalign>middle</spinvalign>
+      <spintype>text</spintype>
+      <orientation>vertical</orientation>
+      <showrange>no</showrange>
+      <cycleItems>yes</cycleItems>
+      <height>40</height>
+      <width>140</width>
+      <font>font10</font>
+      <textalign>left</textalign>
+      <textvalign>middle</textvalign>
+      <animation effect="Zoom" end="110,110" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="110,110" time="300">UnFocus</animation>
+      <animation effect="slide" time="750" start="1200,0">WindowOpen</animation>
+    </control>
+
+    <control>
+      <description>Direct scene label</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>520</posX>
+      <posY>890</posY>
+      <label>Scene shortcut with: * * numeric key # </label>
+      <font>TitanLight12</font>
+      <textcolor>FF393939</textcolor>
+    </control>
+
+    <control>
+      <description>Store button</description>
+      <type>button</type>
+      <id>100</id>
+      <posX>1330</posX>
+      <posY>890</posY>
+      <textXOff>5</textXOff>
+      <textYOff>6</textYOff>
+      <width>140</width>
+      <height>50</height>
+      <label>190</label>
+      <textalign>center</textalign>
+      <textvalign>middle</textvalign>
+      <onleft>65</onleft>
+      <onright>69</onright>
+      <onup>69</onup>
+      <ondown>2</ondown>
+      <animation effect="fade" time="250">visiblechange</animation>
+      <animation effect="fade" delay="700" time="250">WindowOpen</animation>
+      <animation effect="Zoom" end="105,105" start="100,100" time="100">Focus</animation>
+      <animation effect="Zoom" end="100,100" start="105,105" time="300">UnFocus</animation>
+      <textcolor>ff000000</textcolor>
+      <textcolorNoFocus>ff393939</textcolorNoFocus>
+      <textureFocus>button_music_info_focus.png</textureFocus>
+      <textureNoFocus>button_music_info_nofocus.png</textureNoFocus>
+    </control>
+  </controls>
+</window>

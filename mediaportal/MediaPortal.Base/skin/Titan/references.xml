@@ -204,7 +204,7 @@
   <style Name="HomePictureMenuNew">
     <width>594</width>
     <height>241</height>
-    <texture>basichome_menu_item_new_overlay.png</texture>
+    <texture>basichome_menu_item_label_overlay.png</texture>
     <animation effect="fade" time="250">Visible</animation><!--animation effect="fade" time="500">VisibleChange</animation-->
     <animation effect="zoom" start="100,100" end="102,102" time="200">focus</animation>
     <animation effect="zoom" start="102,102" end="100,100" time="150">unfocus</animation>

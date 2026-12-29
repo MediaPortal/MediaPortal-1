@@ -259,7 +259,7 @@
 		<width>114</width>
 		<height>114</height>
 		<label>#watchedcount</label>
-		<font>Label</font>
+		<font>fontB16</font>
 		<align>center</align>
 		<font>fontB16</font>
 		<textcolor>FFF</textcolor>

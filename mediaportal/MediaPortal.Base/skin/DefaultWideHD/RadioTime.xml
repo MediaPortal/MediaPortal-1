@@ -71,7 +71,7 @@
       <shadowAngle>10</shadowAngle>
       <shadowDistance>2</shadowDistance>
       <shadowColor>ff000000</shadowColor>
-      <visible>!string.contains(#selectedindex, )+[facadeview.list|facadeview.playlist|facadeview.filmstrip|facadeview.smallicons|facadeview.largeicons]+![control.hasfocus(2)|control.hasfocus(3)|control.hasfocus(5)|control.hasfocus(6)|control.hasfocus(7)|control.hasfocus(8)|control.hasfocus(9)|control.hasfocus(10)|control.hasfocus(11)]+!topbar.focused</visible>
+      <visible>!string.contains(#selectedindex, )+[facadeview.list|facadeview.playlist|facadeview.filmstrip|facadeview.smallicons|facadeview.largeicons]+![control.hasfocus(2)|control.hasfocus(3)|control.hasfocus(4)|control.hasfocus(5)|control.hasfocus(6)|control.hasfocus(7)|control.hasfocus(8)|control.hasfocus(9)|control.hasfocus(10)|control.hasfocus(11)]+!topbar.focused</visible>
     </control>
 	 <control>
       <description>Itemcount first position</description>
@@ -86,7 +86,7 @@
       <shadowAngle>10</shadowAngle>
       <shadowDistance>2</shadowDistance>
       <shadowColor>ff000000</shadowColor>
-      <visible>string.contains(#selectedindex, )+[facadeview.list|facadeview.playlist|facadeview.filmstrip|facadeview.smallicons|facadeview.largeicons]+![control.hasfocus(2)|control.hasfocus(3)|control.hasfocus(5)|control.hasfocus(6)|control.hasfocus(7)|control.hasfocus(8)|control.hasfocus(9)|control.hasfocus(10)|control.hasfocus(11)]+!topbar.focused</visible>
+      <visible>string.contains(#selectedindex, )+[facadeview.list|facadeview.playlist|facadeview.filmstrip|facadeview.smallicons|facadeview.largeicons]+![control.hasfocus(2)|control.hasfocus(3)|control.hasfocus(4)|control.hasfocus(5)|control.hasfocus(6)|control.hasfocus(7)|control.hasfocus(8)|control.hasfocus(9)|control.hasfocus(10)|control.hasfocus(11)]+!topbar.focused</visible>
     </control>
     <control>
       <description>group element</description>
@@ -119,6 +119,15 @@
         <label />
         <onright>50</onright>
         <onup>6</onup>
+        <ondown>4</ondown>
+      </control>
+      <control>
+        <description>Home</description>
+        <type>button</type>
+        <id>4</id>
+        <label>#RadioTime.Translation.Home.Label</label>
+        <onright>50</onright>
+        <onup>3</onup>
         <ondown>9</ondown>
       </control>
       <control>

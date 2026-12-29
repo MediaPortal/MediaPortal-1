@@ -48,7 +48,7 @@ jobs:
           triplets: x86-windows-mp
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.6
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: csharp
 
@@ -59,7 +59,7 @@ jobs:
         shell: cmd
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.1
+        uses: github/codeql-action/analyze@v4.39.7
 
   CodeQL-cpp:
     name: CodeQL (C/C++ native filters)
@@ -97,7 +97,7 @@ jobs:
           triplets: x86-windows-mp
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.1
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: c-cpp
           build-mode: manual
@@ -108,6 +108,6 @@ jobs:
           /t:Rebuild /p:Configuration=Release /p:Platform=Win32
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.1
+        uses: github/codeql-action/analyze@v4.39.7
         with:
           category: "/language:c-cpp"

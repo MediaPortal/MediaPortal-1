@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <controls>
+    <control>
+      <id>0</id>
+      <type>image</type>
+      <posX>66</posX>
+      <posY>34</posY>
+      <width>68</width>
+      <height>60</height>
+      <texture>icon_plugin.png</texture>
+    </control>
+    <control>
+      <description>panel</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>10</posX>
+      <posY>145</posY>
+      <width>1903</width>
+      <height>897</height>
+      <texture>panel_trakt.png</texture>
+    </control>
+    <control>
+      <description>button group</description>
+      <type>group</type>
+      <posX>122</posX>
+      <posY>246</posY>
+      <layout>StackLayout(7, Vertical, true)</layout>
+      <control Style="SettingsButton">
+        <description>User Profile</description>
+        <type>button</type>
+        <id>9990</id>
+        <label>#Trakt.Translation.Profile.Label</label>
+        <hyperlink>87400</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+        <onup>9998</onup>
+      </control>
+      <control Style="SettingsButton">
+        <description>Trakt Calendar</description>
+        <type>button</type>
+        <id>9991</id>
+        <label>#Trakt.Translation.Calendar.Label</label>
+        <hyperlink>87259</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+        <onup>9990</onup>
+      </control>
+      <control Style="SettingsButton">
+        <description>Network</description>
+        <type>button</type>
+        <id>9992</id>
+        <label>#Trakt.Translation.Network.Label</label>
+        <hyperlink>87283</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+      </control>
+      <control Style="SettingsButton">
+        <description>TV</description>
+        <type>button</type>
+        <id>9993</id>
+        <label>#Trakt.Translation.TV.Label</label>
+        <hyperlink>87500</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+      </control>
+      <control Style="SettingsButton">
+        <description>Movies</description>
+        <type>button</type>
+        <id>9994</id>
+        <label>#Trakt.Translation.Movies.Label</label>
+        <hyperlink>87501</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+      </control>
+      <control Style="SettingsButton">
+        <description>Lists</description>
+        <type>button</type>
+        <id>9995</id>
+        <label>#Trakt.Translation.Lists.Label</label>
+        <hyperlink>87502</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+      </control>
+      <control Style="SettingsButton">
+        <description>Search</description>
+        <type>button</type>
+        <id>9997</id>
+        <label>#Trakt.Translation.Search.Label</label>
+        <hyperlink>874001</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+        <ondown>9998</ondown>
+      </control>
+      <control Style="SettingsButton">
+        <description>Settings</description>
+        <type>button</type>
+        <id>9998</id>
+        <label>#Trakt.Translation.Settings.Label</label>
+        <hyperlink>87271</hyperlink>
+        <onleft>#defaultcontrol</onleft>
+        <onright>#defaultcontrol</onright>
+        <ondown>9990</ondown>
+      </control>
+    </control>
+  </controls>
+</window>

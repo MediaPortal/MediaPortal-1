@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<window>
+  <id>464554871</id>
+  <defaultcontrol>50</defaultcontrol>
+  <allowoverlay>yes</allowoverlay>
+  <define>#header.label:FRITZ!Box Manager</define>
+  <define>#header.hover:hover_fritzbox.png</define>
+  <controls>
+    <import>common.fritz.xml</import>
+    <import>common.time.xml</import>
+    <control>
+      <description>Default background</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>hover_fritzbox.png</texture>
+      <shouldCache>true</shouldCache>
+    </control>
+    <control>
+      <description>New messages label</description>
+      <type>fadelabel</type>
+      <id>0</id>
+      <posX>1170</posX>
+      <posY>110</posY>
+      <width>300</width>
+      <height>40</height>
+      <font>TitanLight14</font>
+      <label>#FritzManager.NewMessages</label>
+      <visible>string.equals(#FritzManager.NewMessagesAvail,true)</visible>
+      <align>right</align>
+      <animation effect="fade" time="700" start="0" end="100" delay="700">Visible</animation>
+    </control>
+    <control>
+      <description>New messages button</description>
+      <type>button</type>
+      <id>66670</id>
+      <posX>1200</posX>
+      <posY>100</posY>
+      <width>60</width>
+      <height>60</height>
+      <font>TitanLight14</font>
+      <hyperlink>464554871</hyperlink>
+      <textureFocus>FritzBox\DefaultInboxBig.png</textureFocus>
+      <textureNoFocus>FritzBox\DefaultInboxBig.png</textureNoFocus>
+      <visible>string.equals(#FritzManager.NewMessagesAvail,true)</visible>
+      <animation effect="zoom" start="30,30" end="150,150" time="700" tween="circle" ease="inout" reversible="false">WindowOpen</animation>
+      <animation effect="zoom" start="150,150" end="100,100" time="700" tween="circle" ease="inout" reversible="false" delay="700">WindowOpen</animation>
+      <animation effect="zoom" start="30,30" end="150,150" time="700" tween="circle" ease="inout" reversible="false">visible</animation>
+      <animation effect="zoom" start="150,150" end="100,100" time="700" tween="circle" ease="inout" reversible="false" delay="700">visible</animation>
+      <animation effect="zoom" start="100,100" end="120,120" time="700" tween="circle" ease="inout">focus</animation>
+      <animation effect="zoom" start="110,110" end="100,100" time="700" tween="back" ease="inout">unfocus</animation>
+      <animation effect="fade" time="250" delay="0">WindowClose</animation>
+    </control>
+    <control>
+      <description>Feed label</description>
+      <type>fadelabel</type>
+      <id>4711</id>
+      <posX>1030</posX>
+      <posY>200</posY>
+      <width>500</width>
+      <height>96</height>
+      <font>TitanLight14</font>
+      <label></label>
+      <visible>yes</visible>
+      <align>center</align>
+      <animation effect="fade" time="250">Visible</animation>
+      <animation effect="fade" time="0">Hidden</animation>
+    </control>
+    <control>
+      <description>Shaddow behind facadeview</description>
+      <type>image</type>
+      <id>0</id>
+      <posX>706</posX>
+      <posY>300</posY>
+      <width>1148</width>
+      <height>666</height>
+      <texture>info_bg.png</texture>
+      <animation effect="fade" time="250">WindowOpen</animation>
+      <animation effect="fade" time="250">WindowClose</animation>
+    </control>
+    <control>
+      <description>Action menu label</description>
+      <id>1</id>
+      <type>image</type>
+      <posX>0</posX>
+      <posY>440</posY>
+      <width>64</width>
+      <height>199</height>
+      <texture>hiddenmenu_tab.png</texture>
+      <visible>[facadeview.list | facadeview.smallicons | facadeview.largeicons]+Control.HasFocus(50) + !string.contains(#Titan.HiddenMenu, false)</visible>
+      <animation effect="slide" start="-60,0" end="0,0" tween="quadratic" easing="in" time="250" delay="400">WindowOpen</animation>
+      <animation effect="slide" start="0,0" end="-60,0" tween="quadratic" easing="in" time="250" delay="100">WindowClose</animation>
+    </control>
+    <control>
+      <description>Action menu</description>
+      <type>actiongroup</type>
+      <dimColor>00ffffff</dimColor>
+      <width>263</width>
+      <height>473</height>
+      <buttonX>0</buttonX>
+      <buttonY>0</buttonY>
+      <buttonwidth>60</buttonwidth>
+      <buttonheight>576</buttonheight>
+      <onexit>50</onexit>
+      <defaultcontrol>2</defaultcontrol>
+      <textureFocus>action_menu.png</textureFocus>
+      <textureNoFocus>Action_nofocus.png</textureNoFocus>
+      <control>
+        <type>image</type>
+        <visible>!Control.HasFocus(50)</visible>
+          <posX>-15</posX>
+          <posY>283</posY>
+          <width>500</width>
+          <height>300</height>
+          <texture>menu_bg.png</texture>
+          <animation effect="Slide" reversible="FALSE" start="-300,0" time="450">Visible</animation>
+          <animation effect="Slide" end="-300,0" reversible="FALSE" time="450">Hidden</animation>
+          <colorDiffuse>fffffffff</colorDiffuse>
+        </control>
+        <control>
+          <description>Group element</description>
+          <type>group</type>
+          <visible>!Control.HasFocus(50)</visible>
+          <posX>40</posX>
+          <posY>317</posY>
+          <layout>StackLayout</layout>
+          <animation effect="Slide" reversible="FALSE" start="-300,0" time="450">Visible</animation>
+          <animation effect="Slide" end="-300,0" reversible="FALSE" time="450">Hidden</animation>
+          <control>
+            <id>2</id>
+            <description>View-As</description>
+            <type>button</type>
+            <onright>50</onright>
+            <onup>9</onup>
+            <label>100</label>
+          </control>
+          <control>
+            <id>3</id>
+            <description>Sort</description>
+            <type>sortbutton</type>
+            <onright>50</onright>
+            <ondown>4</ondown>
+          </control>
+          <control>
+            <id>4</id>
+            <description>Mode</description>
+            <type>button</type>
+            <onright>50</onright>
+            <ondown>9</ondown>
+            <label>Mode</label>
+          </control>
+        <control>
+          <id>9</id>
+          <description>Update list</description>
+          <type>button</type>
+          <onright>50</onright>
+          <ondown>2</ondown>
+          <label>Update</label>
+        </control>
+      </control>
+    </control>
+    <import>common.facade.fritz.xml</import>
+    <control>
+      <description>Contact picture</description>
+      <id>500</id>
+      <type>image</type>
+      <posX>480</posX>
+      <posY>300</posY>
+      <width>167</width>
+      <height>142</height>
+      <keepaspectratio>yes</keepaspectratio>
+      <centered>yes</centered>
+      <texture>#selectedthumb</texture>
+      <visible>control.isvisible(50)</visible>
+      <animation effect="fade" time="450" reversible="false">visible</animation>
+    </control>
+  </controls>
+</window>

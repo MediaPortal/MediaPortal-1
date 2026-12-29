@@ -56,6 +56,23 @@
     <import>common.facade.music.xml</import>    
     <import>mymusic.folderchanged.xml</import>
     <import>common.Scraper.xml</import>
+    <control>
+
+                <description>Play CD (hidden compatibility control)</description>
+        <type>button</type>
+        <id>12</id>
+        <label>890</label>
+        <visible>false</visible>
+
+    </control>
+
+    <control>
+        <description>Search button (hidden compatibility control)</description>
+        <type>button</type>
+        <id>8</id>
+        <label>137</label>
+        <visible>false</visible>
+    </control>
     <import>common.overlay.xml</import>
 </controls>
 </window>

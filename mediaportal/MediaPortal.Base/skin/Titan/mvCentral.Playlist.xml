@@ -809,7 +809,6 @@
         </control>
       </control>
     </control>
-    <import>common.overlays.xml</import>
     <import>common.time.xml</import>
   </controls>
 </window>

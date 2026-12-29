@@ -222,7 +222,7 @@
         <posY>#home.latest.tile.posy</posY>
         <height>190</height>
         <width>137</width>
-        <texture mask="CAmask_small.png">#latestMediaHandler.movingpicture.latest1.thumb</texture>
+        <texture mask="latestMedia_mask.png">#latestMediaHandler.movingpicture.latest1.thumb</texture>
         <visible>control.isvisible(010004)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010004)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -265,7 +265,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010004)+string.equals(#latestMediaHandler.movingpicture.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010004)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -281,7 +281,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010004)+string.equals(#latestMediaHandler.movingpicture.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010004)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -297,7 +297,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010004)+string.equals(#latestMediaHandler.movingpicture.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010004)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -311,8 +311,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919991</onleft>
         <onright>91919992</onright>
@@ -331,8 +331,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919991</onleft>
         <onright>91919993</onright>
@@ -351,8 +351,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919992</onleft>
         <onright>91919993</onright>
@@ -538,7 +538,7 @@
         <posY>#home.latest.tile.posy</posY>
         <height>190</height>
         <width>137</width>
-        <texture mask="CAmask_small.png">#(iif(eq(#latestMediaHandler.tvseries.latest.mode,'seasons'),#latestMediaHandler.tvseries.latest1.thumb,#latestMediaHandler.tvseries.latest1.serieThumb))</texture>
+        <texture mask="latestMedia_mask.png">#(iif(eq(#latestMediaHandler.tvseries.latest.mode,'seasons'),#latestMediaHandler.tvseries.latest1.thumb,#latestMediaHandler.tvseries.latest1.serieThumb))</texture>
         <visible>control.isvisible(010008)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010008)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -581,7 +581,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture mask="">basichome_new_indicator.png</texture>
+        <texture mask="">basichome_button_focus.png</texture>
         <visible>control.isvisible(010008)+string.equals(#latestMediaHandler.tvseries.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010008)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -597,7 +597,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010008)+string.equals(#latestMediaHandler.tvseries.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010008)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -613,7 +613,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010008)+string.equals(#latestMediaHandler.tvseries.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010008)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -627,8 +627,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919994</onleft>
         <onright>91919995</onright>
@@ -647,8 +647,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919994</onleft>
         <onright>91919996</onright>
@@ -667,8 +667,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919995</onleft>
         <onright>91919996</onright>
@@ -821,7 +821,7 @@
         <height>190</height>
         <width>278</width>
         <zoomfromtop>middle</zoomfromtop>
-        <texture mask="VAmask.png">#latestMediaHandler.tvrecordings.latest1.thumb</texture>
+        <texture mask="latestMedia_mask.png">#latestMediaHandler.tvrecordings.latest1.thumb</texture>
         <visible>control.isvisible(010012)|control.isvisible(019021)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010012)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -848,8 +848,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919984</onleft>
         <onright>91919985</onright>
@@ -868,8 +868,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919984</onleft>
         <onright>91919985</onright>
@@ -1053,7 +1053,7 @@
         <posY>#home.latest.tile.posy</posY>
         <height>190</height>
         <width>190</width>
-        <texture mask="MAmask.png">#latestMediaHandler.music.latest1.thumb</texture>
+        <texture mask="latestMedia_music_mask.png">#latestMediaHandler.music.latest1.thumb</texture>
         <visible>control.isvisible(010016)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1096,7 +1096,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010016)+string.equals(#latestMediaHandler.music.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1112,7 +1112,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010016)+string.equals(#latestMediaHandler.music.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1128,7 +1128,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010016)+string.equals(#latestMediaHandler.music.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1142,8 +1142,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919997</onleft>
         <onright>91919998</onright>
@@ -1162,8 +1162,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919997</onleft>
         <onright>91919999</onright>
@@ -1182,8 +1182,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91919998</onleft>
         <onright>91919999</onright>
@@ -1368,7 +1368,7 @@
         <posY>#home.latest.tile.posy</posY>
         <height>190</height>
         <width>137</width>
-        <texture mask="CAmask_small.png">#latestMediaHandler.myvideo.latest1.thumb</texture>
+        <texture mask="latestMedia_mask.png">#latestMediaHandler.myvideo.latest1.thumb</texture>
         <visible>control.isvisible(010020)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010020)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1411,7 +1411,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010020)+string.equals(#latestMediaHandler.myvideo.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010020)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1427,7 +1427,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010020)+string.equals(#latestMediaHandler.myvideo.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010020)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1443,7 +1443,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010020)+string.equals(#latestMediaHandler.myvideo.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010020)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1457,8 +1457,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91915991</onleft>
         <onright>91915992</onright>
@@ -1477,8 +1477,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91915991</onleft>
         <onright>91915993</onright>
@@ -1497,8 +1497,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91915992</onleft>
         <onright>91915993</onright>
@@ -1537,7 +1537,7 @@
         <posY>#home.latest.tile.posy</posY>
 	<height>190</height>
 	<width>190</width>
-        <texture mask="MAmask.png">blue.png</texture>
+        <texture mask="latestMedia_music_mask.png">blue.png</texture>
         <colordiffuse>ffffffff</colordiffuse>
         <visible>control.isvisible(013016)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(013016)">conditional</animation>
@@ -1755,7 +1755,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(013016)+string.equals(#latestMediaHandler.picture.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(013016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1771,7 +1771,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(013016)+string.equals(#latestMediaHandler.picture.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(013016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1787,7 +1787,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(013016)+string.equals(#latestMediaHandler.picture.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(013016)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -1801,8 +1801,8 @@
         <posY>318</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <keepaspectratio>true</keepaspectratio>
         <label />
         <onleft>91919971</onleft>
@@ -1822,8 +1822,8 @@
         <posY>318</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <keepaspectratio>true</keepaspectratio>
         <label />
         <onleft>91919971</onleft>
@@ -1843,8 +1843,8 @@
         <posY>318</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <keepaspectratio>true</keepaspectratio>
         <label />
         <onleft>91919972</onleft>
@@ -2096,7 +2096,7 @@
           <posY>#home.latest.ov.cover.posy</posY>
           <height>190</height>
           <width>137</width>
-          <texture mask="CAmask_small.png">blue.png</texture>
+          <texture mask="latestMedia_mask.png">blue.png</texture>
           <visible>control.isvisible(5521125)</visible>
           <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(5521125)">conditional</animation>
         </control>
@@ -2157,7 +2157,7 @@
           <posY>#home.latest.ov.cover.posy</posY>
           <height>190</height>
           <width>137</width>
-          <texture mask="CAmask_small.png">#OnlineVideos.LatestVideo1.Thumb</texture>
+          <texture mask="latestMedia_mask.png">#OnlineVideos.LatestVideo1.Thumb</texture>
           <shouldCache>true</shouldCache>
           <visible>string.equals(#skin.latestOV, cover)</visible>
           <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(5521125)">conditional</animation>
@@ -3136,7 +3136,7 @@
         <posY>#home.latest.tile.posy</posY>
         <height>190</height>
         <width>190</width>
-        <texture mask="MAmask.png">#latestMediaHandler.mvcentral.latest1.thumb</texture>
+        <texture mask="latestMedia_music_mask.png">#latestMediaHandler.mvcentral.latest1.thumb</texture>
         <visible>control.isvisible(010033)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010033)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -3179,7 +3179,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010033)+string.equals(#latestMediaHandler.mvcentral.latest1.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010033)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -3195,7 +3195,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010033)+string.equals(#latestMediaHandler.mvcentral.latest2.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010033)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -3211,7 +3211,7 @@
         <align>left</align>
         <valign>top</valign>
         <keepaspectratio>yes</keepaspectratio>
-        <texture>basichome_new_indicator.png</texture>
+        <texture>basichome_button_focus.png</texture>
         <visible>control.isvisible(010033)+string.equals(#latestMediaHandler.mvcentral.latest3.new,true)+string.equals(#skin.enable.latest.New,true)</visible>
         <animation effect="fade" time="350" delay="2000" reversible="false" condition="control.isvisible(010033)">conditional</animation>
         <animation effect="zoom" reversible="false" start="10,10" end="100,100" time="1500">Visible</animation>
@@ -3225,8 +3225,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91929928</onleft>
         <onright>91929929</onright>
@@ -3245,8 +3245,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91929928</onleft>
         <onright>91929930</onright>
@@ -3265,8 +3265,8 @@
         <posY>#home.latest.play.posy</posY>
         <width>50</width>
         <height>50</height>
-        <textureFocus>play_btn_white.png</textureFocus>
-        <textureNoFocus>play_btn_white.png</textureNoFocus>
+        <textureFocus>logo_play.png</textureFocus>
+        <textureNoFocus>logo_play.png</textureNoFocus>
         <label />
         <onleft>91929929</onleft>
         <onright>91929930</onright>

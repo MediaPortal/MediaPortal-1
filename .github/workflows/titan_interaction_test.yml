@@ -1,0 +1,25 @@
+name: Skin / Titan | Interaction Test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mediaportal/MediaPortal.Base/skin/Titan/**'
+      - 'scripts/titan_interaction_test.py'
+      - '.github/workflows/titan_interaction_test.yml'
+
+jobs:
+  interaction:
+    # Self-hosted Windows desktop runner with a portable MediaPortal 1.39 x64
+    # test client, GlobalSearch, Streamradio and internet access; set variable
+    # MP_CLIENT_ROOT to the client folder.
+    runs-on: [self-hosted, windows, mediaportal-test]
+    if: vars.MP_CLIENT_ROOT != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install pillow
+      - name: Run Titan click and live tests
+        run: python scripts/titan_interaction_test.py --client "${{ vars.MP_CLIENT_ROOT }}"
