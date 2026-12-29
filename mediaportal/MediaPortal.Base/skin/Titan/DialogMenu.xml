@@ -47,20 +47,6 @@
 			
 
       <control>
-        <description>Menu heading 2 label</description>
-        <type>label</type>
-        <id>5</id>
-        <posX>3436</posX>
-        <posY>165</posY>
-        <width>639</width>
-        <label>924</label>
-        <font>fontB16</font>
-        <textcolor>ff000000</textcolor>
-        <animation effect="fade" time="250">WindowOpen</animation>
-        <animation effect="fade" time="250">WindowClose</animation>
-      </control>
-
-      <control>
         <description>Close button</description>
         <type>button</type>
         <id>2</id>

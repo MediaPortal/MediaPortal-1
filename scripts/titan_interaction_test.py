@@ -53,10 +53,16 @@ gdi32 = ctypes.windll.gdi32
 kernel32 = ctypes.windll.kernel32
 
 
-def close_mp():
-    subprocess.run(["powershell", "-NoProfile", "-Command",
-                    "Get-Process MediaPortal,WatchDog -ErrorAction SilentlyContinue | Stop-Process -Force"],
-                   capture_output=True)
+def close_mp(client: Path):
+    """Stop only MediaPortal/WatchDog processes launched from the given test client."""
+    root = str(client.resolve()).rstrip("\\/").lower().replace("'", "''")
+    ps = (
+        "$root = '{root}'; "
+        "Get-CimInstance Win32_Process -Filter \"Name='MediaPortal.exe' OR Name='WatchDog.exe'\" | "
+        "Where-Object {{ $_.ExecutablePath -and $_.ExecutablePath.ToLower().StartsWith($root + '\\') }} | "
+        "ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}"
+    ).format(root=root)
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True)
     time.sleep(1)
 
 
@@ -180,7 +186,7 @@ class InteractionClient:
         self.cfg.write_text(txt, encoding="utf-8")
 
     def launch(self):
-        close_mp()
+        close_mp(self.client)
         if self.log.exists():
             self.log.unlink()
         self.proc = subprocess.Popen([str(self.client / "MediaPortal.exe"), "/windowed"],
@@ -266,7 +272,7 @@ class InteractionClient:
         return self.log.read_text(encoding="utf-8", errors="replace") if self.log.exists() else ""
 
     def close(self):
-        close_mp()
+        close_mp(self.client)
         self.proc = None
 
 

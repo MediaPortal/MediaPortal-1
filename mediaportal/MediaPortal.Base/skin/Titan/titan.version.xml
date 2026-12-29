@@ -9,7 +9,6 @@
 		<font>TitanLight12</font>
 		<textcolor>6aa5cb</textcolor>
 		<label>Titan 1.39</label>
-		<textcolor>000000</textcolor>
 		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
 		<animation effect="fade" start="0" end="100" time="300" delay="250" reversible="false">visible</animation>

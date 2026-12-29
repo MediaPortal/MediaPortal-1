@@ -152,11 +152,14 @@ def collect_overlay(path: str, errors: list[str]) -> dict[str, str]:
 def main() -> int:
     skin = DEFAULT_SKIN
     extended = None
+    strict_baseline = False
     args = sys.argv[1:]
     while args:
         arg = args.pop(0)
         if arg == "--extended" and args:
             extended = args.pop(0)
+        elif arg == "--strict-baseline":
+            strict_baseline = True
         else:
             skin = arg
     errors: list[str] = []
@@ -300,12 +303,14 @@ def main() -> int:
 
     baseline = load_plugin_layout_baseline()
     documented: list[tuple[str, str]] = []
-    if baseline:
+    if baseline and not strict_baseline:
         errors, documented = apply_plugin_layout_baseline(errors, baseline)
 
     print(f"skin: {skin}")
     if extended:
         print(f"extended: {extended} ({len(overlay_files)} files)")
+    if strict_baseline:
+        print("strict baseline: documented plugin layout gaps are reported as errors")
     print(f"xml files: {len(xml_entries)}; fonts: {len(fonts)}; media files: {len(media_index)}")
     print(f"allowed duplicate window ids: {len(ALLOWED_DUPLICATE_WINDOW_IDS)}")
     if documented:

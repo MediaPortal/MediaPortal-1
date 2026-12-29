@@ -65,7 +65,9 @@ def find_mp_window(pid):
                 b = ctypes.create_unicode_buffer(256)
                 user32.GetWindowTextW(h, b, 256)
                 if b.value.strip().lower().startswith("mediaportal"):
-                    found.append((h, b.value))
+                    r = wt.RECT()
+                    user32.GetWindowRect(h, ctypes.byref(r))
+                    found.append((h, b.value, (r.right - r.left) * (r.bottom - r.top)))
         return True
 
     user32.EnumWindows(cb, 0)
@@ -107,10 +109,16 @@ def capture(hwnd, out_path):
         raise RuntimeError("PrintWindow/GetDIBits failed")
 
 
-def close_mp():
-    subprocess.run(["powershell", "-NoProfile", "-Command",
-                    "Get-Process MediaPortal,WatchDog -ErrorAction SilentlyContinue | Stop-Process -Force"],
-                   capture_output=True)
+def close_mp(client: Path):
+    """Stop only MediaPortal/WatchDog processes launched from the given test client."""
+    root = str(client.resolve()).rstrip("\\/").lower().replace("'", "''")
+    ps = (
+        "$root = '{root}'; "
+        "Get-CimInstance Win32_Process -Filter \"Name='MediaPortal.exe' OR Name='WatchDog.exe'\" | "
+        "Where-Object {{ $_.ExecutablePath -and $_.ExecutablePath.ToLower().StartsWith($root + '\\') }} | "
+        "ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}"
+    ).format(root=root)
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True)
     time.sleep(1)
 
 
@@ -188,13 +196,15 @@ def scenario_transform(name: str, skin_dir: Path, theme: str | None):
 
 
 def mask_dynamic(img: Image.Image, name: str):
-    """Mask volatile clock/date area on real BasicHome captures."""
+    """Mask volatile top bar, clock/date and BasicHome Pulse status strip."""
     if not name.startswith("home_"):
         return img
     out = img.copy()
     w, h = out.size
-    box = (int(w * 0.68), 0, w, int(h * 0.16))
-    out.paste((0, 0, 0), box)
+    # Top bar + clock/date
+    out.paste((0, 0, 0), (int(w * 0.30), 0, w, int(h * 0.16)))
+    # Pulse weather/ticker/playback status text near the bottom
+    out.paste((0, 0, 0), (int(w * 0.18), int(h * 0.88), int(w * 0.98), int(h * 0.98)))
     return out
 
 
@@ -247,7 +257,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     BASELINE_DIR.mkdir(parents=True, exist_ok=True)
     config_backup = out_dir / "MediaPortal.xml.backup"
-    close_mp()
+    close_mp(client)
     if config_backup.exists():
         config_backup.unlink()
     cache = client / "data" / "cache" / "Titan"
@@ -260,7 +270,7 @@ def main():
     overall_ok = True
     try:
         for name, theme in scenarios:
-            close_mp()
+            close_mp(client)
             skin_dst = client / "data" / "skin" / "Titan"
             if skin_dst.exists():
                 shutil.rmtree(skin_dst)
@@ -286,7 +296,7 @@ def main():
             wins = find_mp_window(proc.pid)
             if not wins:
                 raise RuntimeError(f"{name}: MediaPortal window not found")
-            hwnd = max(wins, key=lambda x: x[1])[0]
+            hwnd = max(wins, key=lambda x: x[2])[0]
             shot = out_dir / f"{name}.png"
             capture(hwnd, shot)
             time.sleep(0.5)
@@ -303,7 +313,7 @@ def main():
                 print(f"{name:18} {'PASS' if ok else 'FAIL'} {details}")
                 overall_ok &= ok
     finally:
-        close_mp()
+        close_mp(client)
         if config_backup.exists():
             shutil.copy2(config_backup, cfg)
     (out_dir / "results.json").write_text(json.dumps(results, indent=1), encoding="utf-8")

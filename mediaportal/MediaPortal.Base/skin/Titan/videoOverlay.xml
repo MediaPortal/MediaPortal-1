@@ -13,7 +13,7 @@
       <height>144</height>
       <texture>black.png</texture>
       <colordiffuse>cc000000</colordiffuse>
-      <visible>Player.HasVideo</visible>
+      <visible>Player.HasVideo+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>video rectangle (compatibility control)</description>
@@ -45,7 +45,7 @@
       <height>2</height>
       <texture>bar_hor.png</texture>
       <colordiffuse>ff00a2e8</colordiffuse>
-      <visible>Player.HasVideo</visible>
+      <visible>Player.HasVideo+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>play time</description>
@@ -57,7 +57,7 @@
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#currentplaytime</label>
-      <visible>Player.HasVideo</visible>
+      <visible>Player.HasVideo+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>play logo</description>
@@ -68,7 +68,7 @@
       <width>26</width>
       <height>34</height>
       <texture>logo_play.png</texture>
-      <visible>Player.HasVideo+Player.Playing</visible>
+      <visible>Player.HasVideo+Player.Playing+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>pause logo</description>
@@ -79,7 +79,7 @@
       <width>28</width>
       <height>34</height>
       <texture>logo_pause.png</texture>
-      <visible>Player.HasVideo+Player.Paused</visible>
+      <visible>Player.HasVideo+Player.Paused+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>video info</description>
@@ -91,7 +91,7 @@
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#Play.Current.Title</label>
-      <visible>Player.HasVideo</visible>
+      <visible>Player.HasVideo+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>big play time (compatibility control)</description>
@@ -114,7 +114,7 @@
       <textcolor>ff00a2e8</textcolor>
       <align>right</align>
       <label>#currentremaining</label>
-      <visible>Player.HasVideo</visible>
+      <visible>Player.HasVideo+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>fast forward logo</description>
@@ -125,7 +125,7 @@
       <width>36</width>
       <height>34</height>
       <texture>logo_fastforward.png</texture>
-      <visible>Player.HasVideo+Player.Forwarding</visible>
+      <visible>Player.HasVideo+Player.Forwarding+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>rewind logo</description>
@@ -136,7 +136,7 @@
       <width>36</width>
       <height>34</height>
       <texture>logo_rewind.png</texture>
-      <visible>Player.HasVideo+Player.Rewinding</visible>
+      <visible>Player.HasVideo+Player.Rewinding+!window.isvisible(35)</visible>
     </control>
   </controls>
 </window>

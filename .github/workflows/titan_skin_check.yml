@@ -22,7 +22,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: gheitmann/TitanExtended
-          ref: main
+          # Pinned overlay so upstream changes cannot break the skin contract check
+          ref: 42a6273e4f764c03496c29b97fa67356f3a3141b
           path: titan-extended
       - name: Check Titan skin with TitanExtended additional parts
         run: python scripts/check_titan_skin.py --extended titan-extended
