@@ -80,7 +80,7 @@
 		<posY>840</posY>
 		<width>188</width>
 		<height>80</height>
-		<texture>now_playing_music_bg.png</texture>
+		<texture>EQ_bg.png</texture>
 		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
 	</control>
