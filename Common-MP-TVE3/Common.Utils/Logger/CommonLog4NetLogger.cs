@@ -303,7 +303,14 @@ namespace MediaPortal.Common.Utils.Logger
     /// <returns>String without password</returns>
     protected string SafeString(String logtext)
     {
-      return new Regex(@"Password=[^;]*;", RegexOptions.IgnoreCase).Replace(logtext, "Password=***;");
+      if (string.IsNullOrEmpty(logtext))
+      {
+        return logtext;
+      }
+      // Passwords in connection strings
+      logtext = new Regex(@"Password=[^;]*;", RegexOptions.IgnoreCase).Replace(logtext, "Password=***;");
+      // Password field of FTP share paths: remote:server?port?login?password?folder
+      return new Regex(@"remote:([^?\r\n]*)\?([^?\r\n]*)\?([^?\r\n]*)\?[^?\r\n]*\?").Replace(logtext, "remote:$1?$2?$3?***?");
     }
 
     /// <summary>
@@ -323,7 +330,7 @@ namespace MediaPortal.Common.Utils.Logger
         }
         catch {}
       }
-      return result;
+      return SafeString(result);
     }
 
     #endregion
